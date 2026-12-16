@@ -51,7 +51,7 @@ ejecutar un script.
 Requisitos: PostgreSQL 14+ con PostGIS, Python 3.10+, Git. QGIS es opcional.
 
 ```bash
-git clone https://github.com/dvaldespma-ghub/curso11-etl-elt-avanzados.git
+git clone https://github.com/casohidrodatos-usma/curso11-etl-elt-avanzados.git
 cd curso11-etl-elt-avanzados
 
 # Base de datos
