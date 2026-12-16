@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.gpkg binary
+*.shp binary
+*.shx binary
+*.dbf binary
+*.xlsx binary
+*.ipynb text eol=lf

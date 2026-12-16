@@ -1,0 +1,313 @@
+{
+  "F1": {
+    "filas": 61918,
+    "columnas": 9,
+    "max_%_nulos": 12.9,
+    "columna_max_nulos": "fecha_cierre",
+    "nulos_por_columna": {
+      "fecha_cierre": 7989,
+      "costo": 6899
+    },
+    "duplicados_clave": 0,
+    "filas_identicas": 0,
+    "estados": [
+      [
+        "CERRADA",
+        41047
+      ],
+      [
+        "Cerrada",
+        4771
+      ],
+      [
+        "cerrada",
+        4680
+      ],
+      [
+        "CERRADO",
+        4669
+      ],
+      [
+        "EN PROCESO",
+        2641
+      ],
+      [
+        "ABIERTA",
+        2555
+      ],
+      [
+        "Abierta",
+        425
+      ],
+      [
+        "abierta",
+        404
+      ],
+      [
+        "En Proceso",
+        369
+      ],
+      [
+        "en_proceso",
+        357
+      ]
+    ],
+    "tipos_mantenimiento": [
+      [
+        "Preventivo",
+        24806
+      ],
+      [
+        "Correctivo",
+        24737
+      ],
+      [
+        "Inspección",
+        12375
+      ]
+    ],
+    "updated_at_min_max": [
+      "2026-10-01 00:55:54",
+      "2026-11-01 01:56:07"
+    ],
+    "cerradas_sin_fecha_cierre": 1238,
+    "cierre_antes_de_apertura": 52,
+    "costo_negativo": 40
+  },
+  "F2": {
+    "filas": 1560,
+    "columnas": 6,
+    "max_%_nulos": 0.0,
+    "columna_max_nulos": "id_activo",
+    "nulos_por_columna": {},
+    "duplicados_clave": 60,
+    "filas_identicas": 45,
+    "tipos": [
+      [
+        "Generador",
+        188
+      ],
+      [
+        "Válvula",
+        172
+      ],
+      [
+        "Compuerta",
+        166
+      ],
+      [
+        "Pluviómetro",
+        161
+      ],
+      [
+        "Tablero eléctrico",
+        161
+      ],
+      [
+        "Sensor de nivel",
+        152
+      ],
+      [
+        "Tubería",
+        148
+      ],
+      [
+        "Bomba",
+        132
+      ],
+      [
+        "tablero electrico",
+        37
+      ],
+      [
+        "pluviometro",
+        32
+      ],
+      [
+        "Tuberia",
+        26
+      ],
+      [
+        "generador eléctrico",
+        24
+      ],
+      [
+        "compuerta",
+        24
+      ],
+      [
+        "sensor nivel",
+        24
+      ],
+      [
+        "Sensor Nivel",
+        22
+      ],
+      [
+        "bomba",
+        19
+      ],
+      [
+        "VALVULA",
+        17
+      ],
+      [
+        "tuberia",
+        17
+      ],
+      [
+        "Bomba centrífuga",
+        15
+      ],
+      [
+        "valvula",
+        13
+      ],
+      [
+        "BOMBA",
+        10
+      ]
+    ],
+    "criticidad": [
+      [
+        "Media",
+        831
+      ],
+      [
+        "Baja",
+        451
+      ],
+      [
+        "Alta",
+        278
+      ]
+    ],
+    "activos_unicos": 1500
+  },
+  "F2_v2_columnas": {
+    "original": [
+      "id_activo",
+      "nombre",
+      "tipo",
+      "ubicacion_id",
+      "fecha_instalacion",
+      "criticidad"
+    ],
+    "v2": [
+      "codigo_activo",
+      "nombre",
+      "tipo_activo",
+      "ubicacion_id",
+      "fecha_instalacion",
+      "criticidad"
+    ]
+  },
+  "F3": {
+    "filas": 53962,
+    "columnas": 5,
+    "max_%_nulos": 0.4,
+    "columna_max_nulos": "lluvia_mm",
+    "nulos_por_columna": {
+      "lluvia_mm": 200
+    },
+    "duplicados_clave": 250,
+    "filas_identicas": 250,
+    "ts_min_max": [
+      "2026-10-18 00:00:00",
+      "2027-01-29 07:00:00"
+    ],
+    "ts_futuras_vs_2026-12-16": 12,
+    "estaciones": 41,
+    "lluvia_negativa": 150,
+    "lluvia_>200": 12,
+    "lluvia_min_max": [
+      -5.0,
+      999.0
+    ],
+    "nivel_min_max": [
+      1.44,
+      4.3
+    ],
+    "temp_min_max": [
+      -20.0,
+      99.9
+    ],
+    "ts_no_multiplo_15min": 0,
+    "estacion_id_formato_invalido": 0,
+    "dias": 21,
+    "lecturas_por_dia_min_max": [
+      1,
+      3946
+    ],
+    "estaciones_sin_catalogo": {
+      "EST-099": 96
+    }
+  },
+  "F4": {
+    "filas": 40,
+    "columnas": 6,
+    "max_%_nulos": 0.0,
+    "columna_max_nulos": "fid",
+    "nulos_por_columna": {},
+    "duplicados_clave": 0,
+    "filas_identicas": 0,
+    "tabla": "estaciones",
+    "crs": "EPSG:32617 (WGS 84 / UTM zone 17N)",
+    "geom_nulas_o_vacias": 0,
+    "puntos_en_0_0": [
+      "EST-040"
+    ],
+    "extension_xy": [
+      546321.1,
+      920505.65,
+      607878.54,
+      950434.66
+    ],
+    "columnas_lista": [
+      "fid",
+      "geom",
+      "estacion_id",
+      "nombre",
+      "tipo",
+      "elevacion_m",
+      "activa"
+    ],
+    "fuera_de_subcuencas": [
+      [
+        "EST-038",
+        [
+          -80.02,
+          8.45
+        ]
+      ]
+    ]
+  },
+  "F5": {
+    "filas": 12,
+    "columnas": 3,
+    "max_%_nulos": 0.0,
+    "columna_max_nulos": "id_subcuen",
+    "nulos_por_columna": {},
+    "duplicados_clave": 0,
+    "filas_identicas": 0,
+    "crs": "EPSG:4326 (WGS 84 geográficas, según .prj)",
+    "geometrias_invalidas": 1,
+    "detalle_invalidas": {
+      "SC-07": [
+        "autointersección (segmentos 7 y 10)"
+      ]
+    },
+    "extension_xy": [
+      -80.602237,
+      8.297104,
+      -80.196075,
+      8.623139
+    ],
+    "columnas_lista": [
+      "id_subcuen",
+      "nombre",
+      "cod_cuenca"
+    ],
+    "clave": "id_subcuen"
+  }
+}

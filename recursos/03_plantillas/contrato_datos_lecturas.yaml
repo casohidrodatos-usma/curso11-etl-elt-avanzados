@@ -1,0 +1,55 @@
+# Contrato de datos · Actividad 2.2 · Caso HidroDatos
+# Complete los campos marcados con TODO. Este archivo acompaña la hoja "2.2 Contrato" de las plantillas.
+
+dataset: lecturas_hidromet
+version: "1.0"
+descripcion: Lecturas hidrometeorológicas cada 15 minutos de las estaciones de la cuenca (fuente F3, API REST).
+
+productor:
+  sistema: API de telemetría hidrometeorológica
+  responsable: TODO   # área o persona dueña del dato
+  contacto: TODO
+
+consumidores:
+  - gold.lluvia_subcuenca_diaria (tablero de operaciones)
+  - TODO
+
+entrega:
+  mecanismo: API REST · GET /lecturas?desde=&pagina=&limite=
+  frecuencia: diaria, 05:00
+  carga: incremental por marca de agua (campo ts)
+  frescura_sla: TODO          # p. ej., datos del día anterior disponibles antes de las 06:00
+  volumen_esperado_por_lote: TODO   # p. ej., entre 3 500 y 4 200 lecturas por día
+
+esquema:
+  - campo: estacion_id
+    tipo: string
+    obligatorio: true
+    regla: "patrón ^EST-[0-9]{3}$ y existente en silver.estaciones"
+  - campo: ts
+    tipo: timestamp (ISO 8601, hora local de Panamá)
+    obligatorio: true
+    regla: "no futura; múltiplo de 15 minutos"
+  - campo: lluvia_mm
+    tipo: decimal(6,1)
+    obligatorio: true
+    regla: TODO
+  - campo: nivel_m
+    tipo: decimal(5,2)
+    obligatorio: false
+    regla: TODO
+  - campo: temp_c
+    tipo: decimal(4,1)
+    obligatorio: false
+    regla: TODO
+
+clave_unica: [estacion_id, ts]
+
+calidad:
+  criterio_aceptacion_lote: TODO      # p. ej., ≥ 98 % de registros válidos
+  accion_si_incumple: TODO            # p. ej., retener el lote, cuarentena y alerta al productor
+
+gestion_de_cambios:
+  aviso_previo: TODO                  # p. ej., 10 días hábiles antes de cambiar el esquema
+  canal: TODO
+  compatibilidad: "agregar campos es compatible; renombrar o quitar campos requiere nueva versión"

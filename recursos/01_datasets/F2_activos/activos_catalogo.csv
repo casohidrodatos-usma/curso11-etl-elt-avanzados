@@ -1,0 +1,1561 @@
+id_activo,nombre,tipo,ubicacion_id,fecha_instalacion,criticidad
+ACT-1425,Generador 027-1425,Generador,EST-027,2010-12-19,Media
+ACT-0211,Válvula 033-0211,Válvula,EST-033,2011-09-06,Media
+ACT-1118,Compuerta 016-1118,Compuerta,EST-016,2009-01-16,Media
+ACT-0180,Válvula 002-0180,Válvula,EST-002,2022-12-16,Media
+ACT-0678,Generador 018-0678,Generador,EST-018,2005-08-01,Media
+ACT-0423,Bomba 028-0423,Bomba,EST-028,2016-10-23,Alta
+ACT-1130,Generador 016-1130,Generador,EST-016,2015-02-03,Media
+ACT-1261,Bomba 034-1261,bomba,EST-034,2007-11-06,Alta
+ACT-1272,Generador 027-1272,Generador,EST-027,2011-07-28,Baja
+ACT-1018,Pluviómetro 001-1018,Pluviómetro,EST-001,2011-01-02,Baja
+ACT-0726,Sensor de nivel 039-0726,Sensor de nivel,EST-039,2019-08-22,Media
+ACT-0856,Compuerta 021-0856,Compuerta,EST-021,2016-02-14,Baja
+ACT-1274,Bomba 035-1274,Bomba,EST-035,2017-08-26,Media
+ACT-0347,Tubería 027-0347,Tubería,EST-027,08/12/2005,Media
+ACT-0380,Bomba 039-0380,Bomba,EST-039,2021-08-26,Baja
+ACT-0308,Válvula 031-0308,VALVULA,EST-031,2015-10-23,Baja
+ACT-0145,Bomba 033-0145,Bomba,EST-033,2022-03-22,Media
+ACT-0653,Tubería 026-0653,Tuberia,EST-026,2023-05-27,Baja
+ACT-0044,Tablero eléctrico 037-0044,Tablero eléctrico,EST-037,2009-06-14,Media
+ACT-0300,Compuerta 022-0300,Compuerta,EST-022,2013-02-12,Media
+ACT-0714,Tablero eléctrico 029-0714,Tablero eléctrico,EST-029,2015-12-17,Baja
+ACT-0575,Sensor de nivel 040-0575,Sensor de nivel,EST-040,2014-11-18,Baja
+ACT-0099,Tablero eléctrico 009-0099,tablero electrico,EST-009,2012-07-01,Media
+ACT-0152,Tubería 004-0152,Tubería,EST-004,2023-11-11,Baja
+ACT-0698,Generador 027-0698,Generador,EST-027,2016-06-22,Media
+ACT-1474,Generador 032-1474,Generador,EST-032,2008-12-17,Media
+ACT-1187,Válvula 024-1187,Válvula,EST-024,2011-04-18,Alta
+ACT-0263,Tablero eléctrico 005-0263,Tablero eléctrico,EST-005,2005-01-25,Media
+ACT-1034,Compuerta 010-1034,Compuerta,EST-010,2016-03-18,Media
+ACT-1158,Tablero eléctrico 019-1158,Tablero eléctrico,EST-019,2011-09-12,Media
+ACT-0568,Válvula 020-0568,Válvula,EST-020,2015-11-12,Alta
+ACT-1025,Pluviómetro 019-1025,Pluviómetro,EST-019,2014-05-02,Media
+ACT-1160,Generador 008-1160,Generador,EST-008,2022-01-18,Baja
+ACT-1453,Tubería 005-1453,tuberia,EST-005,2024-07-27,Media
+ACT-0030,Sensor de nivel 003-0030,Sensor de nivel,EST-003,2007-05-05,Alta
+ACT-1014,Compuerta 021-1014,Compuerta,EST-021,2021-03-05,Alta
+ACT-0404,Pluviómetro 010-0404,pluviometro,EST-010,2020-08-27,Baja
+ACT-1448,Generador 038-1448,generador eléctrico,EST-038,2018-02-17,Media
+ACT-1460,Válvula 007-1460,Válvula,EST-007,2013-02-05,Baja
+ACT-1325,Válvula 010-1325,Válvula,EST-010,2021-03-10,Media
+ACT-0974,Pluviómetro 033-0974,Pluviómetro,EST-033,2022-11-05,Media
+ACT-0918,Sensor de nivel 034-0918,Sensor de nivel,EST-034,2022-06-21,Media
+ACT-0082,Tablero eléctrico 037-0082,Tablero eléctrico,EST-037,2008-07-07,Media
+ACT-0018,Sensor de nivel 032-0018,Sensor de nivel,EST-032,2010-02-19,Media
+ACT-1314,Tablero eléctrico 033-1314,tablero electrico,EST-033,2005-04-15,Media
+ACT-0398,Tubería 035-0398,Tubería,EST-035,2007-08-25,Media
+ACT-0792,Compuerta 018-0792,compuerta,EST-018,2018-09-22,Media
+ACT-0133,Compuerta 005-0133,Compuerta,EST-005,2015-04-29,Media
+ACT-1009,Tablero eléctrico 029-1009,Tablero eléctrico,EST-029,2020-07-28,Media
+ACT-1084,Tubería 006-1084,Tubería,EST-006,2006-07-21,Media
+ACT-0340,Bomba 017-0340,Bomba,EST-017,2023-10-28,Media
+ACT-0793,Tablero eléctrico 032-0793,Tablero eléctrico,EST-032,2015-11-22,Baja
+ACT-0342,Válvula 004-0342,Válvula,EST-004,2009-10-02,Baja
+ACT-1245,Generador 017-1245,Generador,EST-017,2010-12-17,Baja
+ACT-0554,Tablero eléctrico 029-0554,Tablero eléctrico,EST-029,2010-10-03,Baja
+ACT-0188,Tubería 010-0188,Tubería,EST-010,2006-03-07,Media
+ACT-1226,Generador 034-1226,Generador,EST-034,2017-04-15,Media
+ACT-0158,Compuerta 001-0158,Compuerta,EST-001,2009-12-31,Baja
+ACT-1413,Tubería 009-1413,Tuberia,EST-009,2015-11-28,Alta
+ACT-0391,Bomba 013-0391,Bomba,EST-013,2016-11-16,Media
+ACT-0194,Pluviómetro 021-0194,Pluviómetro,EST-021,2019-04-16,Baja
+ACT-0913,Sensor de nivel 027-0913,Sensor de nivel,EST-027,2016-09-18,Media
+ACT-0564,Compuerta 038-0564,Compuerta,EST-038,2019-12-21,Baja
+ACT-0174,Tubería 024-0174,Tubería,EST-024,2017-07-26,Media
+ACT-0761,Válvula 037-0761,Válvula ,EST-037,2012-07-20,Alta
+ACT-1243,Compuerta 012-1243,compuerta,EST-012,2020-03-09,Alta
+ACT-0265,Generador 015-0265,Generador,EST-015,2010-07-29,Media
+ACT-1257,Válvula 010-1257,Válvula,EST-010,2005-10-23,Media
+ACT-0860,Válvula 010-0860,Válvula,EST-010,2006-04-25,Media
+ACT-0603,Generador 012-0603,Generador,EST-012,2007-08-19,Media
+ACT-1041,Sensor de nivel 031-1041,Sensor Nivel,EST-031,2010-10-15,Media
+ACT-1058,Válvula 030-1058,Válvula ,EST-030,2019-03-13,Media
+ACT-1092,Generador 022-1092,Generador,EST-022,2021-11-28,Media
+ACT-1068,Bomba 002-1068,Bomba,EST-002,2010-09-30,Media
+ACT-0687,Tubería 011-0687,Tubería,EST-011,2022-01-04,Baja
+ACT-0688,Sensor de nivel 003-0688,Sensor de nivel,EST-003,2009-05-19,Media
+ACT-0825,Compuerta 027-0825,Compuerta,EST-027,25/01/2017,Media
+ACT-0500,Sensor de nivel 010-0500,Sensor de nivel,EST-010,2018-11-20,Media
+ACT-0774,Tablero eléctrico 038-0774,tablero electrico,EST-038,2009-12-21,Alta
+ACT-0960,Generador 018-0960,Generador,EST-018,2019-05-28,Media
+ACT-1155,Válvula 007-1155,Válvula,EST-007,2011-11-14,Baja
+ACT-0919,Sensor de nivel 017-0919,Sensor de nivel,EST-017,2019-10-11,Media
+ACT-0367,Generador 035-0367,Generador,EST-035,2005-01-09,Baja
+ACT-1398,Válvula 007-1398,Válvula,EST-007,2008-04-22,Media
+ACT-0498,Pluviómetro 020-0498,pluviometro,EST-020,2006-12-24,Alta
+ACT-1380,Bomba 038-1380,bomba,EST-038,2022-08-23,Baja
+ACT-0891,Generador 039-0891,generador eléctrico,EST-039,2016-07-21,Media
+ACT-1354,Tablero eléctrico 008-1354,Tablero eléctrico,EST-008,2012-12-20,Media
+ACT-0085,Pluviómetro 032-0085,Pluviómetro,EST-032,2018-07-26,Media
+ACT-0586,Compuerta 040-0586,compuerta,EST-040,2021-08-15,Alta
+ACT-0997,Pluviómetro 019-0997,Pluviómetro,EST-019,2021-08-17,Media
+ACT-0435,Tubería 039-0435,Tuberia,EST-039,2018-04-20,Alta
+ACT-0593,Válvula 002-0593,VALVULA,EST-002,2020-12-04,Alta
+ACT-0964,Tablero eléctrico 011-0964,tablero electrico,EST-011,2007-02-13,Media
+ACT-1113,Tubería 023-1113,Tubería,EST-023,2007-11-21,Media
+ACT-1405,Tablero eléctrico 020-1405,Tablero eléctrico,EST-020,2006-01-25,Baja
+ACT-0970,Bomba 024-0970,Bomba,EST-024,2006-10-11,Baja
+ACT-0813,Pluviómetro 015-0813,Pluviómetro,EST-015,2012-08-02,Baja
+ACT-0817,Tablero eléctrico 003-0817,Tablero eléctrico,EST-003,2006-01-08,Media
+ACT-1214,Generador 025-1214,Generador,EST-025,2017-06-09,Baja
+ACT-0295,Válvula 008-0295,Válvula,EST-008,2008-12-02,Baja
+ACT-0004,Tablero eléctrico 001-0004,Tablero eléctrico,EST-001,2021-07-20,Baja
+ACT-0907,Bomba 010-0907,Bomba,EST-010,2005-09-27,Media
+ACT-0476,Bomba 037-0476,Bomba,EST-037,2013-07-24,Media
+ACT-0520,Bomba 022-0520,Bomba,EST-022,2008-01-07,Media
+ACT-0762,Válvula 019-0762,VALVULA,EST-019,2008-05-12,Alta
+ACT-0904,Sensor de nivel 025-0904,Sensor de nivel,EST-025,2023-01-25,Media
+ACT-0478,Pluviómetro 036-0478,Pluviómetro,EST-036,2022-11-20,Alta
+ACT-1028,Pluviómetro 017-1028,Pluviómetro,EST-017,19/12/2022,Baja
+ACT-0341,Válvula 009-0341,Válvula,EST-009,2005-04-10,Media
+ACT-0250,Tablero eléctrico 010-0250,Tablero eléctrico,EST-010,2020-01-02,Baja
+ACT-1191,Válvula 020-1191,Válvula,EST-020,2015-10-25,Baja
+ACT-0237,Sensor de nivel 009-0237,Sensor de nivel,EST-009,2007-03-04,Baja
+ACT-1450,Válvula 017-1450,VALVULA,EST-017,2020-04-21,Baja
+ACT-1409,Tubería 025-1409,Tubería,EST-025,2023-07-13,Alta
+ACT-1283,Generador 038-1283,Generador,EST-038,2019-10-23,Baja
+ACT-0076,Compuerta 013-0076,Compuerta,EST-013,2021-05-05,Baja
+ACT-0163,Compuerta 032-0163,Compuerta,EST-032,2018-12-06,Media
+ACT-0842,Válvula 017-0842,Válvula,EST-017,2022-01-04,Media
+ACT-0753,Bomba 007-0753,Bomba,EST-007,2010-11-18,Baja
+ACT-0120,Sensor de nivel 004-0120,Sensor de nivel,EST-004,2017-10-06,Baja
+ACT-0397,Generador 008-0397,Generador,EST-008,2014-03-02,Media
+ACT-0629,Sensor de nivel 016-0629,Sensor de nivel,EST-016,2017-08-02,Media
+ACT-0844,Tablero eléctrico 024-0844,Tablero eléctrico,EST-024,2011-04-10,Baja
+ACT-0754,Compuerta 016-0754,Compuerta,EST-016,2007-03-05,Media
+ACT-0988,Bomba 012-0988,Bomba centrífuga,EST-012,2022-11-01,Media
+ACT-0441,Sensor de nivel 008-0441,Sensor de nivel,EST-008,2020-03-06,Baja
+ACT-0738,Compuerta 005-0738,Compuerta,EST-005,2014-10-06,Media
+ACT-1397,Tablero eléctrico 006-1397,Tablero eléctrico,EST-006,2007-02-16,Media
+ACT-0350,Válvula 007-0350,valvula,EST-007,2022-03-26,Baja
+ACT-0055,Tubería 032-0055,Tubería,EST-032,2022-02-24,Media
+ACT-1360,Sensor de nivel 036-1360,sensor nivel,EST-036,2017-10-23,Baja
+ACT-1139,Bomba 040-1139,Bomba,EST-040,2020-10-05,Baja
+ACT-0800,Tablero eléctrico 039-0800,Tablero eléctrico,EST-039,2022-11-07,Media
+ACT-0010,Bomba 005-0010,Bomba,EST-005,2007-04-25,Media
+ACT-0256,Tubería 015-0256,Tubería,EST-015,2024-08-02,Alta
+ACT-0271,Válvula 012-0271,VALVULA,EST-012,2023-12-31,Alta
+ACT-0213,Pluviómetro 033-0213,pluviometro,EST-033,2007-03-13,Media
+ACT-0302,Bomba 007-0302,Bomba,EST-007,2014-10-04,Media
+ACT-1491,Tubería 036-1491,Tubería,EST-036,2020-09-11,Media
+ACT-0087,Tubería 032-0087,Tubería,EST-032,2012-11-01,Baja
+ACT-1202,Tubería 038-1202,Tubería,EST-038,2010-01-02,Baja
+ACT-0756,Compuerta 033-0756,Compuerta,EST-033,2019-12-21,Baja
+ACT-0666,Compuerta 022-0666,Compuerta,EST-022,2011-09-16,Media
+ACT-1116,Sensor de nivel 025-1116,Sensor Nivel,EST-025,2010-07-18,Alta
+ACT-1027,Generador 038-1027,Generador,EST-038,2009-01-06,Baja
+ACT-1495,Tablero eléctrico 022-1495,Tablero eléctrico,EST-022,2005-05-16,Media
+ACT-0001,Generador 031-0001,generador eléctrico,EST-031,2007-07-01,Media
+ACT-0391,  BOMBA 013-0391 ,Bomba,EST-013,2016-11-16,Media
+ACT-1285,Bomba 035-1285,Bomba,EST-035,2008-02-17,Alta
+ACT-1163,Tablero eléctrico 025-1163,Tablero eléctrico,EST-025,2018-11-24,Media
+ACT-0752,Generador 008-0752,Generador,EST-008,2010-02-18,Baja
+ACT-0345,Válvula 008-0345,Válvula,EST-008,2021-02-21,Baja
+ACT-0125,Sensor de nivel 037-0125,Sensor de nivel,EST-037,2008-02-25,Baja
+ACT-0016,Válvula 014-0016,Válvula,EST-014,2006-11-02,Media
+ACT-1439,Generador 025-1439,Generador,EST-025,2010-11-09,Alta
+ACT-0616,Bomba 003-0616,Bomba,EST-003,2008-07-19,Media
+ACT-0920,Bomba 001-0920,Bomba,EST-001,2023-08-08,Alta
+ACT-0510,Sensor de nivel 021-0510,Sensor de nivel,EST-021,2006-12-12,Media
+ACT-1304,Pluviómetro 012-1304,pluviometro,EST-012,2018-01-02,Media
+ACT-0142,Pluviómetro 040-0142,Pluviómetro,EST-040,2022-02-13,Media
+ACT-1312,Tubería 025-1312,Tubería,EST-025,2012-08-30,Alta
+ACT-0783,Compuerta 026-0783,Compuerta,EST-026,2022-07-02,Media
+ACT-1316,Tubería 033-1316,Tuberia,EST-033,2019-04-14,Alta
+ACT-1078,Tubería 013-1078,Tubería,EST-013,2014-09-08,Media
+ACT-0270,Tablero eléctrico 002-0270,Tablero eléctrico,EST-002,2016-05-28,Baja
+ACT-0984,Sensor de nivel 007-0984,Sensor de nivel,EST-007,2017-04-24,Baja
+ACT-0776,Sensor de nivel 026-0776,Sensor de nivel,EST-026,2018-02-16,Media
+ACT-0212,Tablero eléctrico 004-0212,tablero electrico,EST-004,2021-09-10,Media
+ACT-0648,Bomba 022-0648,Bomba,EST-022,2018-09-03,Media
+ACT-1048,Bomba 037-1048,Bomba,EST-037,2017-07-09,Alta
+ACT-1173,Pluviómetro 003-1173,Pluviómetro,EST-003,2016-08-15,Baja
+ACT-0068,Sensor de nivel 030-0068,Sensor de nivel,EST-030,2011-04-05,Media
+ACT-0079,Pluviómetro 036-0079,Pluviómetro,EST-036,2014-10-22,Alta
+ACT-0091,Tubería 026-0091,Tubería,EST-026,2022-01-26,Alta
+ACT-1297,Tablero eléctrico 002-1297,tablero electrico,EST-002,2015-03-28,Baja
+ACT-0700,Tubería 025-0700,Tuberia,EST-025,2023-01-02,Media
+ACT-0822,Pluviómetro 025-0822,Pluviómetro,EST-025,2020-02-16,Alta
+ACT-0266,Sensor de nivel 025-0266,Sensor de nivel,EST-025,2021-01-23,Alta
+ACT-0802,Válvula 040-0802,Válvula,EST-040,2011-09-26,Baja
+ACT-0305,Tablero eléctrico 035-0305,Tablero eléctrico,EST-035,2015-11-30,Media
+ACT-0177,Compuerta 012-0177,Compuerta,EST-012,2008-08-15,Media
+ACT-0922,Generador 011-0922,Generador,EST-011,2022-10-17,Alta
+ACT-0748,Tubería 003-0748,Tuberia,EST-003,2009-10-06,Media
+ACT-0537,Tubería 039-0537,tuberia,EST-039,2017-03-21,Media
+ACT-0769,Pluviómetro 034-0769,Pluviómetro,EST-034,2006-12-04,Alta
+ACT-1476,Generador 019-1476,Generador,EST-019,2017-07-29,Media
+ACT-0581,Pluviómetro 015-0581,Pluviómetro,EST-015,2008-12-03,Baja
+ACT-1195,Pluviómetro 038-1195,Pluviómetro,EST-038,2013-11-18,Media
+ACT-1144,Tubería 035-1144,Tuberia,EST-035,2012-11-18,Alta
+ACT-0956,Sensor de nivel 010-0956,Sensor de nivel,EST-010,2018-03-31,Baja
+ACT-0094,Válvula 009-0094,Válvula,EST-009,2014-02-04,Media
+ACT-0310,Compuerta 009-0310,Compuerta,EST-009,2009-12-16,Baja
+ACT-0824,Generador 029-0824,Generador,EST-029,2005-07-26,Media
+ACT-0224,Pluviómetro 018-0224,Pluviómetro,EST-018,2008-06-06,Baja
+ACT-0101,Tablero eléctrico 023-0101,Tablero eléctrico,EST-023,2007-04-19,Alta
+ACT-0642,  GENERADOR 002-0642 ,Generador,EST-002,2022-10-28,Baja
+ACT-1462,Tubería 025-1462,Tubería,EST-025,2021-09-24,Media
+ACT-0090,Tablero eléctrico 032-0090,Tablero eléctrico,EST-032,2007-07-11,Media
+ACT-0445,Pluviómetro 029-0445,Pluviómetro,EST-029,2020-02-06,Media
+ACT-0024,Compuerta 018-0024,compuerta,EST-018,2005-01-08,Media
+ACT-0634,Pluviómetro 006-0634,Pluviómetro,EST-006,2022-12-27,Baja
+ACT-1237,Válvula 004-1237,Válvula,EST-004,2012-02-06,Baja
+ACT-1059,Generador 021-1059,Generador,EST-021,2011-11-13,Media
+ACT-0038,Pluviómetro 016-0038,Pluviómetro,EST-016,2015-03-25,Alta
+ACT-0927,Tablero eléctrico 012-0927,Tablero eléctrico,EST-012,2010-05-30,Baja
+ACT-0952,Sensor de nivel 028-0952,Sensor de nivel,EST-028,2018-06-19,Media
+ACT-0408,Sensor de nivel 009-0408,Sensor de nivel,EST-009,2022-03-03,Baja
+ACT-0123,Pluviómetro 040-0123,Pluviómetro,EST-040,2018-08-17,Alta
+ACT-1120,Generador 023-1120,Generador,EST-023,2011-01-25,Baja
+ACT-1484,Sensor de nivel 025-1484,Sensor de nivel,EST-025,2013-11-14,Baja
+ACT-1300,Compuerta 039-1300,Compuerta,EST-039,2015-10-02,Media
+ACT-0189,Compuerta 004-0189,compuerta,EST-004,2017-06-19,Baja
+ACT-0517,Generador 001-0517,Generador,EST-001,2018-12-03,Media
+ACT-1306,Compuerta 028-1306,Compuerta,EST-028,2019-12-01,Media
+ACT-0578,Pluviómetro 015-0578,Pluviómetro,EST-015,2023-04-17,Alta
+ACT-0165,Pluviómetro 004-0165,Pluviómetro,EST-004,2024-08-23,Baja
+ACT-1157,Generador 010-1157,Generador,EST-010,2011-01-17,Media
+ACT-0361,Sensor de nivel 026-0361,Sensor de nivel,EST-026,2014-05-16,Alta
+ACT-0744,Generador 032-0744,Generador,EST-032,2017-07-17,Media
+ACT-0448,Generador 017-0448,Generador,EST-017,2022-01-21,Baja
+ACT-1024,Válvula 007-1024,Válvula,EST-007,2021-12-10,Baja
+ACT-0215,Válvula 031-0215,Válvula,EST-031,2015-07-05,Media
+ACT-0325,Bomba 021-0325,Bomba,EST-021,2017-03-04,Media
+ACT-0872,Bomba 039-0872,BOMBA ,EST-039,2007-10-09,Media
+ACT-0765,Generador 013-0765,generador eléctrico,EST-013,2012-11-20,Baja
+ACT-1235,Válvula 015-1235,Válvula,EST-015,2005-09-15,Media
+ACT-0144,Válvula 023-0144,valvula,EST-023,2021-01-15,Baja
+ACT-0112,Válvula 030-0112,Válvula,EST-030,2013-04-22,Media
+ACT-1031,Válvula 006-1031,Válvula,EST-006,2013-09-07,Alta
+ACT-1218,Pluviómetro 021-1218,Pluviómetro,EST-021,2020-04-07,Baja
+ACT-1020,Pluviómetro 006-1020,Pluviómetro,EST-006,2019-06-27,Baja
+ACT-1299,Sensor de nivel 028-1299,Sensor Nivel,EST-028,2021-05-26,Media
+ACT-0379,Compuerta 033-0379,Compuerta,EST-033,2009-09-07,Baja
+ACT-0539,Tubería 010-0539,Tubería,EST-010,2015-12-08,Media
+ACT-0582,Bomba 010-0582,Bomba,EST-010,2018-07-28,Media
+ACT-1298,Sensor de nivel 007-1298,Sensor Nivel,EST-007,2020-06-16,Media
+ACT-0958,Generador 031-0958,Generador,EST-031,2023-03-30,Media
+ACT-0447,Válvula 008-0447,Válvula,EST-008,2018-04-30,Media
+ACT-1248,Generador 002-1248,Generador,EST-002,2008-02-18,Media
+ACT-0432,Pluviómetro 038-0432,Pluviómetro,EST-038,2013-05-11,Media
+ACT-0178,Bomba 036-0178,Bomba,EST-036,2017-03-26,Alta
+ACT-1115,Compuerta 028-1115,Compuerta,EST-028,2006-02-01,Media
+ACT-0367,Generador 035-0367,Generador,EST-035,2005-01-09,Baja
+ACT-0810,Compuerta 009-0810,Compuerta,EST-009,2018-05-05,Media
+ACT-0771,Tubería 015-0771,Tubería,EST-015,2015-12-27,Media
+ACT-0882,Sensor de nivel 011-0882,Sensor de nivel,EST-011,2011-11-09,Baja
+ACT-1022,Sensor de nivel 009-1022,Sensor de nivel,EST-009,2015-02-10,Baja
+ACT-0156,Sensor de nivel 014-0156,Sensor de nivel,EST-014,2024-07-13,Baja
+ACT-1211,Válvula 014-1211,Válvula,EST-014,2023-11-04,Baja
+ACT-0818,Sensor de nivel 040-0818,Sensor de nivel,EST-040,2021-08-21,Baja
+ACT-0656,Pluviómetro 033-0656,Pluviómetro,EST-033,2022-05-26,Media
+ACT-0939,Bomba 021-0939,Bomba,EST-021,2006-05-19,Alta
+ACT-0751,Tubería 020-0751,Tubería,EST-020,2023-08-18,Alta
+ACT-0140,Válvula 037-0140,Válvula ,EST-037,2012-02-14,Alta
+ACT-0444,Válvula 025-0444,Válvula,EST-025,2011-01-05,Media
+ACT-1251,Válvula 027-1251,VALVULA,EST-027,2017-03-21,Media
+ACT-1478,Sensor de nivel 006-1478,Sensor de nivel,EST-006,02/02/2011,Alta
+ACT-0879,Bomba 030-0879,Bomba,EST-030,2022-09-06,Media
+ACT-0671,Tubería 005-0671,Tubería,EST-005,2012-12-10,Baja
+ACT-0890,Tablero eléctrico 026-0890,Tablero eléctrico,EST-026,2023-04-01,Baja
+ACT-0283,Sensor de nivel 038-0283,Sensor de nivel,EST-038,2005-11-26,Baja
+ACT-1209,Generador 024-1209,generador eléctrico,EST-024,2019-12-29,Alta
+ACT-1121,Válvula 004-1121,Válvula,EST-004,2024-05-05,Media
+ACT-1104,Bomba 025-1104,Bomba centrífuga,EST-025,2005-08-18,Baja
+ACT-1451,Tubería 019-1451,tuberia,EST-019,2012-09-07,Baja
+ACT-1021,Compuerta 008-1021,Compuerta,EST-008,2012-08-04,Alta
+ACT-0516,Pluviómetro 040-0516,pluviometro,EST-040,2021-12-18,Media
+ACT-0369,Pluviómetro 003-0369,pluviometro,EST-003,2008-01-26,Media
+ACT-1269,Sensor de nivel 001-1269,Sensor de nivel,EST-001,2022-09-10,Media
+ACT-1159,Válvula 025-1159,Válvula,EST-025,2024-02-09,Media
+ACT-1142,Bomba 018-1142,Bomba,EST-018,2017-02-05,Baja
+ACT-0609,Generador 016-0609,Generador,EST-016,2006-09-14,Baja
+ACT-0857,Pluviómetro 022-0857,Pluviómetro,EST-022,2024-02-11,Baja
+ACT-0850,Tubería 034-0850,Tubería,EST-034,2005-11-17,Alta
+ACT-0757,Tubería 002-0757,Tubería,EST-002,2014-11-01,Media
+ACT-0585,Pluviómetro 011-0585,Pluviómetro,EST-011,2024-07-02,Media
+ACT-0411,Sensor de nivel 036-0411,Sensor de nivel,EST-036,2023-03-19,Baja
+ACT-0608,Compuerta 002-0608,Compuerta,EST-002,2013-05-06,Alta
+ACT-1002,Generador 024-1002,Generador,EST-024,2007-04-01,Alta
+ACT-0381,Pluviómetro 035-0381,pluviometro,EST-035,2018-11-04,Media
+ACT-0258,Válvula 025-0258,Válvula,EST-025,2020-10-26,Baja
+ACT-0661,Tablero eléctrico 015-0661,Tablero eléctrico,EST-015,2009-01-12,Baja
+ACT-0352,Válvula 031-0352,Válvula ,EST-031,2018-05-17,Media
+ACT-0344,Compuerta 038-0344,Compuerta,EST-038,2020-10-22,Media
+ACT-1141,Compuerta 026-1141,Compuerta,EST-026,2009-12-13,Media
+ACT-0868,Generador 028-0868,Generador,EST-028,2016-10-13,Media
+ACT-0494,Compuerta 016-0494,Compuerta,EST-016,2012-10-19,Baja
+ACT-1423,Tablero eléctrico 005-1423,Tablero eléctrico,EST-005,2022-07-23,Media
+ACT-1500,Válvula 025-1500,Válvula,EST-025,2015-12-18,Baja
+ACT-0959,Compuerta 011-0959,Compuerta,EST-011,2020-07-11,Media
+ACT-1124,Tubería 035-1124,Tubería,EST-035,2007-05-25,Media
+ACT-0032,Pluviómetro 030-0032,Pluviómetro,EST-030,2014-11-24,Media
+ACT-0469,Pluviómetro 023-0469,Pluviómetro,EST-023,2013-08-23,Alta
+ACT-0473,Tablero eléctrico 020-0473,Tablero eléctrico,EST-020,2021-03-30,Media
+ACT-1244,Válvula 006-1244,Válvula,EST-006,2020-06-04,Media
+ACT-1079,Tubería 023-1079,Tubería,EST-023,03/09/2015,Baja
+ACT-0170,Tubería 035-0170,Tubería,EST-035,2024-06-20,Media
+ACT-0269,Tablero eléctrico 034-0269,Tablero eléctrico,EST-034,25/11/2016,Baja
+ACT-0638,Compuerta 028-0638,compuerta,EST-028,2008-05-18,Baja
+ACT-0682,Sensor de nivel 029-0682,sensor nivel,EST-029,2007-07-22,Media
+ACT-0797,Pluviómetro 004-0797,Pluviómetro,EST-004,2009-05-21,Media
+ACT-1008,Generador 017-1008,Generador,EST-017,2015-05-07,Media
+ACT-0206,Tubería 005-0206,Tubería,EST-005,2020-06-01,Alta
+ACT-0480,Tablero eléctrico 031-0480,Tablero eléctrico,EST-031,2016-05-29,Baja
+ACT-0861,  PLUVIÓMETRO 027-0861 ,pluviometro,EST-027,2016-10-25,Media
+ACT-0652,Sensor de nivel 039-0652,Sensor de nivel,EST-039,2015-04-12,Media
+ACT-0820,Tablero eléctrico 007-0820,Tablero eléctrico,EST-007,2022-09-20,Alta
+ACT-0246,Generador 026-0246,Generador,EST-026,2008-12-19,Baja
+ACT-0457,Tubería 009-0457,Tubería,EST-009,2006-02-04,Media
+ACT-0999,Tablero eléctrico 001-0999,Tablero eléctrico,EST-001,2012-02-27,Baja
+ACT-1473,Generador 039-1473,Generador,EST-039,2020-11-22,Baja
+ACT-0414,Compuerta 018-0414,Compuerta,EST-018,2005-01-28,Media
+ACT-0051,Generador 032-0051,Generador,EST-032,2008-06-09,Baja
+ACT-0273,Tubería 018-0273,Tubería,EST-018,2020-12-26,Baja
+ACT-1109,Pluviómetro 015-1109,Pluviómetro,EST-015,2006-05-08,Media
+ACT-1385,Compuerta 001-1385,Compuerta,EST-001,2007-09-30,Media
+ACT-0252,Compuerta 020-0252,Compuerta,EST-020,2017-05-28,Baja
+ACT-1404,Tubería 008-1404,Tubería,EST-008,2010-06-02,Media
+ACT-0677,Tablero eléctrico 030-0677,tablero electrico,EST-030,2013-05-21,Alta
+ACT-1083,Tablero eléctrico 032-1083,tablero electrico,EST-032,2016-04-02,Media
+ACT-0840,Generador 010-0840,generador eléctrico,EST-010,2016-04-28,Alta
+ACT-1406,Compuerta 007-1406,Compuerta,EST-007,16/10/2022,Baja
+ACT-0365,Pluviómetro 026-0365,Pluviómetro,EST-026,2013-10-02,Media
+ACT-1391,Tubería 019-1391,Tubería,EST-019,2007-06-26,Alta
+ACT-0086,Pluviómetro 007-0086,Pluviómetro,EST-007,2016-10-25,Media
+ACT-1329,  TABLERO ELÉCTRICO 039-1329 ,Tablero eléctrico,EST-039,2019-02-06,Media
+ACT-1185,Generador 012-1185,generador eléctrico,EST-012,2013-01-12,Media
+ACT-0659,Sensor de nivel 008-0659,sensor nivel,EST-008,2009-07-21,Baja
+ACT-0067,Sensor de nivel 004-0067,Sensor de nivel,EST-004,2010-01-21,Baja
+ACT-0312,Válvula 013-0312,valvula,EST-013,2022-07-06,Media
+ACT-0315,Compuerta 017-0315,Compuerta,EST-017,03/09/2007,Media
+ACT-1368,Compuerta 018-1368,Compuerta,EST-018,2016-05-30,Media
+ACT-0453,Sensor de nivel 028-0453,Sensor de nivel,EST-028,2015-10-16,Media
+ACT-1444,Bomba 010-1444,bomba,EST-010,2011-09-18,Media
+ACT-0522,Sensor de nivel 031-0522,Sensor de nivel,EST-031,2008-05-07,Media
+ACT-0418,Tablero eléctrico 012-0418,Tablero eléctrico,EST-012,2020-01-18,Alta
+ACT-0631,Tablero eléctrico 030-0631,Tablero eléctrico,EST-030,2006-09-13,Baja
+ACT-1250,Compuerta 021-1250,Compuerta,EST-021,2008-12-14,Baja
+ACT-0590,Pluviómetro 016-0590,Pluviómetro,EST-016,2015-02-26,Media
+ACT-0050,Tablero eléctrico 040-0050,Tablero eléctrico,EST-040,2021-01-26,Baja
+ACT-0198,Pluviómetro 028-0198,Pluviómetro,EST-028,2018-10-07,Media
+ACT-0598,Generador 014-0598,Generador,EST-014,2020-10-26,Baja
+ACT-0185,Pluviómetro 040-0185,Pluviómetro,EST-040,2007-06-21,Alta
+ACT-0149,Sensor de nivel 016-0149,Sensor de nivel,EST-016,2016-02-06,Baja
+ACT-1123,Generador 008-1123,Generador,EST-008,2011-09-29,Baja
+ACT-1181,Válvula 005-1181,valvula,EST-005,2017-11-28,Media
+ACT-0860,  VÁLVULA 010-0860 ,Válvula,EST-010,2006-04-25,Media
+ACT-0770,Sensor de nivel 037-0770,sensor nivel,EST-037,2023-08-01,Media
+ACT-0159,Tubería 037-0159,Tubería,EST-037,2014-07-21,Alta
+ACT-0934,Tubería 029-0934,Tubería,EST-029,2016-12-30,Media
+ACT-0674,Tablero eléctrico 029-0674,Tablero eléctrico,EST-029,2018-10-18,Baja
+ACT-0240,Compuerta 014-0240,Compuerta,EST-014,2006-08-03,Media
+ACT-0580,Sensor de nivel 025-0580,Sensor de nivel,EST-025,2022-06-03,Media
+ACT-0615,Pluviómetro 033-0615,Pluviómetro,EST-033,2014-08-19,Alta
+ACT-1372,Generador 037-1372,Generador,EST-037,2024-03-15,Media
+ACT-0996,Tubería 037-0996,Tubería,EST-037,2021-01-06,Baja
+ACT-1475,Sensor de nivel 015-1475,Sensor de nivel,EST-015,2023-03-25,Media
+ACT-0641,Generador 014-0641,Generador,EST-014,2015-06-24,Media
+ACT-0330,Generador 033-0330,Generador,EST-033,2015-07-25,Media
+ACT-1150,Pluviómetro 029-1150,pluviometro,EST-029,2012-04-18,Media
+ACT-0899,Sensor de nivel 018-0899,sensor nivel,EST-018,2008-05-10,Baja
+ACT-1255,Pluviómetro 010-1255,Pluviómetro,EST-010,2011-02-05,Baja
+ACT-0155,Tablero eléctrico 031-0155,Tablero eléctrico,EST-031,2014-07-28,Baja
+ACT-0943,Generador 014-0943,Generador,EST-014,2013-09-26,Media
+ACT-1253,Sensor de nivel 012-1253,Sensor de nivel,EST-012,2008-10-05,Baja
+ACT-0880,Bomba 039-0880,Bomba,EST-039,2024-05-26,Alta
+ACT-0633,Bomba 032-0633,Bomba,EST-032,2009-08-22,Media
+ACT-0035,Bomba 009-0035,bomba,EST-009,2011-07-17,Baja
+ACT-0553,Bomba 003-0553,Bomba,EST-003,2023-02-07,Baja
+ACT-0632,Generador 018-0632,Generador,EST-018,2021-08-23,Media
+ACT-0074,Válvula 039-0074,VALVULA,EST-039,2005-04-17,Media
+ACT-0314,Válvula 011-0314,Válvula,EST-011,2011-02-20,Media
+ACT-0979,Pluviómetro 038-0979,Pluviómetro,EST-038,2022-10-18,Media
+ACT-1328,Bomba 028-1328,Bomba centrífuga,EST-028,2010-09-23,Alta
+ACT-0006,Bomba 037-0006,Bomba centrífuga,EST-037,2021-02-21,Alta
+ACT-0854,Compuerta 024-0854,Compuerta,EST-024,2013-12-13,Alta
+ACT-1438,Tubería 015-1438,Tuberia,EST-015,2005-01-30,Media
+ACT-0332,Sensor de nivel 040-0332,Sensor Nivel,EST-040,2007-06-27,Media
+ACT-0405,Sensor de nivel 040-0405,Sensor de nivel,EST-040,2006-12-26,Media
+ACT-0297,Generador 029-0297,generador eléctrico,EST-029,2007-12-02,Media
+ACT-0320,Compuerta 025-0320,Compuerta,EST-025,2009-09-01,Alta
+ACT-0275,Tablero eléctrico 033-0275,tablero electrico,EST-033,2015-01-12,Baja
+ACT-0541,Válvula 030-0541,Válvula,EST-030,2010-03-04,Baja
+ACT-0454,  BOMBA 005-0454 ,Bomba,EST-005,2005-03-03,Media
+ACT-0533,Tubería 035-0533,Tubería,EST-035,2024-06-03,Baja
+ACT-0924,Generador 021-0924,Generador,EST-021,2008-07-23,Alta
+ACT-0124,Generador 002-0124,Generador,EST-002,2022-05-13,Alta
+ACT-1052,Pluviómetro 004-1052,Pluviómetro,EST-004,2018-03-06,Media
+ACT-0735,Tablero eléctrico 008-0735,Tablero eléctrico,EST-008,2006-05-21,Media
+ACT-0991,Tablero eléctrico 015-0991,Tablero eléctrico,EST-015,2010-01-15,Alta
+ACT-0472,Válvula 004-0472,Válvula,EST-004,2009-07-22,Media
+ACT-0210,Generador 037-0210,Generador,EST-037,2011-12-22,Media
+ACT-0750,Tubería 015-0750,tuberia,EST-015,2007-12-05,Baja
+ACT-0561,Válvula 005-0561,Válvula,EST-005,2023-12-14,Baja
+ACT-1385,Compuerta 001-1385,Compuerta,EST-001,2007-09-30,Media
+ACT-0657,Válvula 017-0657,Válvula,EST-017,2013-12-15,Media
+ACT-0809,Tablero eléctrico 027-0809,Tablero eléctrico,EST-027,2013-06-17,Media
+ACT-0929,Tablero eléctrico 040-0929,tablero electrico,EST-040,2005-09-08,Media
+ACT-0777,Sensor de nivel 022-0777,Sensor Nivel,EST-022,2023-07-18,Media
+ACT-0898,Tubería 007-0898,Tubería,EST-007,2012-08-06,Baja
+ACT-0849,Compuerta 033-0849,Compuerta,EST-033,2023-12-16,Baja
+ACT-1043,Compuerta 030-1043,Compuerta,EST-030,2021-09-30,Baja
+ACT-1465,Válvula 021-1465,Válvula ,EST-021,2015-11-15,Media
+ACT-0193,Sensor de nivel 007-0193,Sensor Nivel,EST-007,2019-12-21,Baja
+ACT-0838,Sensor de nivel 031-0838,Sensor de nivel,EST-031,2016-10-08,Media
+ACT-0627,Tablero eléctrico 037-0627,tablero electrico,EST-037,2013-11-02,Media
+ACT-0109,Pluviómetro 028-0109,Pluviómetro,EST-028,2010-06-03,Alta
+ACT-1191,Válvula 020-1191,Válvula,EST-020,2015-10-25,Baja
+ACT-0787,Válvula 028-0787,Válvula,EST-028,2005-08-06,Media
+ACT-0720,Compuerta 034-0720,Compuerta,EST-034,2023-01-09,Baja
+ACT-1175,Sensor de nivel 007-1175,Sensor de nivel,EST-007,2010-06-06,Media
+ACT-0900,Tablero eléctrico 020-0900,Tablero eléctrico,EST-020,2022-01-06,Media
+ACT-0098,Tablero eléctrico 009-0098,Tablero eléctrico,EST-009,2023-02-15,Media
+ACT-0377,Válvula 026-0377,Válvula,EST-026,03/11/2007,Baja
+ACT-0020,Generador 036-0020,Generador,EST-036,2022-08-23,Media
+ACT-0790,Tubería 024-0790,Tubería,EST-024,2012-01-23,Media
+ACT-0587,Tablero eléctrico 019-0587,Tablero eléctrico,EST-019,2018-11-22,Alta
+ACT-1236,Tablero eléctrico 017-1236,Tablero eléctrico,EST-017,2010-10-24,Alta
+ACT-0689,Pluviómetro 008-0689,pluviometro,EST-008,2005-07-11,Baja
+ACT-0775,Válvula 034-0775,Válvula,EST-034,2013-02-20,Alta
+ACT-1378,Bomba 025-1378,Bomba,EST-025,2008-03-07,Media
+ACT-0607,Pluviómetro 009-0607,Pluviómetro,EST-009,2017-06-04,Baja
+ACT-0477,Tablero eléctrico 040-0477,Tablero eléctrico,EST-040,2021-08-09,Alta
+ACT-0571,Pluviómetro 010-0571,Pluviómetro,EST-010,2007-01-21,Media
+ACT-0285,Generador 017-0285,Generador,EST-017,2023-01-05,Media
+ACT-1428,Pluviómetro 018-1428,Pluviómetro,EST-018,2024-03-21,Media
+ACT-1286,Generador 001-1286,Generador,EST-001,2013-10-24,Media
+ACT-1355,Generador 014-1355,Generador,EST-014,2008-07-04,Baja
+ACT-0728,Tubería 013-0728,tuberia,EST-013,2018-05-31,Alta
+ACT-1268,Pluviómetro 024-1268,pluviometro,EST-024,2017-08-20,Media
+ACT-0349,Pluviómetro 007-0349,Pluviómetro,EST-007,2009-07-21,Media
+ACT-0047,Bomba 001-0047,Bomba,EST-001,2013-06-22,Alta
+ACT-0712,Pluviómetro 001-0712,Pluviómetro,EST-001,2014-04-10,Media
+ACT-0645,Compuerta 004-0645,Compuerta,EST-004,2020-09-21,Media
+ACT-1327,Válvula 006-1327,Válvula,EST-006,2017-11-12,Baja
+ACT-0343,Tablero eléctrico 029-0343,Tablero eléctrico,EST-029,2018-03-11,Media
+ACT-1336,Bomba 014-1336,Bomba,EST-014,2009-04-11,Baja
+ACT-0451,Compuerta 037-0451,Compuerta,EST-037,2012-06-13,Baja
+ACT-1359,Generador 013-1359,Generador,EST-013,2010-03-21,Media
+ACT-1210,Compuerta 039-1210,Compuerta,EST-039,2011-12-02,Media
+ACT-0054,Válvula 007-0054,VALVULA,EST-007,2017-05-31,Media
+ACT-0716,Tablero eléctrico 013-0716,Tablero eléctrico,EST-013,2013-11-06,Media
+ACT-0154,Sensor de nivel 031-0154,Sensor de nivel,EST-031,2011-06-21,Media
+ACT-1180,Pluviómetro 031-1180,Pluviómetro,EST-031,2008-07-03,Media
+ACT-0957,Pluviómetro 015-0957,Pluviómetro,EST-015,2012-08-28,Media
+ACT-0153,Pluviómetro 013-0153,Pluviómetro,EST-013,2018-01-15,Media
+ACT-0874,Compuerta 034-0874,Compuerta,EST-034,2007-12-02,Media
+ACT-1338,Bomba 005-1338,bomba,EST-005,2014-07-20,Alta
+ACT-0723,Válvula 029-0723,Válvula ,EST-029,2024-05-26,Media
+ACT-1320,Tubería 028-1320,Tuberia,EST-028,2010-09-26,Media
+ACT-0257,Tubería 004-0257,Tubería,EST-004,2011-08-19,Media
+ACT-0179,Tubería 017-0179,Tubería,EST-017,2008-04-22,Media
+ACT-0157,Sensor de nivel 005-0157,Sensor de nivel,EST-005,2021-10-08,Media
+ACT-0683,Sensor de nivel 039-0683,Sensor de nivel,EST-039,2009-09-23,Media
+ACT-0701,Bomba 012-0701,Bomba,EST-012,2013-04-13,Baja
+ACT-0580,Sensor de nivel 025-0580,Sensor de nivel,EST-025,2022-06-03,Media
+ACT-0066,Válvula 029-0066,Válvula,EST-029,2016-05-28,Alta
+ACT-0935,Sensor de nivel 020-0935,Sensor de nivel,EST-020,2016-11-28,Media
+ACT-1356,Compuerta 004-1356,Compuerta,EST-004,2022-07-24,Alta
+ACT-1176,Generador 017-1176,Generador,EST-017,2011-10-08,Media
+ACT-1102,Pluviómetro 008-1102,Pluviómetro,EST-008,2011-11-09,Alta
+ACT-1427,Generador 022-1427,Generador,EST-022,2016-01-23,Alta
+ACT-1196,Pluviómetro 016-1196,Pluviómetro,EST-016,2010-10-28,Media
+ACT-1353,Sensor de nivel 019-1353,Sensor de nivel,EST-019,2019-05-03,Alta
+ACT-0092,Pluviómetro 037-0092,Pluviómetro,EST-037,2009-04-02,Baja
+ACT-0503,Tubería 003-0503,Tubería,EST-003,2017-04-16,Media
+ACT-1128,Bomba 039-1128,Bomba,EST-039,2023-10-14,Media
+ACT-0221,Generador 023-0221,Generador,EST-023,2007-12-25,Media
+ACT-0521,Tablero eléctrico 020-0521,Tablero eléctrico,EST-020,2020-03-23,Baja
+ACT-0855,Pluviómetro 015-0855,Pluviómetro,EST-015,2022-08-21,Baja
+ACT-0026,Bomba 002-0026,Bomba,EST-002,2023-07-03,Baja
+ACT-1376,Generador 027-1376,Generador,EST-027,2014-08-29,Baja
+ACT-0306,Sensor de nivel 003-0306,Sensor Nivel,EST-003,2024-02-13,Media
+ACT-0725,Compuerta 018-0725,Compuerta,EST-018,2005-10-24,Baja
+ACT-1457,Compuerta 011-1457,Compuerta,EST-011,26/04/2009,Baja
+ACT-0143,Bomba 039-0143,Bomba,EST-039,2012-03-16,Alta
+ACT-1407,Tubería 040-1407,Tubería,EST-040,2015-12-18,Media
+ACT-1485,Sensor de nivel 036-1485,Sensor de nivel,EST-036,2023-09-02,Media
+ACT-0261,Tablero eléctrico 036-0261,Tablero eléctrico,EST-036,2018-09-11,Alta
+ACT-1497,Válvula 011-1497,VALVULA,EST-011,2019-01-02,Baja
+ACT-1431,Válvula 040-1431,Válvula,EST-040,2021-02-05,Media
+ACT-0739,Pluviómetro 032-0739,Pluviómetro,EST-032,2012-11-07,Media
+ACT-0431,Tablero eléctrico 033-0431,tablero electrico,EST-033,2006-07-31,Media
+ACT-1227,Sensor de nivel 017-1227,Sensor de nivel,EST-017,2022-12-22,Alta
+ACT-0378,Compuerta 017-0378,compuerta,EST-017,2024-07-01,Baja
+ACT-0931,Pluviómetro 024-0931,Pluviómetro,EST-024,2022-11-08,Media
+ACT-0624,Tablero eléctrico 006-0624,tablero electrico,EST-006,2019-12-11,Alta
+ACT-1315,Generador 018-1315,Generador,EST-018,2023-12-04,Media
+ACT-0527,Sensor de nivel 026-0527,Sensor Nivel,EST-026,22/08/2021,Media
+ACT-0122,Compuerta 027-0122,Compuerta,EST-027,2022-07-16,Media
+ACT-0228,  BOMBA 001-0228 ,Bomba,EST-001,2013-03-01,Alta
+ACT-0370,Generador 028-0370,Generador,EST-028,2021-12-23,Media
+ACT-0218,Tubería 029-0218,Tubería,EST-029,2022-04-28,Media
+ACT-0998,Tubería 016-0998,Tubería,EST-016,2020-02-29,Baja
+ACT-1333,Sensor de nivel 032-1333,Sensor de nivel,EST-032,2005-03-09,Baja
+ACT-0902,Pluviómetro 004-0902,Pluviómetro,EST-004,2015-01-24,Media
+ACT-0670,Válvula 007-0670,Válvula,EST-007,2015-10-20,Media
+ACT-1004,Generador 018-1004,Generador,EST-018,2019-03-27,Media
+ACT-0148,Tablero eléctrico 003-0148,tablero electrico,EST-003,2011-07-21,Media
+ACT-0001,Generador 031-0001,generador eléctrico,EST-031,2007-07-01,Media
+ACT-0845,Compuerta 015-0845,Compuerta,EST-015,2024-05-13,Alta
+ACT-1361,Sensor de nivel 014-1361,Sensor de nivel,EST-014,2020-04-12,Alta
+ACT-1039,Tablero eléctrico 031-1039,Tablero eléctrico,EST-031,2014-01-13,Media
+ACT-0532,Tubería 021-0532,Tubería,EST-021,2012-04-10,Media
+ACT-0828,Bomba 031-0828,Bomba,EST-031,2016-03-07,Alta
+ACT-0951,Pluviómetro 021-0951,Pluviómetro,EST-021,2010-12-04,Baja
+ACT-0294,Sensor de nivel 020-0294,Sensor de nivel,EST-020,2020-05-23,Baja
+ACT-0353,Generador 005-0353,Generador,EST-005,2024-02-28,Media
+ACT-0181,Sensor de nivel 011-0181,Sensor de nivel,EST-011,2018-01-04,Media
+ACT-0319,Válvula 029-0319,Válvula,EST-029,2021-05-30,Media
+ACT-1247,Válvula 008-1247,Válvula,EST-008,2008-04-12,Alta
+ACT-1062,Válvula 038-1062,Válvula ,EST-038,2024-03-12,Media
+ACT-0022,Generador 013-0022,Generador,EST-013,2005-09-13,Alta
+ACT-0162,Tubería 023-0162,Tubería,EST-023,2021-04-15,Media
+ACT-1005,Pluviómetro 029-1005,Pluviómetro,EST-029,22/02/2020,Baja
+ACT-1122,Generador 026-1122,Generador,EST-026,2011-06-28,Baja
+ACT-0150,Compuerta 008-0150,Compuerta,EST-008,2022-11-10,Alta
+ACT-1403,Pluviómetro 033-1403,Pluviómetro,EST-033,2006-03-27,Media
+ACT-1171,Compuerta 020-1171,Compuerta,EST-020,2015-04-01,Baja
+ACT-0700,Tubería 025-0700,Tuberia,EST-025,2023-01-02,Media
+ACT-0623,Pluviómetro 008-0623,Pluviómetro,EST-008,2006-02-20,Media
+ACT-0364,Sensor de nivel 004-0364,Sensor de nivel,EST-004,2016-02-17,Alta
+ACT-1319,Bomba 024-1319,Bomba centrífuga,EST-024,2012-12-11,Media
+ACT-0136,Tablero eléctrico 031-0136,tablero electrico,EST-031,2015-10-21,Media
+ACT-0415,Compuerta 036-0415,Compuerta,EST-036,2020-07-15,Media
+ACT-0421,Sensor de nivel 037-0421,Sensor de nivel,EST-037,2013-04-13,Media
+ACT-1339,Generador 017-1339,Generador,EST-017,2016-06-01,Baja
+ACT-0669,Sensor de nivel 018-0669,Sensor de nivel,EST-018,2018-04-20,Alta
+ACT-0948,Sensor de nivel 021-0948,Sensor de nivel,EST-021,2021-07-11,Baja
+ACT-0975,Válvula 012-0975,Válvula,EST-012,2011-06-18,Media
+ACT-0127,Tablero eléctrico 039-0127,Tablero eléctrico,EST-039,2019-08-01,Media
+ACT-1186,Tubería 039-1186,Tubería,EST-039,2012-04-06,Media
+ACT-0876,Tubería 029-0876,Tubería,EST-029,2016-09-18,Baja
+ACT-0164,Compuerta 002-0164,Compuerta,EST-002,2020-10-24,Alta
+ACT-1331,Sensor de nivel 031-1331,Sensor de nivel,EST-031,2007-11-03,Alta
+ACT-0326,Tablero eléctrico 037-0326,Tablero eléctrico,EST-037,2023-08-10,Media
+ACT-1301,Bomba 016-1301,Bomba,EST-016,2024-01-06,Media
+ACT-0437,Sensor de nivel 030-0437,Sensor de nivel,EST-030,2020-05-18,Media
+ACT-0858,Pluviómetro 012-0858,Pluviómetro,EST-012,2023-09-26,Baja
+ACT-0119,Pluviómetro 035-0119,Pluviómetro,EST-035,2008-07-09,Media
+ACT-0594,Compuerta 025-0594,Compuerta,EST-025,2008-04-28,Media
+ACT-1357,Compuerta 006-1357,Compuerta,EST-006,2016-05-15,Alta
+ACT-1442,Pluviómetro 030-1442,pluviometro,EST-030,2007-04-11,Media
+ACT-1432,Tubería 006-1432,Tubería,EST-006,2018-02-08,Baja
+ACT-0428,Pluviómetro 031-0428,Pluviómetro,EST-031,2014-10-31,Baja
+ACT-0245,Pluviómetro 034-0245,Pluviómetro,EST-034,2016-02-08,Baja
+ACT-0778,Generador 030-0778,Generador,EST-030,2011-09-30,Media
+ACT-0422,Sensor de nivel 022-0422,Sensor de nivel,EST-022,2005-04-04,Media
+ACT-0362,Tubería 006-0362,Tubería,EST-006,2019-10-31,Alta
+ACT-1035,Tubería 030-1035,Tubería,EST-030,2012-05-01,Media
+ACT-1050,Compuerta 021-1050,Compuerta,EST-021,2007-03-25,Baja
+ACT-1026,Pluviómetro 037-1026,Pluviómetro,EST-037,2005-10-22,Baja
+ACT-0027,Sensor de nivel 008-0027,Sensor de nivel,EST-008,2020-05-01,Media
+ACT-0524,Generador 033-0524,Generador,EST-033,2018-07-16,Baja
+ACT-0034,Bomba 036-0034,Bomba,EST-036,2011-10-08,Alta
+ACT-1215,Tubería 025-1215,tuberia,EST-025,2011-12-26,Media
+ACT-0737,Tablero eléctrico 032-0737,Tablero eléctrico,EST-032,2023-10-11,Media
+ACT-0209,Válvula 039-0209,Válvula,EST-039,2018-03-12,Media
+ACT-0702,Pluviómetro 022-0702,pluviometro,EST-022,2024-02-02,Baja
+ACT-1223,Bomba 035-1223,Bomba,EST-035,2021-11-10,Media
+ACT-0694,Sensor de nivel 019-0694,Sensor de nivel,EST-019,2017-03-05,Baja
+ACT-0673,Tablero eléctrico 031-0673,Tablero eléctrico,EST-031,2023-02-13,Media
+ACT-0113,Tubería 004-0113,Tubería,EST-004,2022-12-07,Alta
+ACT-1106,Válvula 018-1106,Válvula,EST-018,2007-03-18,Media
+ACT-0733,Compuerta 009-0733,Compuerta,EST-009,2019-10-30,Alta
+ACT-1213,Tablero eléctrico 009-1213,Tablero eléctrico,EST-009,2023-04-05,Media
+ACT-0523,Válvula 040-0523,Válvula ,EST-040,2011-03-03,Media
+ACT-0608,Compuerta 002-0608,Compuerta,EST-002,2013-05-06,Alta
+ACT-0321,Pluviómetro 036-0321,Pluviómetro,EST-036,2016-05-24,Alta
+ACT-0097,Bomba 036-0097,Bomba,EST-036,2022-12-06,Media
+ACT-0789,Sensor de nivel 032-0789,Sensor de nivel,EST-032,2022-03-23,Media
+ACT-0037,Generador 026-0037,Generador,EST-026,2021-05-07,Alta
+ACT-0829,Sensor de nivel 029-0829,Sensor de nivel,EST-029,12/04/2011,Media
+ACT-1229,Sensor de nivel 035-1229,Sensor de nivel,EST-035,2020-06-26,Media
+ACT-0906,Pluviómetro 006-0906,Pluviómetro,EST-006,2005-08-10,Baja
+ACT-0815,Bomba 017-0815,Bomba,EST-017,2024-06-23,Alta
+ACT-1234,Compuerta 036-1234,Compuerta,EST-036,2005-07-12,Media
+ACT-0666,Compuerta 022-0666,Compuerta,EST-022,2011-09-16,Media
+ACT-0644,Generador 033-0644,generador eléctrico,EST-033,2014-07-15,Baja
+ACT-1287,Tubería 037-1287,Tubería,EST-037,2007-03-20,Alta
+ACT-0831,Tubería 020-0831,Tuberia,EST-020,2010-11-20,Media
+ACT-0349,Pluviómetro 007-0349,Pluviómetro,EST-007,2009-07-21,Media
+ACT-0544,Válvula 035-0544,Válvula,EST-035,2014-02-28,Baja
+ACT-1252,Sensor de nivel 001-1252,Sensor de nivel,EST-001,2022-03-14,Baja
+ACT-0816,Bomba 038-0816,Bomba,EST-038,2016-04-06,Alta
+ACT-0665,Válvula 012-0665,Válvula,EST-012,2023-12-12,Media
+ACT-0889,Generador 038-0889,Generador,EST-038,2024-06-28,Baja
+ACT-1399,Bomba 003-1399,Bomba,EST-003,2007-01-25,Baja
+ACT-0282,Pluviómetro 024-0282,Pluviómetro,EST-024,2007-08-30,Baja
+ACT-1080,Bomba 001-1080,Bomba,EST-001,2016-07-10,Media
+ACT-1487,Válvula 019-1487,Válvula,EST-019,2007-02-10,Baja
+ACT-0023,Pluviómetro 028-0023,Pluviómetro,EST-028,2010-03-25,Media
+ACT-1036,Válvula 035-1036,Válvula,EST-035,2022-11-06,Alta
+ACT-0363,Generador 003-0363,Generador,EST-003,2017-04-09,Baja
+ACT-0550,Generador 021-0550,Generador,EST-021,2012-01-21,Media
+ACT-1262,Compuerta 013-1262,Compuerta,EST-013,2017-12-28,Alta
+ACT-0869,Tablero eléctrico 030-0869,Tablero eléctrico,EST-030,2006-04-28,Media
+ACT-1440,Tubería 002-1440,Tubería,EST-002,2005-02-22,Alta
+ACT-0259,Compuerta 035-0259,Compuerta,EST-035,2006-01-08,Baja
+ACT-0690,Compuerta 007-0690,Compuerta,EST-007,2020-10-04,Media
+ACT-0116,Compuerta 014-0116,Compuerta,EST-014,2021-05-02,Alta
+ACT-1099,  PLUVIÓMETRO 018-1099 ,Pluviómetro,EST-018,2008-05-22,Media
+ACT-0176,Pluviómetro 034-0176,Pluviómetro,EST-034,2007-04-27,Media
+ACT-1418,Tubería 015-1418,Tubería,EST-015,2008-08-24,Media
+ACT-0871,Compuerta 036-0871,Compuerta,EST-036,2017-12-10,Media
+ACT-1184,Sensor de nivel 006-1184,Sensor Nivel,EST-006,2019-06-09,Media
+ACT-1419,Tablero eléctrico 038-1419,Tablero eléctrico,EST-038,2018-07-25,Media
+ACT-0883,Válvula 001-0883,Válvula ,EST-001,2012-01-08,Baja
+ACT-0667,Tablero eléctrico 005-0667,Tablero eléctrico,EST-005,2013-02-10,Baja
+ACT-0643,Pluviómetro 028-0643,Pluviómetro,EST-028,2020-09-07,Alta
+ACT-1091,Válvula 010-1091,Válvula,EST-010,2020-12-22,Media
+ACT-0202,Generador 019-0202,Generador,EST-019,2022-10-13,Media
+ACT-0758,Tablero eléctrico 007-0758,Tablero eléctrico,EST-007,2009-02-16,Media
+ACT-0513,Generador 016-0513,Generador,EST-016,2014-11-05,Media
+ACT-0800,Tablero eléctrico 039-0800,Tablero eléctrico,EST-039,2022-11-07,Media
+ACT-0599,Compuerta 019-0599,compuerta,EST-019,2013-09-11,Alta
+ACT-1145,Tubería 009-1145,Tuberia,EST-009,2023-09-01,Alta
+ACT-0540,Sensor de nivel 012-0540,sensor nivel,EST-012,2007-12-14,Baja
+ACT-0384,Tablero eléctrico 039-0384,Tablero eléctrico,EST-039,2010-10-06,Media
+ACT-1076,Bomba 018-1076,Bomba,EST-018,2007-06-16,Media
+ACT-1483,Generador 031-1483,Generador,EST-031,2007-06-20,Media
+ACT-0962,Bomba 018-0962,bomba,EST-018,2016-04-15,Media
+ACT-1132,Tubería 013-1132,Tubería,EST-013,2020-05-31,Media
+ACT-1469,Compuerta 009-1469,Compuerta,EST-009,2007-04-06,Media
+ACT-1241,Tablero eléctrico 031-1241,Tablero eléctrico,EST-031,18/06/2015,Media
+ACT-1339,Generador 017-1339,Generador,EST-017,2016-06-01,Baja
+ACT-0606,Compuerta 011-0606,Compuerta,EST-011,17/10/2014,Media
+ACT-1000,Sensor de nivel 017-1000,Sensor de nivel,EST-017,2017-08-31,Baja
+ACT-0877,Válvula 010-0877,valvula,EST-010,2015-01-17,Media
+ACT-0393,Válvula 025-0393,valvula,EST-025,2007-11-13,Baja
+ACT-0989,Bomba 040-0989,Bomba centrífuga,EST-040,2015-05-23,Media
+ACT-1194,Válvula 039-1194,valvula,EST-039,2013-05-06,Media
+ACT-0938,Sensor de nivel 021-0938,sensor nivel,EST-021,2020-07-25,Baja
+ACT-1136,Pluviómetro 027-1136,Pluviómetro,EST-027,2011-01-07,Baja
+ACT-0126,Pluviómetro 010-0126,Pluviómetro,EST-010,2009-03-05,Alta
+ACT-0287,Bomba 040-0287,bomba,EST-040,2014-07-24,Alta
+ACT-0611,Tubería 031-0611,Tubería,EST-031,2009-09-25,Media
+ACT-0230,Tablero eléctrico 034-0230,tablero electrico,EST-034,2007-11-22,Media
+ACT-0463,Sensor de nivel 029-0463,Sensor de nivel,EST-029,2005-11-02,Media
+ACT-0563,Bomba 023-0563,Bomba centrífuga,EST-023,2015-12-21,Alta
+ACT-1072,Pluviómetro 030-1072,Pluviómetro,EST-030,2015-09-01,Media
+ACT-1461,Tubería 040-1461,tuberia,EST-040,2011-07-12,Media
+ACT-1167,Pluviómetro 024-1167,pluviometro,EST-024,2020-11-16,Baja
+ACT-1112,Tubería 030-1112,Tuberia,EST-030,2022-11-04,Media
+ACT-0504,Bomba 030-0504,Bomba,EST-030,2013-02-17,Alta
+ACT-0674,Tablero eléctrico 029-0674,Tablero eléctrico,EST-029,2018-10-18,Baja
+ACT-0549,Sensor de nivel 009-0549,Sensor de nivel,EST-009,2024-08-13,Alta
+ACT-0219,Válvula 022-0219,Válvula,EST-022,2017-01-23,Alta
+ACT-0499,Tubería 005-0499,Tubería,EST-005,2005-06-23,Media
+ACT-0427,Generador 015-0427,Generador,EST-015,2007-09-14,Alta
+ACT-1119,Pluviómetro 028-1119,Pluviómetro,EST-028,2010-05-17,Media
+ACT-0299,Válvula 021-0299,Válvula,EST-021,2009-10-21,Media
+ACT-0036,Bomba 010-0036,Bomba,EST-010,2011-01-14,Baja
+ACT-0354,Pluviómetro 014-0354,Pluviómetro,EST-014,2013-04-14,Media
+ACT-0711,Pluviómetro 024-0711,Pluviómetro,EST-024,2013-07-19,Media
+ACT-0501,Pluviómetro 003-0501,Pluviómetro,EST-003,2023-05-23,Media
+ACT-0372,Tablero eléctrico 016-0372,Tablero eléctrico,EST-016,2007-11-26,Alta
+ACT-1040,Bomba 035-1040,Bomba,EST-035,2023-05-02,Baja
+ACT-0834,Tablero eléctrico 039-0834,Tablero eléctrico,EST-039,2007-08-17,Media
+ACT-0502,Compuerta 037-0502,Compuerta,EST-037,2011-02-23,Baja
+ACT-1369,Sensor de nivel 006-1369,Sensor de nivel,EST-006,2012-04-11,Baja
+ACT-0225,Pluviómetro 008-0225,Pluviómetro,EST-008,2015-05-02,Baja
+ACT-0235,Válvula 019-0235,Válvula,EST-019,2017-04-24,Media
+ACT-0684,Compuerta 014-0684,Compuerta,EST-014,2009-06-16,Media
+ACT-0457,Tubería 009-0457,Tubería,EST-009,2006-02-04,Media
+ACT-0436,Compuerta 035-0436,Compuerta,EST-035,2012-03-11,Media
+ACT-1455,Generador 028-1455,Generador,EST-028,2005-07-07,Media
+ACT-0885,Bomba 002-0885,Bomba,EST-002,2022-06-08,Media
+ACT-0955,Tubería 001-0955,Tubería,EST-001,19/02/2019,Baja
+ACT-0846,Bomba 018-0846,bomba,EST-018,2019-03-21,Media
+ACT-0811,Compuerta 018-0811,Compuerta,EST-018,2006-05-03,Baja
+ACT-0545,Pluviómetro 004-0545,Pluviómetro,EST-004,2011-06-06,Media
+ACT-0784,Tubería 011-0784,Tuberia,EST-011,2020-04-16,Media
+ACT-1212,Tubería 012-1212,Tubería,EST-012,2018-09-30,Baja
+ACT-1111,Sensor de nivel 001-1111,Sensor de nivel,EST-001,2018-05-26,Baja
+ACT-1344,Generador 013-1344,Generador,EST-013,2007-08-16,Media
+ACT-0773,Compuerta 009-0773,Compuerta,EST-009,2012-03-21,Media
+ACT-1429,Generador 021-1429,Generador,EST-021,2020-11-01,Media
+ACT-0547,Generador 039-0547,Generador,EST-039,2015-06-29,Alta
+ACT-0279,Tubería 036-0279,Tubería,EST-036,2013-07-26,Baja
+ACT-0835,Compuerta 032-0835,Compuerta,EST-032,2019-08-07,Media
+ACT-0375,Bomba 012-0375,Bomba,EST-012,2022-11-20,Alta
+ACT-0396,Válvula 006-0396,Válvula ,EST-006,2010-09-15,Media
+ACT-1348,Pluviómetro 013-1348,Pluviómetro,EST-013,2024-06-12,Media
+ACT-1239,Sensor de nivel 002-1239,Sensor de nivel,EST-002,2016-11-03,Media
+ACT-1085,Generador 007-1085,Generador,EST-007,2020-02-02,Media
+ACT-0727,Válvula 001-0727,Válvula,EST-001,2009-07-10,Media
+ACT-1249,Tablero eléctrico 007-1249,Tablero eléctrico,EST-007,2006-10-16,Alta
+ACT-0313,Generador 039-0313,Generador,EST-039,2017-02-11,Media
+ACT-1096,Compuerta 011-1096,Compuerta,EST-011,2005-04-06,Media
+ACT-0705,Válvula 001-0705,Válvula,EST-001,2016-02-12,Baja
+ACT-0115,Sensor de nivel 006-0115,Sensor de nivel,EST-006,2009-08-25,Baja
+ACT-1006,Sensor de nivel 017-1006,Sensor de nivel,EST-017,2022-07-09,Media
+ACT-1153,Sensor de nivel 024-1153,Sensor de nivel,EST-024,2019-12-01,Alta
+ACT-1477,Bomba 005-1477,Bomba,EST-005,2010-04-18,Media
+ACT-1134,Sensor de nivel 001-1134,Sensor de nivel,EST-001,2012-04-08,Alta
+ACT-0449,Válvula 003-0449,Válvula ,EST-003,2006-04-27,Media
+ACT-0128,Compuerta 002-0128,Compuerta,EST-002,2007-05-22,Alta
+ACT-1275,Generador 002-1275,Generador,EST-002,06/11/2010,Media
+ACT-0419,Generador 025-0419,Generador,EST-025,2005-05-07,Baja
+ACT-0072,Tablero eléctrico 018-0072,Tablero eléctrico,EST-018,2020-12-14,Alta
+ACT-0901,Pluviómetro 030-0901,Pluviómetro,EST-030,2010-08-04,Baja
+ACT-1304,  PLUVIÓMETRO 012-1304 ,pluviometro,EST-012,2018-01-02,Media
+ACT-0040,Tablero eléctrico 020-0040,Tablero eléctrico,EST-020,2024-04-20,Media
+ACT-0184,Bomba 020-0184,BOMBA ,EST-020,2009-01-05,Baja
+ACT-1203,Compuerta 028-1203,compuerta,EST-028,2007-07-17,Baja
+ACT-0169,Tubería 017-0169,Tubería,EST-017,2005-02-02,Media
+ACT-1030,Sensor de nivel 036-1030,Sensor de nivel,EST-036,2016-08-13,Baja
+ACT-0061,Pluviómetro 031-0061,Pluviómetro,EST-031,2021-10-10,Media
+ACT-1161,Tubería 019-1161,Tubería,EST-019,2021-10-18,Media
+ACT-0646,Sensor de nivel 031-0646,Sensor de nivel,EST-031,2011-01-17,Media
+ACT-0933,Compuerta 033-0933,Compuerta,EST-033,2024-01-17,Baja
+ACT-0995,Bomba 005-0995,Bomba,EST-005,2008-02-14,Media
+ACT-1472,Generador 034-1472,generador eléctrico,EST-034,2023-01-22,Media
+ACT-0490,Pluviómetro 015-0490,Pluviómetro,EST-015,2023-10-24,Media
+ACT-0786,Generador 030-0786,Generador,EST-030,2012-03-30,Alta
+ACT-0799,Compuerta 025-0799,Compuerta,EST-025,2022-10-30,Media
+ACT-0675,Tablero eléctrico 030-0675,Tablero eléctrico,EST-030,2023-09-28,Media
+ACT-0338,Generador 006-0338,Generador,EST-006,2018-01-23,Alta
+ACT-0080,Generador 023-0080,Generador,EST-023,2018-10-15,Baja
+ACT-1445,Compuerta 015-1445,Compuerta,EST-015,2022-11-21,Media
+ACT-1001,Generador 027-1001,Generador,EST-027,2021-12-06,Media
+ACT-0518,Pluviómetro 008-0518,pluviometro,EST-008,2006-06-26,Baja
+ACT-0417,Generador 029-0417,Generador,EST-029,2019-11-15,Baja
+ACT-0242,Válvula 036-0242,VALVULA,EST-036,2015-12-25,Baja
+ACT-0755,Bomba 014-0755,Bomba,EST-014,2007-01-09,Baja
+ACT-0655,Tablero eléctrico 007-0655,Tablero eléctrico,EST-007,2020-10-18,Media
+ACT-1404,Tubería 008-1404,Tubería,EST-008,2010-06-02,Media
+ACT-0301,Válvula 008-0301,valvula,EST-008,2018-04-18,Media
+ACT-0640,Válvula 023-0640,Válvula,EST-023,2010-12-17,Alta
+ACT-0939,Bomba 021-0939,Bomba,EST-021,2006-05-19,Alta
+ACT-0096,Sensor de nivel 014-0096,Sensor de nivel,EST-014,2014-09-08,Media
+ACT-1329,Tablero eléctrico 039-1329,Tablero eléctrico,EST-039,2019-02-06,Media
+ACT-1143,Generador 017-1143,Generador,EST-017,2011-04-30,Media
+ACT-1467,Generador 033-1467,Generador,EST-033,2009-01-03,Media
+ACT-1216,Tubería 004-1216,Tubería,EST-004,2009-12-01,Media
+ACT-0385,Pluviómetro 035-0385,Pluviómetro,EST-035,2012-08-29,Media
+ACT-0241,Bomba 013-0241,Bomba,EST-013,2023-05-25,Media
+ACT-0346,Compuerta 038-0346,Compuerta,EST-038,2008-03-11,Media
+ACT-0487,Generador 004-0487,Generador,EST-004,2012-04-11,Alta
+ACT-0679,Generador 036-0679,Generador,EST-036,2005-05-06,Alta
+ACT-0483,Generador 017-0483,Generador,EST-017,2020-06-03,Media
+ACT-0985,Válvula 034-0985,Válvula,EST-034,2008-02-20,Media
+ACT-1164,Tablero eléctrico 011-1164,Tablero eléctrico,EST-011,2016-10-02,Media
+ACT-0228,Bomba 001-0228,Bomba,EST-001,2013-03-01,Alta
+ACT-0639,Compuerta 017-0639,compuerta,EST-017,2019-05-11,Media
+ACT-0718,Generador 040-0718,Generador,EST-040,2022-09-25,Alta
+ACT-0595,Sensor de nivel 021-0595,Sensor de nivel,EST-021,2017-04-16,Alta
+ACT-1281,Tablero eléctrico 037-1281,Tablero eléctrico,EST-037,2012-03-20,Media
+ACT-1447,Tubería 010-1447,Tubería,EST-010,2009-06-29,Media
+ACT-0867,Tubería 002-0867,Tubería,EST-002,2018-05-22,Media
+ACT-0892,Pluviómetro 040-0892,Pluviómetro,EST-040,2019-12-16,Alta
+ACT-0878,Pluviómetro 012-0878,Pluviómetro,EST-012,2023-02-27,Media
+ACT-0267,Tablero eléctrico 026-0267,tablero electrico,EST-026,2005-06-09,Baja
+ACT-1182,Válvula 040-1182,Válvula,EST-040,2009-12-24,Baja
+ACT-0337,Tablero eléctrico 011-0337,Tablero eléctrico,EST-011,2010-09-12,Media
+ACT-1349,Compuerta 030-1349,Compuerta,EST-030,2018-10-19,Baja
+ACT-1307,Tablero eléctrico 005-1307,Tablero eléctrico,EST-005,2007-01-21,Media
+ACT-0772,Válvula 017-0772,Válvula,EST-017,2019-10-26,Media
+ACT-1010,Generador 011-1010,Generador,EST-011,2017-07-16,Media
+ACT-0908,Sensor de nivel 039-0908,Sensor de nivel,EST-039,2009-04-10,Media
+ACT-1183,Tubería 005-1183,Tubería,EST-005,2006-05-14,Media
+ACT-0200,Pluviómetro 007-0200,pluviometro,EST-007,2022-09-22,Baja
+ACT-0823,Válvula 001-0823,Válvula,EST-001,2014-07-20,Media
+ACT-1172,Sensor de nivel 015-1172,Sensor de nivel,EST-015,2017-09-23,Baja
+ACT-0916,Pluviómetro 027-0916,Pluviómetro,EST-027,2013-03-17,Media
+ACT-1094,Válvula 030-1094,Válvula,EST-030,2019-07-28,Media
+ACT-0070,Compuerta 033-0070,Compuerta,EST-033,2019-01-25,Baja
+ACT-0763,Válvula 026-0763,Válvula,EST-026,2008-06-27,Alta
+ACT-1098,Pluviómetro 024-1098,pluviometro,EST-024,2013-05-07,Baja
+ACT-1386,Pluviómetro 027-1386,Pluviómetro,EST-027,2020-11-11,Baja
+ACT-0057,Tubería 005-0057,Tubería,EST-005,19/08/2014,Media
+ACT-1381,Tablero eléctrico 018-1381,Tablero eléctrico,EST-018,2019-11-19,Baja
+ACT-1204,Sensor de nivel 004-1204,Sensor de nivel,EST-004,2012-07-29,Alta
+ACT-0077,Generador 003-0077,Generador,EST-003,2010-05-21,Alta
+ACT-1334,Generador 006-1334,Generador,EST-006,2016-02-15,Alta
+ACT-0890,Tablero eléctrico 026-0890,Tablero eléctrico,EST-026,2023-04-01,Baja
+ACT-0807,Tablero eléctrico 019-0807,Tablero eléctrico,EST-019,2011-05-31,Alta
+ACT-0373,Sensor de nivel 035-0373,sensor nivel,EST-035,2012-09-06,Alta
+ACT-0512,Tubería 019-0512,Tubería,EST-019,2022-10-26,Media
+ACT-1044,Compuerta 024-1044,Compuerta,EST-024,2017-07-13,Media
+ACT-0710,Tubería 005-0710,Tubería,EST-005,2021-07-02,Baja
+ACT-1436,Sensor de nivel 013-1436,sensor nivel,EST-013,2006-05-22,Baja
+ACT-0015,Generador 037-0015,Generador,EST-037,2020-12-14,Media
+ACT-1496,Sensor de nivel 024-1496,Sensor de nivel,EST-024,2011-12-28,Media
+ACT-1416,Bomba 002-1416,Bomba,EST-002,2008-10-06,Alta
+ACT-1270,Bomba 003-1270,Bomba,EST-003,2019-10-29,Baja
+ACT-0579,Válvula 022-0579,Válvula,EST-022,2020-10-29,Media
+ACT-0662,Tablero eléctrico 009-0662,Tablero eléctrico,EST-009,2018-11-18,Media
+ACT-0654,Sensor de nivel 005-0654,sensor nivel,EST-005,2013-09-12,Baja
+ACT-1393,Tubería 020-1393,Tubería,EST-020,2020-03-06,Baja
+ACT-0983,Sensor de nivel 008-0983,Sensor de nivel,EST-008,2010-03-24,Media
+ACT-0492,Generador 029-0492,Generador,EST-029,2013-08-28,Media
+ACT-1341,Válvula 029-1341,Válvula,EST-029,2023-03-20,Media
+ACT-0843,Sensor de nivel 022-0843,Sensor de nivel,EST-022,2020-01-30,Alta
+ACT-0382,Compuerta 002-0382,Compuerta,EST-002,2021-07-18,Baja
+ACT-0546,Compuerta 034-0546,Compuerta,EST-034,2012-06-15,Alta
+ACT-0460,Tubería 021-0460,Tubería,EST-021,2020-01-08,Media
+ACT-0612,Tubería 030-0612,Tubería,EST-030,2007-08-15,Baja
+ACT-0268,Compuerta 034-0268,Compuerta,EST-034,2009-01-20,Media
+ACT-1016,Generador 022-1016,Generador,EST-022,2017-11-30,Alta
+ACT-0446,Pluviómetro 003-0446,Pluviómetro,EST-003,2009-10-02,Media
+ACT-0410,Tablero eléctrico 016-0410,tablero electrico,EST-016,12/12/2019,Alta
+ACT-1351,Compuerta 004-1351,Compuerta,EST-004,2015-11-22,Media
+ACT-0049,Bomba 005-0049,Bomba,EST-005,2007-07-04,Baja
+ACT-1421,Generador 032-1421,Generador,EST-032,2016-08-12,Media
+ACT-0475,Compuerta 005-0475,Compuerta,EST-005,2012-09-05,Baja
+ACT-0944,Bomba 028-0944,Bomba,EST-028,2013-07-11,Baja
+ACT-1049,Pluviómetro 034-1049,pluviometro,EST-034,2018-10-07,Media
+ACT-1110,Sensor de nivel 016-1110,sensor nivel,EST-016,2019-05-15,Baja
+ACT-0610,Tubería 024-0610,tuberia,EST-024,2024-06-02,Baja
+ACT-1471,Tubería 014-1471,Tuberia,EST-014,2009-01-24,Media
+ACT-0395,Sensor de nivel 011-0395,sensor nivel,EST-011,2011-12-07,Alta
+ACT-1317,Pluviómetro 037-1317,pluviometro,EST-037,2020-07-06,Media
+ACT-1379,Sensor de nivel 039-1379,Sensor de nivel,EST-039,2024-02-04,Baja
+ACT-0621,Compuerta 040-0621,Compuerta,EST-040,2010-10-29,Baja
+ACT-0680,Pluviómetro 009-0680,pluviometro,EST-009,2021-05-04,Baja
+ACT-0544,Válvula 035-0544,Válvula,EST-035,2014-02-28,Baja
+ACT-1228,Sensor de nivel 028-1228,Sensor de nivel,EST-028,2022-06-27,Alta
+ACT-0602,Sensor de nivel 019-0602,Sensor de nivel,EST-019,2014-01-03,Media
+ACT-1101,Bomba 033-1101,Bomba,EST-033,2023-02-26,Baja
+ACT-0804,Bomba 013-0804,Bomba,EST-013,10/11/2018,Media
+ACT-0911,Válvula 039-0911,Válvula,EST-039,2021-04-25,Alta
+ACT-0387,Sensor de nivel 029-0387,sensor nivel,EST-029,2017-06-13,Baja
+ACT-1231,Generador 023-1231,Generador,EST-023,2016-11-23,Baja
+ACT-0704,Pluviómetro 036-0704,Pluviómetro,EST-036,2019-09-04,Baja
+ACT-0493,Válvula 012-0493,Válvula,EST-012,2021-04-11,Media
+ACT-0821,Generador 034-0821,generador eléctrico,EST-034,2012-01-30,Baja
+ACT-0576,Tubería 012-0576,tuberia,EST-012,17/12/2021,Alta
+ACT-0442,Tubería 003-0442,Tuberia,EST-003,2011-08-12,Media
+ACT-1054,Tablero eléctrico 003-1054,Tablero eléctrico,EST-003,2021-12-09,Baja
+ACT-1492,Válvula 020-1492,Válvula,EST-020,2020-11-29,Baja
+ACT-1013,Pluviómetro 004-1013,Pluviómetro,EST-004,2023-11-01,Media
+ACT-0542,Tablero eléctrico 001-0542,Tablero eléctrico,EST-001,2019-01-06,Baja
+ACT-0511,Pluviómetro 023-0511,Pluviómetro,EST-023,2019-11-14,Media
+ACT-0626,Tubería 035-0626,Tubería,EST-035,2019-03-10,Baja
+ACT-1066,Bomba 037-1066,Bomba,EST-037,2010-09-18,Baja
+ACT-1174,Generador 032-1174,Generador,EST-032,2017-02-02,Media
+ACT-0141,Sensor de nivel 027-0141,Sensor de nivel,EST-027,2014-05-15,Alta
+ACT-0742,Válvula 005-0742,valvula,EST-005,2006-10-26,Baja
+ACT-0853,Válvula 025-0853,Válvula,EST-025,2019-04-22,Media
+ACT-1019,Sensor de nivel 035-1019,Sensor Nivel,EST-035,2009-08-25,Baja
+ACT-1200,Tubería 032-1200,Tubería,EST-032,2014-12-25,Media
+ACT-0676,Tablero eléctrico 006-0676,Tablero eléctrico,EST-006,2008-01-17,Media
+ACT-1446,Generador 016-1446,generador eléctrico,EST-016,2009-02-23,Baja
+ACT-1482,Sensor de nivel 008-1482,Sensor de nivel,EST-008,2021-09-06,Baja
+ACT-1335,Compuerta 038-1335,Compuerta,EST-038,2019-04-08,Alta
+ACT-1100,Pluviómetro 008-1100,Pluviómetro,EST-008,06/10/2021,Media
+ACT-1498,Generador 025-1498,Generador,EST-025,2018-08-19,Baja
+ACT-0658,Tablero eléctrico 036-0658,Tablero eléctrico,EST-036,2021-03-10,Alta
+ACT-0577,Tubería 003-0577,Tubería,EST-003,2010-01-26,Baja
+ACT-0764,Bomba 030-0764,Bomba,EST-030,2007-06-04,Media
+ACT-0060,Compuerta 019-0060,Compuerta,EST-019,2022-08-24,Media
+ACT-0083,Bomba 027-0083,Bomba,EST-027,2015-10-28,Alta
+ACT-0949,Tablero eléctrico 034-0949,Tablero eléctrico,EST-034,20/05/2017,Baja
+ACT-1105,Sensor de nivel 023-1105,Sensor de nivel,EST-023,2013-10-19,Media
+ACT-1271,Sensor de nivel 002-1271,Sensor de nivel,EST-002,2015-07-12,Media
+ACT-0118,Compuerta 001-0118,Compuerta,EST-001,2008-11-16,Alta
+ACT-0557,Generador 002-0557,Generador,EST-002,2024-09-05,Baja
+ACT-0173,Generador 039-0173,Generador,EST-039,2023-07-31,Baja
+ACT-0304,Compuerta 016-0304,Compuerta,EST-016,2012-09-01,Media
+ACT-0613,Bomba 027-0613,Bomba,EST-027,2016-02-24,Baja
+ACT-0862,Tubería 022-0862,Tubería,EST-022,2010-06-05,Media
+ACT-0481,Tubería 004-0481,Tubería,EST-004,2018-07-29,Media
+ACT-0699,Válvula 005-0699,Válvula,EST-005,2024-06-22,Alta
+ACT-0455,Tablero eléctrico 027-0455,Tablero eléctrico,EST-027,2014-09-11,Media
+ACT-0309,Pluviómetro 016-0309,Pluviómetro,EST-016,2015-09-16,Media
+ACT-0138,Tablero eléctrico 025-0138,Tablero eléctrico,EST-025,2017-02-05,Alta
+ACT-0366,Pluviómetro 002-0366,Pluviómetro,EST-002,2016-07-05,Baja
+ACT-0105,Tablero eléctrico 031-0105,Tablero eléctrico,EST-031,2019-09-27,Baja
+ACT-1207,Generador 039-1207,Generador,EST-039,2007-09-27,Media
+ACT-0303,Generador 037-0303,Generador,EST-037,2012-09-17,Alta
+ACT-0796,Compuerta 010-0796,Compuerta,EST-010,2013-12-06,Media
+ACT-1152,Generador 004-1152,Generador,EST-004,2018-12-01,Alta
+ACT-1033,Tablero eléctrico 028-1033,Tablero eléctrico,EST-028,2008-12-11,Alta
+ACT-0286,Tubería 027-0286,Tuberia,EST-027,2011-08-21,Alta
+ACT-1168,Sensor de nivel 032-1168,Sensor de nivel,EST-032,2017-03-01,Media
+ACT-0151,Generador 006-0151,Generador,EST-006,2006-09-24,Alta
+ACT-0741,Generador 017-0741,Generador,EST-017,2009-05-04,Alta
+ACT-0622,Generador 020-0622,generador eléctrico,EST-020,2023-01-31,Baja
+ACT-0526,Válvula 015-0526,Válvula,EST-015,2007-08-01,Media
+ACT-0400,Pluviómetro 031-0400,Pluviómetro,EST-031,2019-02-16,Media
+ACT-1086,Válvula 034-1086,Válvula,EST-034,2018-07-28,Media
+ACT-1075,Bomba 010-1075,Bomba centrífuga,EST-010,2006-07-24,Baja
+ACT-1205,Bomba 011-1205,Bomba,EST-011,2020-02-16,Alta
+ACT-0041,Bomba 008-0041,BOMBA ,EST-008,2015-10-13,Media
+ACT-0821,Generador 034-0821,generador eléctrico,EST-034,2012-01-30,Baja
+ACT-0171,Bomba 029-0171,bomba,EST-029,2009-06-11,Media
+ACT-0794,Compuerta 018-0794,Compuerta,EST-018,2016-04-23,Media
+ACT-1401,Sensor de nivel 037-1401,Sensor de nivel,EST-037,2023-01-20,Media
+ACT-1479,Tubería 011-1479,Tuberia,EST-011,2023-06-12,Baja
+ACT-0247,Sensor de nivel 017-0247,sensor nivel,EST-017,2019-12-21,Baja
+ACT-0452,Compuerta 031-0452,Compuerta,EST-031,2013-04-10,Media
+ACT-1434,Válvula 001-1434,Válvula,EST-001,2012-09-22,Media
+ACT-1343,Válvula 023-1343,Válvula,EST-023,2007-01-06,Media
+ACT-1219,Tubería 026-1219,Tubería,EST-026,2015-05-17,Baja
+ACT-0681,Tablero eléctrico 013-0681,Tablero eléctrico,EST-013,2014-03-19,Media
+ACT-0706,Sensor de nivel 001-0706,sensor nivel,EST-001,2011-01-10,Media
+ACT-0830,Bomba 007-0830,Bomba,EST-007,2022-05-12,Media
+ACT-1197,Compuerta 011-1197,Compuerta,EST-011,2007-06-16,Media
+ACT-0732,Tablero eléctrico 012-0732,Tablero eléctrico,EST-012,2010-04-24,Media
+ACT-0691,Sensor de nivel 036-0691,Sensor Nivel,EST-036,2005-09-13,Media
+ACT-1038,Compuerta 021-1038,Compuerta,EST-021,04/02/2012,Baja
+ACT-1189,Sensor de nivel 009-1189,Sensor Nivel,EST-009,2020-10-15,Alta
+ACT-1217,Pluviómetro 036-1217,pluviometro,EST-036,2013-11-05,Media
+ACT-0767,Tubería 027-0767,Tuberia,EST-027,2006-10-01,Media
+ACT-1382,Tablero eléctrico 007-1382,Tablero eléctrico,EST-007,2021-09-20,Media
+ACT-0968,Tablero eléctrico 031-0968,tablero electrico,EST-031,2017-07-07,Baja
+ACT-1352,Sensor de nivel 023-1352,Sensor de nivel,EST-023,2008-06-03,Media
+ACT-0392,Generador 021-0392,Generador,EST-021,2012-08-23,Alta
+ACT-1148,Bomba 021-1148,Bomba,EST-021,2006-06-03,Alta
+ACT-0597,Pluviómetro 034-0597,Pluviómetro,EST-034,2018-07-18,Baja
+ACT-0978,Compuerta 025-0978,Compuerta,EST-025,2020-05-09,Baja
+ACT-0137,Bomba 007-0137,Bomba,EST-007,2019-01-24,Baja
+ACT-0474,Válvula 017-0474,Válvula,EST-017,2023-07-08,Media
+ACT-0743,Tablero eléctrico 004-0743,Tablero eléctrico,EST-004,2005-02-05,Media
+ACT-0947,Bomba 022-0947,bomba,EST-022,2009-06-17,Alta
+ACT-0203,Tubería 028-0203,Tubería,EST-028,2017-08-23,Media
+ACT-1337,Tablero eléctrico 010-1337,Tablero eléctrico,EST-010,2005-01-06,Alta
+ACT-1264,Válvula 019-1264,Válvula,EST-019,2014-07-27,Baja
+ACT-0973,Válvula 018-0973,Válvula,EST-018,2009-06-05,Baja
+ACT-0740,Tablero eléctrico 003-0740,Tablero eléctrico,EST-003,2023-10-10,Media
+ACT-0386,Tubería 013-0386,Tubería,EST-013,2018-06-29,Baja
+ACT-0084,Válvula 006-0084,Válvula,EST-006,2014-10-05,Media
+ACT-1277,  BOMBA 004-1277 ,bomba,EST-004,2024-02-28,Media
+ACT-0456,Pluviómetro 025-0456,Pluviómetro,EST-025,2014-07-05,Baja
+ACT-0216,Generador 038-0216,Generador,EST-038,2019-01-13,Alta
+ACT-0328,Tubería 022-0328,Tubería,EST-022,2020-09-17,Alta
+ACT-0351,Tablero eléctrico 020-0351,Tablero eléctrico,EST-020,2015-01-18,Media
+ACT-0620,Tablero eléctrico 024-0620,Tablero eléctrico,EST-024,2016-11-09,Media
+ACT-0383,Bomba 029-0383,BOMBA ,EST-029,2023-08-17,Alta
+ACT-0505,Generador 009-0505,Generador,EST-009,2022-10-29,Media
+ACT-0139,Bomba 030-0139,Bomba,EST-030,2015-08-31,Media
+ACT-0244,Tubería 008-0244,Tubería,EST-008,2022-04-29,Baja
+ACT-0003,Bomba 007-0003,bomba,EST-007,2005-10-18,Media
+ACT-1070,Generador 033-1070,Generador,EST-033,2015-05-20,Media
+ACT-0731,Tubería 013-0731,Tubería,EST-013,2014-10-25,Baja
+ACT-1392,Válvula 014-1392,Válvula,EST-014,2021-07-27,Media
+ACT-0484,Válvula 017-0484,Válvula,EST-017,2012-01-29,Media
+ACT-0253,Generador 022-0253,Generador,EST-022,2024-02-11,Baja
+ACT-0440,Generador 008-0440,Generador,EST-008,2015-10-13,Media
+ACT-0316,Tubería 038-0316,Tuberia,EST-038,2021-03-28,Alta
+ACT-0093,Compuerta 038-0093,Compuerta,EST-038,2023-10-27,Alta
+ACT-0491,Generador 014-0491,Generador,EST-014,2013-02-27,Alta
+ACT-0556,Válvula 032-0556,Válvula,EST-032,2018-08-20,Media
+ACT-0339,Válvula 001-0339,VALVULA,EST-001,2011-09-08,Media
+ACT-0722,Generador 004-0722,generador eléctrico,EST-004,18/04/2006,Baja
+ACT-0766,Bomba 003-0766,Bomba centrífuga,EST-003,2024-08-08,Alta
+ACT-1201,Válvula 030-1201,Válvula,EST-030,2018-06-16,Media
+ACT-0069,Válvula 007-0069,Válvula,EST-007,2013-08-07,Baja
+ACT-0192,Compuerta 038-0192,Compuerta,EST-038,2006-03-09,Media
+ACT-1151,Bomba 026-1151,BOMBA ,EST-026,2013-12-28,Baja
+ACT-0515,Sensor de nivel 021-0515,Sensor Nivel,EST-021,2015-03-22,Media
+ACT-0982,Sensor de nivel 034-0982,Sensor de nivel,EST-034,2017-06-01,Media
+ACT-0736,Compuerta 015-0736,Compuerta,EST-015,2012-08-22,Media
+ACT-0930,Tablero eléctrico 024-0930,tablero electrico,EST-024,2019-12-04,Media
+ACT-0465,Bomba 016-0465,Bomba,EST-016,2024-01-24,Media
+ACT-0987,Pluviómetro 035-0987,pluviometro,EST-035,2005-08-28,Media
+ACT-0429,Compuerta 030-0429,Compuerta,EST-030,2013-06-17,Media
+ACT-1103,Válvula 037-1103,Válvula,EST-037,2019-08-20,Media
+ACT-0249,Compuerta 037-0249,compuerta,EST-037,2014-11-30,Media
+ACT-0875,Tubería 023-0875,Tubería,EST-023,2016-06-02,Media
+ACT-1309,Válvula 006-1309,Válvula,EST-006,2016-09-19,Media
+ACT-1277,Bomba 004-1277,bomba,EST-004,2024-02-28,Media
+ACT-1374,Pluviómetro 015-1374,Pluviómetro,EST-015,2008-12-26,Baja
+ACT-0690,  COMPUERTA 007-0690 ,Compuerta,EST-007,2020-10-04,Media
+ACT-0893,Tablero eléctrico 025-0893,Tablero eléctrico,EST-025,2008-01-08,Alta
+ACT-0276,Sensor de nivel 010-0276,Sensor de nivel,EST-010,2009-05-23,Baja
+ACT-0993,Tablero eléctrico 035-0993,Tablero eléctrico,EST-035,2007-01-08,Baja
+ACT-0104,Bomba 039-0104,Bomba,EST-039,2015-12-17,Alta
+ACT-0214,Tubería 037-0214,Tubería,EST-037,2014-11-21,Media
+ACT-1057,Bomba 015-1057,BOMBA ,EST-015,2015-12-02,Baja
+ACT-1069,Bomba 024-1069,Bomba,EST-024,2017-05-20,Alta
+ACT-0117,Válvula 033-0117,Válvula,EST-033,2011-07-17,Media
+ACT-1138,Tablero eléctrico 009-1138,Tablero eléctrico,EST-009,2014-10-16,Media
+ACT-0089,Generador 014-0089,Generador,EST-014,2011-08-28,Media
+ACT-0779,Tubería 036-0779,Tubería,EST-036,2009-09-19,Baja
+ACT-0012,Generador 011-0012,Generador,EST-011,2013-12-03,Alta
+ACT-0535,Pluviómetro 005-0535,Pluviómetro,EST-005,2023-01-20,Media
+ACT-0990,Bomba 003-0990,Bomba,EST-003,2017-02-07,Media
+ACT-0559,Tablero eléctrico 007-0559,Tablero eléctrico,EST-007,2018-01-19,Media
+ACT-0420,Pluviómetro 021-0420,Pluviómetro,EST-021,2013-03-02,Baja
+ACT-0961,Pluviómetro 024-0961,pluviometro,EST-024,2005-05-05,Media
+ACT-0528,Bomba 021-0528,Bomba,EST-021,2017-06-20,Media
+ACT-0333,Sensor de nivel 031-0333,Sensor Nivel,EST-031,2011-02-26,Alta
+ACT-1240,Compuerta 013-1240,Compuerta,EST-013,2005-06-15,Media
+ACT-1023,Válvula 028-1023,Válvula,EST-028,2005-04-21,Baja
+ACT-0058,Tubería 006-0058,Tubería,EST-006,2011-05-01,Alta
+ACT-1340,Generador 004-1340,Generador,EST-004,2021-12-22,Baja
+ACT-1431,Válvula 040-1431,Válvula,EST-040,2021-02-05,Media
+ACT-0926,Generador 030-0926,Generador,EST-030,2019-02-04,Media
+ACT-0052,Sensor de nivel 001-0052,Sensor de nivel,EST-001,2006-01-14,Media
+ACT-0217,Generador 024-0217,Generador,EST-024,2011-06-12,Alta
+ACT-0675,Tablero eléctrico 030-0675,Tablero eléctrico,EST-030,2023-09-28,Media
+ACT-1363,Tablero eléctrico 028-1363,Tablero eléctrico,EST-028,2010-03-08,Alta
+ACT-0438,Generador 039-0438,generador eléctrico,EST-039,2022-12-18,Alta
+ACT-0195,Válvula 013-0195,Válvula,EST-013,2010-05-21,Media
+ACT-0229,Válvula 023-0229,Válvula ,EST-023,2024-03-04,Media
+ACT-1346,Sensor de nivel 013-1346,Sensor de nivel,EST-013,2008-12-14,Alta
+ACT-0045,Generador 021-0045,Generador,EST-021,2006-01-10,Media
+ACT-0356,Compuerta 012-0356,Compuerta,EST-012,2021-06-23,Alta
+ACT-0107,Tubería 028-0107,Tuberia,EST-028,2018-12-12,Media
+ACT-0131,Tablero eléctrico 040-0131,Tablero eléctrico,EST-040,2011-06-29,Media
+ACT-0569,Compuerta 007-0569,Compuerta,EST-007,2011-06-25,Media
+ACT-0368,Compuerta 013-0368,compuerta,EST-013,2024-04-12,Baja
+ACT-0591,Sensor de nivel 035-0591,Sensor Nivel,EST-035,2019-08-10,Media
+ACT-0805,Generador 021-0805,generador eléctrico,EST-021,2010-03-28,Media
+ACT-0471,Bomba 025-0471,Bomba,EST-025,2015-08-30,Media
+ACT-0045,Generador 021-0045,Generador,EST-021,2006-01-10,Media
+ACT-0717,Válvula 034-0717,VALVULA,EST-034,2018-11-03,Alta
+ACT-0495,Tubería 022-0495,Tubería,EST-022,2005-02-15,Media
+ACT-1410,Válvula 002-1410,Válvula,EST-002,2011-12-12,Media
+ACT-1073,Compuerta 008-1073,Compuerta,EST-008,2020-08-31,Media
+ACT-0409,Tubería 017-0409,Tubería,EST-017,2011-03-13,Media
+ACT-0136,Tablero eléctrico 031-0136,tablero electrico,EST-031,2015-10-21,Media
+ACT-0019,Compuerta 028-0019,Compuerta,EST-028,2009-06-21,Media
+ACT-0536,Tablero eléctrico 013-0536,Tablero eléctrico,EST-013,2008-07-05,Baja
+ACT-1400,Pluviómetro 002-1400,Pluviómetro,EST-002,2008-12-17,Baja
+ACT-0555,Tubería 019-0555,Tubería,EST-019,2008-11-15,Baja
+ACT-0506,Pluviómetro 015-0506,Pluviómetro,EST-015,2016-07-23,Alta
+ACT-0534,Sensor de nivel 027-0534,Sensor de nivel,EST-027,2017-02-08,Media
+ACT-0130,Tubería 004-0130,tuberia,EST-004,2023-09-24,Media
+ACT-1259,Sensor de nivel 012-1259,Sensor de nivel,EST-012,2007-01-31,Media
+ACT-0114,Pluviómetro 014-0114,Pluviómetro,EST-014,2011-03-27,Media
+ACT-0043,Sensor de nivel 026-0043,Sensor de nivel,EST-026,2014-10-29,Baja
+ACT-0954,Válvula 028-0954,Válvula,EST-028,2014-06-20,Alta
+ACT-0450,Tubería 004-0450,Tubería,EST-004,2014-03-11,Alta
+ACT-0323,Generador 010-0323,Generador,EST-010,2023-11-24,Media
+ACT-1323,Generador 009-1323,Generador,EST-009,2015-03-28,Baja
+ACT-1238,Sensor de nivel 018-1238,Sensor de nivel,EST-018,2012-10-14,Media
+ACT-0837,Tubería 040-0837,Tubería,EST-040,2020-04-18,Media
+ACT-0583,Compuerta 033-0583,Compuerta,EST-033,2012-01-10,Media
+ACT-1012,Bomba 034-1012,Bomba centrífuga,EST-034,2014-10-20,Media
+ACT-1481,Válvula 020-1481,VALVULA,EST-020,2010-05-03,Baja
+ACT-0596,Tablero eléctrico 015-0596,Tablero eléctrico,EST-015,2006-05-03,Media
+ACT-0865,Válvula 017-0865,Válvula,EST-017,2018-12-26,Media
+ACT-0514,Bomba 036-0514,Bomba centrífuga,EST-036,2019-07-27,Media
+ACT-1443,Sensor de nivel 018-1443,Sensor de nivel,EST-018,2022-09-06,Alta
+ACT-0146,Sensor de nivel 029-0146,Sensor de nivel,EST-029,2015-11-29,Baja
+ACT-0388,Sensor de nivel 034-0388,Sensor Nivel,EST-034,2018-10-02,Media
+ACT-0081,Pluviómetro 012-0081,Pluviómetro,EST-012,2009-10-08,Media
+ACT-1284,Pluviómetro 013-1284,Pluviómetro,EST-013,2011-04-03,Alta
+ACT-0167,Generador 034-0167,Generador,EST-034,2011-04-21,Media
+ACT-0566,Bomba 024-0566,Bomba centrífuga,EST-024,2022-06-18,Media
+ACT-0120,  SENSOR DE NIVEL 004-0120 ,Sensor de nivel,EST-004,2017-10-06,Baja
+ACT-0925,Tubería 004-0925,Tubería,EST-004,2012-07-03,Media
+ACT-0059,Sensor de nivel 005-0059,Sensor de nivel,EST-005,2018-07-10,Alta
+ACT-0604,Bomba 004-0604,BOMBA ,EST-004,2005-04-22,Media
+ACT-0288,Generador 001-0288,Generador,EST-001,2006-04-06,Baja
+ACT-0468,Tubería 014-0468,Tubería,EST-014,2017-06-25,Alta
+ACT-1437,Compuerta 037-1437,Compuerta,EST-037,2016-06-12,Media
+ACT-1371,Generador 034-1371,Generador,EST-034,2012-03-19,Media
+ACT-1156,Válvula 032-1156,Válvula,EST-032,2011-06-27,Baja
+ACT-1459,Pluviómetro 030-1459,Pluviómetro,EST-030,2009-01-26,Baja
+ACT-1051,Bomba 037-1051,Bomba,EST-037,2009-11-25,Baja
+ACT-0663,Válvula 036-0663,Válvula,EST-036,2007-09-04,Baja
+ACT-0239,Bomba 007-0239,Bomba,EST-007,2022-12-02,Baja
+ACT-0870,Tubería 009-0870,Tubería,EST-009,2013-10-14,Baja
+ACT-0025,Bomba 002-0025,Bomba,EST-002,2015-08-21,Alta
+ACT-1288,Tubería 028-1288,Tubería,EST-028,2016-06-06,Baja
+ACT-0293,Válvula 007-0293,Válvula,EST-007,2013-04-12,Baja
+ACT-1095,Tubería 008-1095,Tuberia,EST-008,2008-05-31,Media
+ACT-0489,Compuerta 031-0489,Compuerta,EST-031,2006-03-27,Media
+ACT-1169,Válvula 021-1169,Válvula,EST-021,2009-12-22,Baja
+ACT-0401,Pluviómetro 019-0401,Pluviómetro,EST-019,2016-04-11,Media
+ACT-0355,Pluviómetro 003-0355,Pluviómetro,EST-003,2020-11-24,Media
+ACT-0318,Tablero eléctrico 028-0318,Tablero eléctrico,EST-028,2010-08-18,Alta
+ACT-0548,Bomba 024-0548,Bomba,EST-024,2019-08-28,Baja
+ACT-1322,Válvula 020-1322,Válvula,EST-020,2005-06-18,Baja
+ACT-1273,Tubería 034-1273,Tubería,EST-034,2021-01-23,Media
+ACT-0839,Pluviómetro 011-0839,Pluviómetro,EST-011,2014-05-15,Media
+ACT-0668,Tablero eléctrico 029-0668,Tablero eléctrico,EST-029,2017-07-17,Alta
+ACT-0588,Tubería 021-0588,Tuberia,EST-021,2017-04-30,Media
+ACT-1232,Generador 038-1232,Generador,EST-038,2014-07-24,Baja
+ACT-1061,Compuerta 030-1061,Compuerta,EST-030,2019-11-09,Baja
+ACT-0635,Pluviómetro 039-0635,Pluviómetro,EST-039,2016-07-30,Baja
+ACT-0945,Bomba 007-0945,bomba,EST-007,2018-08-06,Baja
+ACT-0028,Tubería 038-0028,Tubería,EST-038,2021-06-16,Media
+ACT-0812,Bomba 034-0812,Bomba,EST-034,2008-08-27,Baja
+ACT-1127,Válvula 004-1127,Válvula,EST-004,2015-09-26,Media
+ACT-1046,Tubería 007-1046,tuberia,EST-007,2013-08-06,Baja
+ACT-0788,Válvula 026-0788,Válvula,EST-026,2023-06-10,Media
+ACT-1308,Generador 037-1308,Generador,EST-037,2013-04-01,Media
+ACT-0672,Compuerta 017-0672,Compuerta,EST-017,2023-02-20,Media
+ACT-1458,Generador 016-1458,Generador,EST-016,2011-11-13,Media
+ACT-0033,Compuerta 023-0033,Compuerta,EST-023,2012-04-07,Alta
+ACT-0697,Tablero eléctrico 004-0697,Tablero eléctrico,EST-004,2011-09-29,Media
+ACT-0508,Bomba 019-0508,Bomba,EST-019,2012-03-26,Media
+ACT-0808,Pluviómetro 009-0808,Pluviómetro,EST-009,2015-08-05,Media
+ACT-0864,Bomba 019-0864,Bomba,EST-019,2016-11-08,Media
+ACT-1206,Tablero eléctrico 022-1206,Tablero eléctrico,EST-022,2021-05-01,Media
+ACT-0928,Pluviómetro 007-0928,pluviometro,EST-007,2006-05-20,Media
+ACT-1017,Generador 014-1017,Generador,EST-014,2008-05-25,Alta
+ACT-0380,Bomba 039-0380,Bomba,EST-039,2021-08-26,Baja
+ACT-1422,Tablero eléctrico 040-1422,Tablero eléctrico,EST-040,2023-01-19,Alta
+ACT-0619,Pluviómetro 031-0619,Pluviómetro,EST-031,2011-03-22,Alta
+ACT-0406,Sensor de nivel 002-0406,sensor nivel,EST-002,2017-02-02,Media
+ACT-0887,Tablero eléctrico 026-0887,Tablero eléctrico,EST-026,2008-06-17,Baja
+ACT-0668,Tablero eléctrico 029-0668,Tablero eléctrico,EST-029,2017-07-17,Alta
+ACT-0946,Sensor de nivel 027-0946,Sensor de nivel,EST-027,2007-09-22,Media
+ACT-1394,Bomba 011-1394,Bomba,EST-011,2016-11-16,Baja
+ACT-1233,Tablero eléctrico 004-1233,Tablero eléctrico,EST-004,2013-10-07,Baja
+ACT-0232,Bomba 032-0232,Bomba,EST-032,2021-10-17,Baja
+ACT-1067,Compuerta 028-1067,Compuerta,EST-028,2023-09-25,Media
+ACT-0950,Sensor de nivel 037-0950,Sensor de nivel,EST-037,2015-11-11,Media
+ACT-0394,Válvula 003-0394,Válvula,EST-003,2022-11-07,Media
+ACT-0251,Compuerta 002-0251,Compuerta,EST-002,2006-02-07,Alta
+ACT-0724,Compuerta 031-0724,Compuerta,EST-031,2006-02-24,Alta
+ACT-1395,Pluviómetro 024-1395,Pluviómetro,EST-024,2009-09-01,Alta
+ACT-0358,Pluviómetro 007-0358,Pluviómetro,EST-007,2022-12-21,Media
+ACT-1420,Tablero eléctrico 034-1420,Tablero eléctrico,EST-034,2014-03-10,Baja
+ACT-0017,Sensor de nivel 035-0017,Sensor de nivel,EST-035,2005-12-18,Media
+ACT-0296,Tubería 037-0296,Tubería,EST-037,2023-04-18,Media
+ACT-1190,Sensor de nivel 021-1190,Sensor de nivel,EST-021,2020-10-08,Media
+ACT-0486,Válvula 007-0486,Válvula,EST-007,2018-06-29,Alta
+ACT-1414,Pluviómetro 028-1414,Pluviómetro,EST-028,2006-07-09,Media
+ACT-0100,Tablero eléctrico 025-0100,Tablero eléctrico,EST-025,2006-12-17,Alta
+ACT-1220,Pluviómetro 018-1220,Pluviómetro,EST-018,2020-07-16,Alta
+ACT-0903,Válvula 025-0903,Válvula,EST-025,2019-05-14,Media
+ACT-0108,Bomba 026-0108,bomba,EST-026,2017-12-05,Alta
+ACT-1045,Bomba 012-1045,bomba,EST-012,2009-11-17,Baja
+ACT-0322,Tubería 003-0322,Tubería,EST-003,2005-09-23,Media
+ACT-1165,Bomba 040-1165,Bomba,EST-040,2005-01-23,Alta
+ACT-0048,Válvula 037-0048,Válvula,EST-037,2014-08-01,Media
+ACT-1347,Generador 029-1347,Generador,EST-029,2021-08-26,Media
+ACT-1415,Válvula 020-1415,Válvula ,EST-020,2022-05-04,Baja
+ACT-1117,Generador 038-1117,Generador,EST-038,2012-08-03,Media
+ACT-1133,Compuerta 027-1133,compuerta,EST-027,2021-11-10,Media
+ACT-1199,Generador 031-1199,Generador,EST-031,2017-06-28,Media
+ACT-0272,Tablero eléctrico 022-0272,Tablero eléctrico,EST-022,2013-06-02,Media
+ACT-1455,  GENERADOR 028-1455 ,Generador,EST-028,2005-07-07,Media
+ACT-0121,Compuerta 034-0121,Compuerta,EST-034,2008-01-01,Media
+ACT-1258,Generador 011-1258,Generador,EST-011,2013-10-14,Media
+ACT-1267,Tablero eléctrico 027-1267,Tablero eléctrico,EST-027,2019-10-02,Alta
+ACT-0932,Válvula 016-0932,Válvula,EST-016,2013-10-05,Media
+ACT-0236,Tubería 034-0236,Tubería,EST-034,2024-07-08,Media
+ACT-1081,Sensor de nivel 021-1081,Sensor de nivel,EST-021,2012-11-26,Alta
+ACT-0709,Tubería 017-0709,Tubería,EST-017,2017-11-03,Baja
+ACT-0008,Pluviómetro 013-0008,Pluviómetro,EST-013,2013-06-14,Baja
+ACT-1242,Compuerta 035-1242,Compuerta,EST-035,2023-12-15,Media
+ACT-1499,Pluviómetro 028-1499,Pluviómetro,EST-028,2013-01-06,Baja
+ACT-0183,Pluviómetro 035-0183,pluviometro,EST-035,2014-11-04,Media
+ACT-0852,Sensor de nivel 003-0852,Sensor de nivel,EST-003,2020-02-27,Media
+ACT-0734,Generador 001-0734,Generador,EST-001,2021-11-12,Media
+ACT-0826,Compuerta 008-0826,Compuerta,EST-008,2014-02-08,Baja
+ACT-0695,Sensor de nivel 036-0695,Sensor de nivel,EST-036,2021-07-30,Alta
+ACT-0187,Compuerta 036-0187,Compuerta,EST-036,2006-02-27,Baja
+ACT-0056,Tablero eléctrico 004-0056,Tablero eléctrico,EST-004,2021-09-13,Media
+ACT-0592,Pluviómetro 040-0592,Pluviómetro,EST-040,2024-05-03,Baja
+ACT-0311,Tubería 030-0311,Tubería,EST-030,2007-12-07,Baja
+ACT-0289,Compuerta 024-0289,Compuerta,EST-024,2010-11-12,Alta
+ACT-0565,Tubería 009-0565,Tubería,EST-009,2015-10-31,Baja
+ACT-1289,Compuerta 040-1289,Compuerta,EST-040,2010-01-01,Media
+ACT-1424,Tubería 009-1424,tuberia,EST-009,2022-04-19,Baja
+ACT-0745,Compuerta 011-0745,Compuerta,EST-011,2023-08-22,Media
+ACT-0147,Pluviómetro 029-0147,Pluviómetro,EST-029,2016-03-18,Baja
+ACT-1466,Tubería 026-1466,Tubería,EST-026,2013-10-22,Baja
+ACT-1342,Generador 027-1342,Generador,EST-027,2012-01-02,Baja
+ACT-1162,Sensor de nivel 029-1162,Sensor Nivel,EST-029,2019-05-12,Baja
+ACT-0434,Tablero eléctrico 011-0434,tablero electrico,EST-011,2005-12-03,Media
+ACT-0921,Generador 003-0921,Generador,EST-003,2007-06-27,Alta
+ACT-1350,Compuerta 015-1350,Compuerta,EST-015,2015-09-26,Media
+ACT-0374,Sensor de nivel 004-0374,sensor nivel,EST-004,2010-02-08,Media
+ACT-1362,Compuerta 014-1362,compuerta,EST-014,2014-04-09,Baja
+ACT-0967,Sensor de nivel 038-0967,Sensor de nivel,EST-038,2016-01-18,Baja
+ACT-0651,Generador 007-0651,Generador,EST-007,2006-07-26,Baja
+ACT-1032,Generador 021-1032,Generador,EST-021,2012-06-02,Media
+ACT-0462,Compuerta 012-0462,compuerta,EST-012,2017-04-20,Media
+ACT-0439,Válvula 002-0439,Válvula,EST-002,2013-08-07,Media
+ACT-0572,Tubería 011-0572,Tubería,EST-011,2009-11-07,Baja
+ACT-1137,Tubería 038-1137,tuberia,EST-038,2007-10-21,Media
+ACT-0106,Válvula 008-0106,Válvula,EST-008,2006-11-04,Media
+ACT-1279,Compuerta 031-1279,Compuerta,EST-031,2006-01-19,Media
+ACT-0623,Pluviómetro 008-0623,Pluviómetro,EST-008,2006-02-20,Media
+ACT-0413,Sensor de nivel 028-0413,sensor nivel,EST-028,2006-06-06,Media
+ACT-0291,Generador 023-0291,Generador,EST-023,2018-05-11,Media
+ACT-0647,Tubería 017-0647,Tubería,EST-017,2005-05-09,Baja
+ACT-0963,Generador 032-0963,Generador,EST-032,2012-05-03,Media
+ACT-0981,Generador 010-0981,Generador,EST-010,2009-12-13,Media
+ACT-1154,Tablero eléctrico 002-1154,tablero electrico,EST-002,2008-01-08,Media
+ACT-0729,Tubería 032-0729,Tubería,EST-032,2013-01-20,Media
+ACT-1093,Pluviómetro 020-1093,Pluviómetro,EST-020,2022-02-13,Media
+ACT-1364,Tablero eléctrico 030-1364,Tablero eléctrico,EST-030,2022-11-27,Baja
+ACT-0682,Sensor de nivel 029-0682,sensor nivel,EST-029,2007-07-22,Media
+ACT-0636,Bomba 027-0636,Bomba,EST-027,2023-11-04,Baja
+ACT-0005,Bomba 019-0005,Bomba centrífuga,EST-019,2005-05-27,Baja
+ACT-0747,Generador 025-0747,generador eléctrico,EST-025,2019-11-24,Baja
+ACT-1366,Sensor de nivel 010-1366,Sensor de nivel,EST-010,22/04/2015,Baja
+ACT-0863,Tubería 024-0863,Tubería,EST-024,2017-12-16,Media
+ACT-0567,Válvula 030-0567,Válvula,EST-030,2012-10-21,Media
+ACT-1318,Bomba 026-1318,Bomba,EST-026,2022-01-21,Media
+ACT-1454,Compuerta 026-1454,compuerta,EST-026,2016-09-12,Baja
+ACT-0604,Bomba 004-0604,BOMBA ,EST-004,2005-04-22,Media
+ACT-1064,Tubería 009-1064,Tubería,EST-009,2010-07-28,Baja
+ACT-1430,Pluviómetro 005-1430,Pluviómetro,EST-005,2012-07-19,Media
+ACT-1456,Válvula 014-1456,Válvula,EST-014,2016-08-26,Media
+ACT-0538,Sensor de nivel 008-0538,Sensor de nivel,EST-008,2005-03-08,Media
+ACT-0464,Bomba 003-0464,Bomba,EST-003,2005-08-21,Media
+ACT-0029,Compuerta 030-0029,compuerta,EST-030,2010-11-22,Baja
+ACT-0230,Tablero eléctrico 034-0230,tablero electrico,EST-034,2007-11-22,Media
+ACT-0307,Válvula 016-0307,Válvula,EST-016,2015-01-23,Media
+ACT-0324,Bomba 040-0324,Bomba,EST-040,2015-06-16,Media
+ACT-0399,Sensor de nivel 038-0399,sensor nivel,EST-038,2008-04-17,Baja
+ACT-1464,Generador 034-1464,Generador,EST-034,2007-04-05,Media
+ACT-1131,Tubería 031-1131,Tubería,EST-031,2018-03-11,Baja
+ACT-0226,Bomba 026-0226,Bomba,EST-026,2015-08-18,Media
+ACT-0795,Generador 018-0795,Generador,EST-018,2019-02-28,Media
+ACT-0760,Generador 008-0760,Generador,EST-008,2019-01-25,Alta
+ACT-0168,Tubería 029-0168,Tubería,EST-029,2022-07-02,Baja
+ACT-0110,Válvula 012-0110,Válvula,EST-012,2020-05-16,Alta
+ACT-0065,Generador 018-0065,Generador,EST-018,2024-05-13,Media
+ACT-1125,Sensor de nivel 038-1125,Sensor de nivel,EST-038,2017-07-23,Alta
+ACT-0290,Tablero eléctrico 014-0290,Tablero eléctrico,EST-014,2008-04-11,Media
+ACT-0832,Tablero eléctrico 034-0832,Tablero eléctrico,EST-034,2020-02-17,Baja
+ACT-0220,Sensor de nivel 036-0220,sensor nivel,EST-036,2012-09-22,Media
+ACT-1246,Pluviómetro 033-1246,Pluviómetro,EST-033,2022-05-23,Media
+ACT-0966,Sensor de nivel 002-0966,Sensor de nivel,EST-002,2011-03-14,Media
+ACT-0166,Bomba 025-0166,Bomba,EST-025,2015-08-24,Alta
+ACT-1193,Tubería 017-1193,Tubería,EST-017,2021-09-24,Media
+ACT-1493,Compuerta 035-1493,Compuerta,EST-035,2021-05-02,Media
+ACT-1087,Compuerta 015-1087,Compuerta,EST-015,2005-07-15,Media
+ACT-0458,Tablero eléctrico 036-0458,tablero electrico,EST-036,2024-09-04,Media
+ACT-0819,Bomba 039-0819,Bomba,EST-039,2018-07-12,Alta
+ACT-0551,Bomba 020-0551,Bomba,EST-020,2009-12-30,Media
+ACT-1321,Tablero eléctrico 016-1321,Tablero eléctrico,EST-016,2008-01-10,Baja
+ACT-1029,Válvula 040-1029,Válvula,EST-040,2013-11-25,Media
+ACT-1290,Válvula 016-1290,valvula,EST-016,2012-12-26,Alta
+ACT-1302,Tubería 007-1302,Tubería,EST-007,2011-08-20,Baja
+ACT-0625,Válvula 029-0625,Válvula,EST-029,2022-03-30,Media
+ACT-1408,Compuerta 003-1408,Compuerta,EST-003,2022-10-19,Alta
+ACT-1053,Tubería 014-1053,Tubería,EST-014,2019-11-23,Alta
+ACT-0454,Bomba 005-0454,Bomba,EST-005,2005-03-03,Media
+ACT-0824,Generador 029-0824,Generador,EST-029,2005-07-26,Media
+ACT-0229,Válvula 023-0229,Válvula ,EST-023,2024-03-04,Media
+ACT-0425,Sensor de nivel 027-0425,Sensor de nivel,EST-027,2012-06-27,Alta
+ACT-1444,Bomba 010-1444,bomba,EST-010,2011-09-18,Media
+ACT-0759,Tubería 021-0759,Tubería,EST-021,2006-07-17,Media
+ACT-0942,Sensor de nivel 001-0942,Sensor de nivel,EST-001,2016-04-01,Alta
+ACT-0197,Válvula 010-0197,Válvula,EST-010,2012-10-23,Media
+ACT-1037,Sensor de nivel 026-1037,Sensor de nivel,EST-026,2006-06-23,Media
+ACT-1311,Pluviómetro 010-1311,Pluviómetro,EST-010,2023-05-22,Baja
+ACT-1074,Sensor de nivel 005-1074,Sensor de nivel,EST-005,2009-03-31,Media
+ACT-1108,Tubería 033-1108,Tubería,EST-033,2008-06-25,Media
+ACT-0100,Tablero eléctrico 025-0100,Tablero eléctrico,EST-025,2006-12-17,Alta
+ACT-0558,Tablero eléctrico 037-0558,Tablero eléctrico,EST-037,2011-12-18,Media
+ACT-1390,Tubería 021-1390,Tuberia,EST-021,2009-05-11,Media
+ACT-0941,Compuerta 009-0941,Compuerta,EST-009,2009-03-09,Media
+ACT-0231,Generador 001-0231,Generador,EST-001,2009-12-17,Media
+ACT-0896,Bomba 038-0896,Bomba,EST-038,2020-02-29,Baja
+ACT-0274,Bomba 026-0274,Bomba,EST-026,2017-05-06,Media
+ACT-1480,Tubería 014-1480,Tubería,EST-014,2016-10-08,Media
+ACT-0649,Tubería 011-0649,tuberia,EST-011,2012-09-21,Alta
+ACT-0530,Bomba 003-0530,BOMBA ,EST-003,2009-01-12,Media
+ACT-0917,Válvula 013-0917,Válvula,EST-013,2006-02-17,Media
+ACT-0895,Tablero eléctrico 039-0895,Tablero eléctrico,EST-039,2015-10-30,Media
+ACT-0768,Generador 035-0768,Generador,EST-035,2017-01-23,Media
+ACT-0204,Tubería 005-0204,Tubería,EST-005,2015-03-23,Media
+ACT-0529,Sensor de nivel 026-0529,Sensor de nivel,EST-026,2014-10-13,Media
+ACT-0936,Tablero eléctrico 037-0936,tablero electrico,EST-037,2005-01-12,Baja
+ACT-0986,Tablero eléctrico 025-0986,Tablero eléctrico,EST-025,2011-10-25,Media
+ACT-0207,Bomba 036-0207,Bomba,EST-036,2014-09-13,Media
+ACT-1090,Tablero eléctrico 036-1090,tablero electrico,EST-036,2012-12-04,Baja
+ACT-1063,Tablero eléctrico 009-1063,Tablero eléctrico,EST-009,2022-11-24,Media
+ACT-0888,Tablero eléctrico 009-0888,Tablero eléctrico,EST-009,2009-10-29,Media
+ACT-0298,Bomba 021-0298,Bomba,EST-021,2005-09-20,Media
+ACT-1276,Pluviómetro 026-1276,Pluviómetro,EST-026,2023-12-04,Alta
+ACT-1015,Tablero eléctrico 013-1015,Tablero eléctrico,EST-013,2014-05-07,Media
+ACT-0088,Compuerta 001-0088,Compuerta,EST-001,2023-01-25,Media
+ACT-0292,Tablero eléctrico 037-0292,tablero electrico,EST-037,2009-03-07,Alta
+ACT-1265,Sensor de nivel 040-1265,Sensor de nivel,EST-040,2021-03-24,Baja
+ACT-1282,Válvula 011-1282,Válvula,EST-011,2006-07-11,Media
+ACT-0467,Válvula 013-0467,Válvula,EST-013,2007-02-03,Media
+ACT-1291,Compuerta 032-1291,Compuerta,EST-032,2019-11-22,Alta
+ACT-1278,Tablero eléctrico 006-1278,Tablero eléctrico,EST-006,2019-12-17,Alta
+ACT-1332,Tablero eléctrico 011-1332,tablero electrico,EST-011,2005-09-10,Media
+ACT-0129,Pluviómetro 026-0129,Pluviómetro,EST-026,2005-09-24,Media
+ACT-0357,Generador 002-0357,Generador,EST-002,2018-03-25,Baja
+ACT-0226,Bomba 026-0226,Bomba,EST-026,2015-08-18,Media
+ACT-0360,Válvula 011-0360,Válvula,EST-011,2018-07-31,Baja
+ACT-0715,Tubería 011-0715,Tubería,EST-011,2011-09-28,Media
+ACT-0972,Válvula 026-0972,Válvula,EST-026,2023-10-20,Media
+ACT-1409,Tubería 025-1409,Tubería,EST-025,2023-07-13,Alta
+ACT-0013,Compuerta 029-0013,Compuerta,EST-029,2013-05-12,Alta
+ACT-0605,Pluviómetro 039-0605,Pluviómetro,EST-039,2014-11-02,Media
+ACT-0806,Generador 035-0806,Generador,EST-035,2023-10-08,Baja
+ACT-0262,Compuerta 039-0262,Compuerta,EST-039,2021-08-24,Media
+ACT-0525,Tubería 022-0525,Tubería,EST-022,2014-12-10,Baja
+ACT-0859,Tablero eléctrico 023-0859,Tablero eléctrico,EST-023,2020-08-06,Baja
+ACT-1370,Generador 037-1370,Generador,EST-037,2007-01-26,Baja
+ACT-0814,Compuerta 031-0814,Compuerta,EST-031,2012-04-28,Media
+ACT-1047,Bomba 028-1047,Bomba,EST-028,2015-05-28,Media
+ACT-1358,Sensor de nivel 022-1358,Sensor de nivel,EST-022,2014-05-13,Media
+ACT-0617,Compuerta 020-0617,compuerta,EST-020,2016-07-31,Baja
+ACT-0570,Bomba 036-0570,Bomba centrífuga,EST-036,2018-11-12,Media
+ACT-0284,Válvula 025-0284,Válvula,EST-025,2006-05-05,Baja
+ACT-0552,Bomba 012-0552,Bomba,EST-012,2005-08-08,Baja
+ACT-1463,Generador 030-1463,Generador,EST-030,2013-01-29,Baja
+ACT-0994,Válvula 023-0994,Válvula,EST-023,2010-01-20,Media
+ACT-0780,Sensor de nivel 005-0780,Sensor de nivel,EST-005,2022-02-23,Baja
+ACT-0009,Válvula 033-0009,Válvula,EST-033,2022-08-15,Baja
+ACT-0719,Compuerta 004-0719,Compuerta,EST-004,2012-12-05,Media
+ACT-0884,Generador 038-0884,generador eléctrico,EST-038,2013-10-20,Media
+ACT-0390,Generador 009-0390,Generador,EST-009,2023-02-11,Media
+ACT-0708,Tubería 012-0708,Tubería,EST-012,2014-11-14,Media
+ACT-0335,Válvula 018-0335,Válvula,EST-018,2014-06-18,Baja
+ACT-1053,Tubería 014-1053,Tubería,EST-014,2019-11-23,Alta
+ACT-0584,Compuerta 017-0584,Compuerta,EST-017,2013-10-03,Baja
+ACT-0630,Válvula 032-0630,Válvula,EST-032,2007-09-30,Alta
+ACT-1377,Válvula 032-1377,VALVULA,EST-032,2006-06-06,Media
+ACT-0426,Bomba 034-0426,Bomba,EST-034,2016-04-25,Alta
+ACT-1417,Compuerta 040-1417,Compuerta,EST-040,2020-05-25,Media
+ACT-0713,Válvula 030-0713,Válvula,EST-030,2018-11-12,Alta
+ACT-0199,Generador 006-0199,Generador,EST-006,2007-02-07,Baja
+ACT-0749,Bomba 010-0749,Bomba,EST-010,2014-01-15,Media
+ACT-1011,Sensor de nivel 010-1011,Sensor de nivel,EST-010,2006-08-08,Baja
+ACT-1149,Sensor de nivel 015-1149,Sensor Nivel,EST-015,2022-12-27,Media
+ACT-0574,Generador 006-0574,Generador,EST-006,2015-06-17,Media
+ACT-1310,Compuerta 004-1310,Compuerta,EST-004,2012-05-04,Baja
+ACT-1330,Tablero eléctrico 036-1330,tablero electrico,EST-036,2009-12-14,Media
+ACT-0703,Tablero eléctrico 004-0703,Tablero eléctrico,EST-004,2016-04-22,Baja
+ACT-1303,Tablero eléctrico 029-1303,tablero electrico,EST-029,2006-03-24,Media
+ACT-0937,Tubería 029-0937,Tubería,EST-029,2022-04-29,Alta
+ACT-0938,Sensor de nivel 021-0938,sensor nivel,EST-021,2020-07-25,Baja
+ACT-0861,Pluviómetro 027-0861,pluviometro,EST-027,2016-10-25,Media
+ACT-1433,Generador 034-1433,Generador,EST-034,2015-03-31,Media
+ACT-1047,  BOMBA 028-1047 ,Bomba,EST-028,2015-05-28,Media
+ACT-0873,Sensor de nivel 026-0873,Sensor Nivel,EST-026,2016-09-12,Media
+ACT-0482,Bomba 026-0482,Bomba,EST-026,2011-02-20,Media
+ACT-1129,Válvula 038-1129,VALVULA,EST-038,2005-10-07,Media
+ACT-1055,Pluviómetro 018-1055,Pluviómetro,EST-018,2020-07-21,Baja
+ACT-0798,Pluviómetro 005-0798,Pluviómetro,EST-005,2005-11-27,Baja
+ACT-0836,Generador 039-0836,Generador,EST-039,2023-09-06,Media
+ACT-1003,Tubería 031-1003,Tubería,EST-031,2014-06-30,Media
+ACT-1441,Bomba 013-1441,Bomba,EST-013,2022-09-08,Baja
+ACT-0791,Tubería 012-0791,Tubería,EST-012,2008-09-03,Alta
+ACT-1198,Tubería 010-1198,Tubería,EST-010,2022-02-17,Baja
+ACT-0186,Sensor de nivel 032-0186,sensor nivel,EST-032,2005-04-19,Media
+ACT-1295,Tablero eléctrico 036-1295,Tablero eléctrico,EST-036,2020-09-03,Media
+ACT-1305,Válvula 015-1305,Válvula,EST-015,2024-01-14,Media
+ACT-1365,Tablero eléctrico 026-1365,Tablero eléctrico,EST-026,2019-01-11,Media
+ACT-0227,Generador 015-0227,Generador,EST-015,2014-01-19,Baja
+ACT-0376,Tubería 036-0376,Tubería,EST-036,2012-04-02,Media
+ACT-0132,Válvula 026-0132,Válvula,EST-026,2016-01-29,Baja
+ACT-0965,Tubería 039-0965,Tubería,EST-039,2014-11-11,Media
+ACT-0403,Tablero eléctrico 038-0403,Tablero eléctrico,EST-038,2014-08-27,Media
+ACT-1435,Sensor de nivel 002-1435,Sensor de nivel,EST-002,2023-02-05,Media
+ACT-0573,Tubería 006-0573,Tubería,EST-006,2010-06-19,Media
+ACT-1256,Válvula 032-1256,VALVULA,EST-032,2024-05-24,Media
+ACT-1097,Tubería 024-1097,Tubería,EST-024,2019-07-15,Media
+ACT-0693,Compuerta 011-0693,Compuerta,EST-011,2011-05-24,Media
+ACT-0062,Compuerta 029-0062,Compuerta,EST-029,2009-04-27,Baja
+ACT-1412,Bomba 003-1412,BOMBA ,EST-003,2017-05-23,Media
+ACT-1375,Generador 034-1375,Generador,EST-034,2013-04-11,Media
+ACT-0543,Pluviómetro 018-0543,Pluviómetro,EST-018,2007-04-29,Media
+ACT-1280,Pluviómetro 027-1280,Pluviómetro,EST-027,2020-11-20,Baja
+ACT-1188,Generador 036-1188,Generador,EST-036,2006-03-18,Baja
+ACT-0560,Bomba 020-0560,Bomba,EST-020,2023-08-05,Baja
+ACT-0992,Tablero eléctrico 031-0992,Tablero eléctrico,EST-031,2023-10-23,Alta
+ACT-0562,Tablero eléctrico 037-0562,tablero electrico,EST-037,2008-01-24,Alta
+ACT-0021,Pluviómetro 001-0021,Pluviómetro,EST-001,2012-03-10,Baja
+ACT-1088,Compuerta 029-1088,Compuerta,EST-029,2006-11-24,Alta
+ACT-1260,Pluviómetro 003-1260,Pluviómetro,EST-003,2009-11-16,Media
+ACT-0841,Generador 039-0841,Generador,EST-039,2011-05-31,Baja
+ACT-0075,Pluviómetro 004-0075,pluviometro,EST-004,2021-04-22,Media
+ACT-1056,Compuerta 015-1056,Compuerta,EST-015,2021-07-30,Baja
+ACT-1114,Bomba 019-1114,Bomba,EST-019,2014-12-02,Alta
+ACT-0278,Pluviómetro 020-0278,Pluviómetro,EST-020,2017-10-04,Alta
+ACT-0685,Válvula 030-0685,Válvula ,EST-030,2023-12-13,Baja
+ACT-0433,Bomba 013-0433,Bomba,EST-013,2012-10-15,Media
+ACT-0977,Generador 013-0977,Generador,EST-013,2020-03-29,Alta
+ACT-0801,Bomba 035-0801,Bomba,EST-035,2011-01-10,Media
+ACT-0063,Generador 025-0063,generador eléctrico,EST-025,2023-04-26,Media
+ACT-0078,Sensor de nivel 023-0078,Sensor de nivel,EST-023,2005-10-10,Baja
+ACT-0628,Tubería 007-0628,Tubería,EST-007,20/01/2023,Alta
+ACT-0912,Válvula 017-0912,Válvula,EST-017,2017-12-17,Media
+ACT-0208,Tablero eléctrico 036-0208,Tablero eléctrico,EST-036,2020-07-29,Baja
+ACT-1254,Sensor de nivel 001-1254,Sensor de nivel,EST-001,08/10/2018,Media
+ACT-0696,Tablero eléctrico 017-0696,Tablero eléctrico,EST-017,2008-10-17,Media
+ACT-0095,Pluviómetro 031-0095,Pluviómetro,EST-031,2024-09-02,Media
+ACT-0618,Válvula 008-0618,Válvula,EST-008,08/11/2017,Alta
+ACT-0721,Sensor de nivel 030-0721,Sensor de nivel,EST-030,2017-12-21,Baja
+ACT-0161,Válvula 017-0161,Válvula,EST-017,2012-04-27,Media
+ACT-1396,Bomba 024-1396,Bomba centrífuga,EST-024,2005-01-21,Alta
+ACT-0746,Compuerta 005-0746,Compuerta,EST-005,2005-01-09,Media
+ACT-1326,Válvula 008-1326,Válvula,EST-008,2008-03-12,Media
+ACT-1384,Compuerta 031-1384,compuerta,EST-031,2019-09-07,Alta
+ACT-0064,Compuerta 040-0064,Compuerta,EST-040,2024-09-05,Media
+ACT-0327,Tubería 030-0327,Tubería,EST-030,2008-09-16,Alta
+ACT-0248,Tablero eléctrico 011-0248,Tablero eléctrico,EST-011,2016-12-17,Media
+ACT-1490,Tablero eléctrico 034-1490,Tablero eléctrico,EST-034,2022-09-07,Media
+ACT-0833,Generador 007-0833,Generador,EST-007,2019-05-30,Baja
+ACT-1166,Válvula 026-1166,Válvula,EST-026,2022-11-13,Baja
+ACT-0940,Tablero eléctrico 035-0940,tablero electrico,EST-035,2016-07-15,Media
+ACT-0470,Pluviómetro 031-0470,Pluviómetro,EST-031,2019-10-04,Media
+ACT-0897,Pluviómetro 036-0897,Pluviómetro,EST-036,2017-11-29,Alta
+ACT-0686,Pluviómetro 038-0686,pluviometro,EST-038,2021-07-06,Baja
+ACT-0914,Tubería 030-0914,tuberia,EST-030,2020-11-27,Alta
+ACT-0172,Tablero eléctrico 003-0172,Tablero eléctrico,EST-003,2014-09-10,Media
+ACT-0660,Tablero eléctrico 011-0660,Tablero eléctrico,EST-011,2010-11-08,Baja
+ACT-0785,Tablero eléctrico 036-0785,Tablero eléctrico,EST-036,2021-11-09,Alta
+ACT-0359,Compuerta 019-0359,Compuerta,EST-019,2022-02-20,Media
+ACT-0254,Sensor de nivel 014-0254,Sensor de nivel,EST-014,2016-07-31,Baja
+ACT-0348,Generador 012-0348,Generador,EST-012,2015-06-03,Media
+ACT-1367,Válvula 020-1367,valvula,EST-020,2015-10-08,Alta
+ACT-0336,Tablero eléctrico 028-0336,Tablero eléctrico,EST-028,2005-03-11,Media
+ACT-0866,Válvula 015-0866,Válvula,EST-015,2022-01-31,Media
+ACT-1488,Tubería 011-1488,Tuberia,EST-011,2006-01-03,Media
+ACT-0196,Válvula 016-0196,Válvula,EST-016,2011-12-23,Media
+ACT-1411,Sensor de nivel 023-1411,Sensor Nivel,EST-023,2020-09-19,Baja
+ACT-1296,Compuerta 032-1296,Compuerta,EST-032,2010-09-11,Media
+ACT-0650,Bomba 008-0650,Bomba,EST-008,2008-07-12,Media
+ACT-0478,  PLUVIÓMETRO 036-0478 ,Pluviómetro,EST-036,2022-11-20,Alta
+ACT-1140,Tablero eléctrico 033-1140,Tablero eléctrico,EST-033,2012-02-27,Media
+ACT-0260,Sensor de nivel 003-0260,Sensor de nivel,EST-003,2012-03-25,Baja
+ACT-0497,Compuerta 018-0497,Compuerta,EST-018,2011-12-22,Media
+ACT-0223,Generador 030-0223,Generador,EST-030,2022-07-18,Media
+ACT-1082,Tablero eléctrico 023-1082,tablero electrico,EST-023,2022-09-14,Media
+ACT-0692,Pluviómetro 027-0692,Pluviómetro,EST-027,2011-02-02,Alta
+ACT-0238,Generador 011-0238,Generador,EST-011,2010-01-23,Baja
+ACT-1383,Compuerta 007-1383,compuerta,EST-007,2023-11-20,Media
+ACT-0160,Pluviómetro 002-0160,Pluviómetro,EST-002,21/06/2013,Baja
+ACT-0459,Válvula 026-0459,Válvula,EST-026,2018-12-06,Media
+ACT-0430,Válvula 026-0430,valvula,EST-026,2006-11-02,Media
+ACT-0031,Tablero eléctrico 018-0031,Tablero eléctrico,EST-018,2023-09-02,Baja
+ACT-0416,Generador 005-0416,Generador,EST-005,2009-05-29,Baja
+ACT-1389,Sensor de nivel 018-1389,Sensor de nivel,EST-018,2011-11-19,Media
+ACT-1054,Tablero eléctrico 003-1054,Tablero eléctrico,EST-003,2021-12-09,Baja
+ACT-1373,Generador 021-1373,Generador,EST-021,2015-07-17,Baja
+ACT-0134,Tubería 010-0134,tuberia,EST-010,2024-02-25,Media
+ACT-0589,Tablero eléctrico 028-0589,Tablero eléctrico,EST-028,2007-05-31,Media
+ACT-1402,Tablero eléctrico 036-1402,Tablero eléctrico,EST-036,2020-10-12,Baja
+ACT-1230,Bomba 015-1230,Bomba,EST-015,2016-02-15,Media
+ACT-0039,Sensor de nivel 038-0039,Sensor de nivel,EST-038,2013-03-12,Media
+ACT-1294,Válvula 012-1294,Válvula,EST-012,2024-04-28,Media
+ACT-0466,Sensor de nivel 004-0466,sensor nivel,EST-004,2012-12-19,Media
+ACT-0264,Pluviómetro 016-0264,Pluviómetro,EST-016,2017-10-02,Media
+ACT-1003,Tubería 031-1003,Tubería,EST-031,2014-06-30,Media
+ACT-0407,Pluviómetro 024-0407,Pluviómetro,EST-024,2006-01-02,Baja
+ACT-1486,Sensor de nivel 016-1486,Sensor de nivel,EST-016,2020-02-22,Alta
+ACT-0910,Tablero eléctrico 022-0910,Tablero eléctrico,EST-022,2021-10-31,Media
+ACT-1387,Tablero eléctrico 005-1387,tablero electrico,EST-005,2008-08-15,Baja
+ACT-0281,Compuerta 031-0281,Compuerta,EST-031,2020-07-25,Media
+ACT-0277,Sensor de nivel 001-0277,Sensor de nivel,EST-001,2013-05-04,Baja
+ACT-0782,Compuerta 002-0782,compuerta,EST-002,2024-06-11,Media
+ACT-1146,Sensor de nivel 002-1146,Sensor de nivel,EST-002,2016-06-10,Media
+ACT-0707,Pluviómetro 034-0707,Pluviómetro,EST-034,2018-09-28,Alta
+ACT-1208,Compuerta 012-1208,Compuerta,EST-012,2024-01-10,Media
+ACT-0496,Compuerta 024-0496,compuerta,EST-024,2022-01-10,Baja
+ACT-0721,Sensor de nivel 030-0721,Sensor de nivel,EST-030,2017-12-21,Baja
+ACT-0905,Tubería 001-0905,Tubería,EST-001,13/01/2017,Media
+ACT-0781,Tablero eléctrico 017-0781,Tablero eléctrico,EST-017,2010-07-10,Alta
+ACT-0953,Generador 005-0953,generador eléctrico,EST-005,2007-09-27,Baja
+ACT-0642,Generador 002-0642,Generador,EST-002,2022-10-28,Baja
+ACT-0201,Válvula 039-0201,Válvula,EST-039,2009-08-26,Baja
+ACT-0233,Sensor de nivel 025-0233,Sensor de nivel,EST-025,2015-12-14,Media
+ACT-0007,Compuerta 011-0007,Compuerta,EST-011,2024-05-12,Baja
+ACT-1494,Pluviómetro 032-1494,Pluviómetro,EST-032,2006-02-10,Media
+ACT-1192,Generador 015-1192,Generador,EST-015,2012-01-15,Baja
+ACT-1107,Tablero eléctrico 017-1107,Tablero eléctrico,EST-017,2012-04-21,Baja
+ACT-0976,Sensor de nivel 027-0976,Sensor Nivel,EST-027,2009-11-22,Media
+ACT-1179,Tablero eléctrico 023-1179,Tablero eléctrico,EST-023,2022-06-27,Media
+ACT-0191,Generador 005-0191,Generador,EST-005,2014-12-09,Baja
+ACT-1449,Generador 040-1449,Generador,EST-040,2006-11-01,Media
+ACT-0731,Tubería 013-0731,Tubería,EST-013,2014-10-25,Baja
+ACT-0330,Generador 033-0330,Generador,EST-033,2015-07-25,Media
+ACT-0971,Pluviómetro 029-0971,Pluviómetro,EST-029,2011-04-10,Baja
+ACT-0103,Bomba 004-0103,Bomba,EST-004,2014-07-04,Media
+ACT-1216,Tubería 004-1216,Tubería,EST-004,2009-12-01,Media
+ACT-0255,Pluviómetro 021-0255,Pluviómetro,EST-021,2016-03-09,Media
+ACT-0111,Bomba 005-0111,Bomba,EST-005,2020-08-02,Baja
+ACT-0637,Tubería 021-0637,Tubería,EST-021,2013-08-16,Baja
+ACT-0827,Tablero eléctrico 004-0827,Tablero eléctrico,EST-004,2013-12-12,Alta
+ACT-0730,Válvula 009-0730,Válvula,EST-009,2007-07-01,Baja
+ACT-0205,Tablero eléctrico 032-0205,Tablero eléctrico,EST-032,2013-05-15,Baja
+ACT-0011,Generador 028-0011,Generador,EST-028,2012-07-11,Media
+ACT-1007,Compuerta 040-1007,Compuerta,EST-040,2018-12-23,Media
+ACT-0402,Bomba 035-0402,bomba,EST-035,2009-07-27,Alta
+ACT-0424,Tubería 008-0424,Tubería,EST-008,2011-11-08,Media
+ACT-1433,Generador 034-1433,Generador,EST-034,2015-03-31,Media
+ACT-1454,Compuerta 026-1454,compuerta,EST-026,2016-09-12,Baja
+ACT-0600,Generador 028-0600,Generador,EST-028,2019-02-07,Alta
+ACT-0485,Válvula 002-0485,Válvula,EST-002,2024-03-17,Media
+ACT-0340,Bomba 017-0340,Bomba,EST-017,2023-10-28,Media
+ACT-1468,Válvula 026-1468,Válvula,EST-026,2011-02-03,Baja
+ACT-0071,Válvula 022-0071,VALVULA,EST-022,2005-12-30,Media
+ACT-1221,Sensor de nivel 019-1221,Sensor de nivel,EST-019,2011-12-07,Media
+ACT-1126,Compuerta 040-1126,Compuerta,EST-040,2006-08-11,Media
+ACT-0881,Pluviómetro 027-0881,Pluviómetro,EST-027,2016-12-28,Media
+ACT-1266,Tubería 015-1266,Tubería,EST-015,2011-11-03,Media
+ACT-0329,Generador 009-0329,Generador,EST-009,2006-03-09,Baja
+ACT-0443,Compuerta 015-0443,Compuerta,EST-015,2017-03-02,Media
+ACT-1292,Tubería 001-1292,Tubería,EST-001,2012-07-08,Media
+ACT-0331,Bomba 004-0331,Bomba,EST-004,2012-12-19,Media
+ACT-1089,Tubería 018-1089,Tuberia,EST-018,2015-05-06,Media
+ACT-0894,Pluviómetro 022-0894,Pluviómetro,EST-022,2016-06-02,Media
+ACT-0601,Compuerta 032-0601,Compuerta,EST-032,2022-01-19,Media
+ACT-0507,Válvula 023-0507,Válvula,EST-023,2013-08-21,Media
+ACT-1263,Compuerta 007-1263,Compuerta,EST-007,2022-01-08,Media
+ACT-0969,Pluviómetro 018-0969,Pluviómetro,EST-018,2016-11-02,Baja
+ACT-0317,Generador 025-0317,Generador,EST-025,2008-06-21,Media
+ACT-0175,Pluviómetro 036-0175,pluviometro,EST-036,2019-02-11,Media
+ACT-1071,Válvula 005-1071,Válvula,EST-005,2021-05-05,Media
+ACT-0002,Bomba 026-0002,Bomba,EST-026,2008-05-12,Media
+ACT-1177,Tablero eléctrico 035-1177,Tablero eléctrico,EST-035,2016-08-06,Media
+ACT-0234,Válvula 007-0234,Válvula,EST-007,2014-01-01,Media
+ACT-1470,Bomba 009-1470,Bomba,EST-009,2022-03-03,Baja
+ACT-0479,Pluviómetro 033-0479,pluviometro,EST-033,2016-09-11,Media
+ACT-0909,Compuerta 029-0909,Compuerta,EST-029,2010-02-02,Baja
+ACT-0923,Tubería 034-0923,tuberia,EST-034,2011-01-16,Media
+ACT-0915,Generador 037-0915,generador eléctrico,EST-037,2023-08-08,Baja
+ACT-1135,Tubería 003-1135,Tubería,EST-003,2020-12-31,Media
+ACT-1324,Tablero eléctrico 027-1324,tablero electrico,EST-027,2022-01-08,Alta
+ACT-0847,Pluviómetro 010-0847,Pluviómetro,EST-010,2007-06-08,Media
+ACT-0848,Válvula 040-0848,Válvula,EST-040,2014-01-22,Media
+ACT-0102,Compuerta 010-0102,Compuerta,EST-010,2014-08-09,Baja
+ACT-0980,Generador 039-0980,Generador,EST-039,2013-04-01,Media
+ACT-0222,Sensor de nivel 036-0222,Sensor de nivel,EST-036,2018-03-24,Alta
+ACT-0461,Pluviómetro 016-0461,pluviometro,EST-016,2020-02-04,Media
+ACT-1147,Bomba 039-1147,Bomba,EST-039,2019-05-21,Alta
+ACT-1222,Bomba 010-1222,Bomba,EST-010,2011-12-04,Alta
+ACT-1293,Bomba 039-1293,Bomba,EST-039,2012-04-06,Baja
+ACT-1170,Generador 016-1170,Generador,EST-016,2022-12-30,Media
+ACT-1060,Válvula 016-1060,Válvula ,EST-016,2017-10-07,Media
+ACT-1313,Válvula 035-1313,Válvula,EST-035,2024-04-22,Baja
+ACT-1224,Compuerta 021-1224,compuerta,EST-021,2019-01-19,Baja
+ACT-0803,Pluviómetro 003-0803,Pluviómetro,EST-003,2023-05-16,Alta
+ACT-0412,Válvula 027-0412,Válvula,EST-027,2006-10-10,Media
+ACT-1042,Compuerta 005-1042,Compuerta,EST-005,2017-10-13,Alta
+ACT-0614,Sensor de nivel 025-0614,Sensor de nivel,EST-025,2022-09-30,Baja
+ACT-1388,Generador 033-1388,generador eléctrico,EST-033,2006-11-11,Baja
+ACT-0042,Compuerta 001-0042,Compuerta,EST-001,2008-05-06,Media
+ACT-0243,Válvula 033-0243,valvula,EST-033,2017-06-22,Baja
+ACT-1489,Válvula 016-1489,Válvula,EST-016,2012-10-06,Media
+ACT-0190,Compuerta 020-0190,Compuerta,EST-020,2019-11-17,Alta
+ACT-0135,Compuerta 025-0135,Compuerta,EST-025,2021-02-03,Baja
+ACT-0886,Sensor de nivel 034-0886,Sensor de nivel,EST-034,2007-02-07,Baja
+ACT-0334,Sensor de nivel 009-0334,Sensor de nivel,EST-009,2009-12-08,Baja
+ACT-0182,Válvula 035-0182,Válvula,EST-035,2009-11-23,Media
+ACT-0531,Tubería 021-0531,Tubería,EST-021,2007-01-29,Alta
+ACT-0371,Válvula 015-0371,Válvula,EST-015,2005-06-24,Media
+ACT-0851,Bomba 002-0851,Bomba,EST-002,2016-03-17,Media
+ACT-0519,Válvula 034-0519,Válvula,EST-034,2009-07-21,Alta
+ACT-0389,Tablero eléctrico 020-0389,tablero electrico,EST-020,2012-01-28,Alta
+ACT-0046,Bomba 030-0046,bomba,EST-030,2016-06-27,Baja
+ACT-0053,Sensor de nivel 030-0053,Sensor de nivel,EST-030,2009-10-01,Baja
+ACT-1345,Tablero eléctrico 001-1345,Tablero eléctrico,EST-001,2020-12-28,Alta
+ACT-0664,Compuerta 010-0664,Compuerta,EST-010,2009-10-02,Media
+ACT-1426,Sensor de nivel 024-1426,Sensor de nivel,EST-024,2010-03-21,Baja
+ACT-1452,Bomba 016-1452,Bomba,EST-016,2020-11-18,Media
+ACT-1077,Pluviómetro 035-1077,Pluviómetro,EST-035,2011-02-03,Media
+ACT-1225,Pluviómetro 004-1225,Pluviómetro,EST-004,2016-05-12,Alta
+ACT-1178,Tablero eléctrico 011-1178,Tablero eléctrico,EST-011,2009-08-03,Media
+ACT-0280,Tablero eléctrico 037-0280,Tablero eléctrico,EST-037,2011-10-21,Baja
+ACT-0073,Bomba 037-0073,Bomba,EST-037,2016-08-16,Baja
+ACT-0014,Tablero eléctrico 033-0014,Tablero eléctrico,EST-033,2017-07-02,Media
+ACT-1065,Bomba 012-1065,Bomba,EST-012,2024-07-09,Baja
+ACT-1099,Pluviómetro 018-1099,Pluviómetro,EST-018,2008-05-22,Media
+ACT-0509,Tablero eléctrico 023-0509,Tablero eléctrico,EST-023,2018-10-16,Media
+ACT-0488,Tubería 011-0488,Tubería,EST-011,2021-09-23,Media

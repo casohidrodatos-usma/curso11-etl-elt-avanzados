@@ -1,0 +1,11 @@
+F1 · Órdenes de trabajo de mantenimiento
+
+Esta fuente no se entrega como archivo para el participante: simula un sistema transaccional
+y vive en PostgreSQL, en la tabla mant.ordenes_trabajo de la base hidrodatos.
+
+Para crearla y cargarla, use los scripts de la carpeta 02_base_de_datos:
+  1. 01_crear_base_hidrodatos.sql
+  2. 02_cargar_ordenes_trabajo.sql   (carga datos/ordenes_trabajo.csv, 61 918 órdenes)
+  3. 03_simular_cambios_incrementales.sql   (solo para la prueba de carga incremental)
+
+Clave · campo de control: id_orden · updated_at
