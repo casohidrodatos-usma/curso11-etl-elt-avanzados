@@ -28,7 +28,15 @@ laboratorios/
   lab2_calidad/             Lab. 2 · Validación y calidad de datos (20 %)
   lab3_orquestacion/        Lab. 3 · Orquestación, trazabilidad y monitoreo (20 %)
 proyecto_final/             Flujo de integración del Proyecto Aplicado Integrador (30 %)
+entrega/                    Libro de plantillas del equipo (Equipo_X_Plantillas_HidroDatos.xlsx) y scripts que lo llenan
 ```
+
+### Entrega (según recursos/LEEME.md)
+
+Por equipo se entrega el **libro de plantillas completado**, el **código** y el **contrato/runbook**, subidos al canal
+del curso. El libro del equipo está en `entrega/` y se llena con los scripts `entrega/llenar_*.py`, que escriben
+solo sus celdas: lo que se escriba a mano en Excel en otras celdas se conserva. Cerrar el libro en Excel antes de
+ejecutar un script.
 
 ## Calendario
 
