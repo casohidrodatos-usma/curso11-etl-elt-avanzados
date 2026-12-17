@@ -1,0 +1,10 @@
+#,regla incumplida,dimensión
+2,"Clave única (estacion_id, ts)",Unicidad
+3,0 <= lluvia_mm <= 200 mm por intervalo,Validez de rangos
+4,lluvia_mm obligatoria (no nula),Completitud
+5,estacion_id existe en el catálogo F4,Integridad referencial
+6,ts no futura (ts <= fecha de carga),Validez de rangos
+7,lluvia_mm numérica con punto decimal,Validez de formato
+7,ts en ISO 8601 (AAAA-MM-DD HH:MM),Validez de formato
+8,0 <= lluvia_mm <= 200 mm por intervalo,Validez de rangos
+8,10 <= temp_c <= 45 °C,Validez de rangos
