@@ -168,6 +168,8 @@
         10
       ]
     ],
+    "tipos_en_bruto": 22,
+    "tipos_con_espacios": 26,
     "criticidad": [
       [
         "Media",
@@ -182,6 +184,7 @@
         278
       ]
     ],
+    "fecha_instalacion_no_iso": 31,
     "activos_unicos": 1500
   },
   "F2_v2_columnas": {
@@ -212,12 +215,18 @@
     },
     "duplicados_clave": 250,
     "filas_identicas": 250,
+    "ts_no_iso": 40,
     "ts_min_max": [
       "2026-10-18 00:00:00",
       "2027-01-29 07:00:00"
     ],
     "ts_futuras_vs_2026-12-16": 12,
     "estaciones": 41,
+    "lluvia_coma_decimal": {
+      "0,0": 38,
+      "0,8": 1,
+      "1,5": 1
+    },
     "lluvia_negativa": 150,
     "lluvia_>200": 12,
     "lluvia_min_max": [
@@ -237,7 +246,7 @@
     "dias": 21,
     "lecturas_por_dia_min_max": [
       1,
-      3946
+      3948
     ],
     "estaciones_sin_catalogo": {
       "EST-099": 96

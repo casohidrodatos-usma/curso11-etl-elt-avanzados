@@ -12,6 +12,7 @@ Uso:  python perfilado_fuentes.py   (genera perfil_fuentes.json y perfil_fuentes
 """
 import csv
 import json
+import re
 import sqlite3
 import struct
 from collections import Counter
@@ -58,7 +59,7 @@ def valores(filas, col, top=15):
 
 
 def a_fecha(s):
-    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d", "%d/%m/%Y %H:%M", "%d/%m/%Y"):
         try:
             return datetime.strptime(s.strip(), fmt)
         except (ValueError, AttributeError):
@@ -68,7 +69,7 @@ def a_fecha(s):
 
 def a_num(s):
     try:
-        return float(s)
+        return float(s.replace(",", ".") if isinstance(s, str) else s)
     except (TypeError, ValueError):
         return None
 
@@ -221,7 +222,10 @@ def main():
     f2, c2 = leer_csv(F2)
     p = perfil(f2, c2, ["id_activo"])
     p["tipos"] = valores(f2, "tipo", 30)
+    p["tipos_en_bruto"] = len({r["tipo"] for r in f2})
+    p["tipos_con_espacios"] = sum(1 for r in f2 if r["tipo"] != r["tipo"].strip())
     p["criticidad"] = valores(f2, "criticidad")
+    p["fecha_instalacion_no_iso"] = sum(1 for r in f2 if not re.match(r"^\d{4}-\d{2}-\d{2}$", r["fecha_instalacion"]))
     p["activos_unicos"] = len({r["id_activo"] for r in f2})
     res["F2"] = p
     f2b, c2b = leer_csv(REC / "01_datasets" / "F2_activos" / "activos_catalogo_v2_esquema_cambiado.csv")
@@ -231,12 +235,14 @@ def main():
     f3, c3 = leer_csv(F3)
     p = perfil(f3, c3, ["estacion_id", "ts"])
     ts = [a_fecha(r["ts"]) for r in f3]
+    p["ts_no_iso"] = sum(1 for r in f3 if not re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$", r["ts"]))
     p["ts_min_max"] = [str(min(t for t in ts if t)), str(max(t for t in ts if t))]
     p["ts_futuras_vs_2026-12-16"] = sum(1 for t in ts if t and t > datetime(2026, 12, 16))
     p["estaciones"] = len({r["estacion_id"] for r in f3})
     lluvia = [a_num(r["lluvia_mm"]) for r in f3]
     nivel = [a_num(r["nivel_m"]) for r in f3]
     temp = [a_num(r["temp_c"]) for r in f3]
+    p["lluvia_coma_decimal"] = dict(Counter(r["lluvia_mm"] for r in f3 if "," in (r["lluvia_mm"] or "")))
     p["lluvia_negativa"] = sum(1 for v in lluvia if v is not None and v < 0)
     p["lluvia_>200"] = sum(1 for v in lluvia if v is not None and v > 200)
     p["lluvia_min_max"] = [min(v for v in lluvia if v is not None), max(v for v in lluvia if v is not None)]

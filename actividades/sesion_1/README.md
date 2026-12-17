@@ -27,7 +27,8 @@ Propuesta para discutir en el equipo:
 
 Carpeta [actividad_1_3](actividad_1_3/):
 
-- `actividad_1_3_perfilado.ipynb`: notebook con el código de apoyo del cuaderno (pandas/GeoPandas).
+- `actividad_1_3_perfilado.ipynb`: notebook con el código de apoyo del cuaderno (pandas/GeoPandas), **ejecutado** con sus
+  resultados guardados (pandas 3, GeoPandas 1.x, Python 3.13).
 - `perfilado_fuentes.py`: misma lógica solo con la biblioteca estándar de Python (sirve sin el entorno instalado).
   Ejecutar: `python actividades/sesion_1/actividad_1_3/perfilado_fuentes.py`
 - `perfil_fuentes.md` / `perfil_fuentes.json`: resultados.
@@ -37,7 +38,7 @@ Hallazgos principales:
 | Fuente | Hallazgo | Impacto en el diseño |
 |---|---|---|
 | F1 | `estado` escrito de 10 formas (CERRADA/Cerrada/CERRADO/en_proceso…); 1 238 cerradas sin `fecha_cierre`; 52 cierres antes de la apertura; 40 costos negativos | Homologar estados y validar fechas en Silver |
-| F2 | 60 `id_activo` duplicados (45 filas idénticas); `tipo` en 21 variantes; la v2 renombra `id_activo`→`codigo_activo` y `tipo`→`tipo_activo` | Deduplicar, normalizar tipos y validar columnas antes de cargar |
-| F3 | 250 duplicados (`estacion_id`+`ts`); 150 lluvias negativas, 12 > 200 mm (hasta 999); temp -20 a 99,9 °C; 12 lecturas futuras (2027); EST-099 no existe en F4 | Reglas de rango, marca de agua sin fechas futuras, cuarentena |
+| F2 | 60 `id_activo` duplicados (45 filas idénticas); `tipo` en 22 variantes (26 con espacios al final); 31 `fecha_instalacion` en dd/mm/aaaa; la v2 renombra `id_activo`→`codigo_activo` y `tipo`→`tipo_activo` | Deduplicar, `strip()` y normalizar tipos, fechas a ISO 8601, validar columnas antes de cargar |
+| F3 | 250 duplicados (`estacion_id`+`ts`); 150 lluvias negativas, 12 > 200 mm (hasta 999); temp -20 a 99,9 °C; 12 lecturas futuras (2027); EST-099 no existe en F4; **40 `lluvia_mm` con coma decimal** (la columna llega como texto) y **40 `ts` en dd/mm/aaaa h:mm** | Normalizar formatos en Silver, reglas de rango, marca de agua sin fechas futuras, cuarentena |
 | F4 | EPSG:32617; EST-040 en (0,0); EST-038 fuera de todas las subcuencas | Excluir o enviar a cuarentena antes del cruce espacial |
 | F5 | EPSG:4326 (distinto a F4); SC-07 con autointersección; la clave se trunca a `id_subcuen` en el .dbf | Reproyectar a 32617 y reparar geometrías (`make_valid`) en Silver |

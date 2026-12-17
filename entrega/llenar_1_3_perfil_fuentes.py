@@ -35,16 +35,20 @@ def main():
         "B6": f2["filas"], "C6": "id_activo", "D6": f2["max_%_nulos"], "E6": f2["duplicados_clave"],
         "G6": "Completa (reemplazo total semanal)", "H6": "bronze.activos_catalogo",
         "I6": ("%d activos únicos; %d filas idénticas. Tipo de activo en %d variantes (mayúsculas, sin tildes, "
-               "sinónimos). La v2 renombra id_activo->codigo_activo y tipo->tipo_activo: validar columnas antes de cargar."
-               % (f2["activos_unicos"], f2["filas_identicas"], n_tipos)),
+               "sinónimos; %d con espacios al final). %d fecha_instalacion en dd/mm/aaaa (no ISO 8601). "
+               "La v2 renombra id_activo->codigo_activo y tipo->tipo_activo: validar columnas antes de cargar."
+               % (f2["activos_unicos"], f2["filas_identicas"], f2["tipos_en_bruto"], f2["tipos_con_espacios"],
+                  f2["fecha_instalacion_no_iso"])),
         # F3 Lecturas
         "B7": f3["filas"], "C7": "estacion_id + ts", "D7": f3["max_%_nulos"], "E7": f3["duplicados_clave"],
         "G7": "Incremental por marca de agua (ts, parámetro ?desde=)", "H7": "bronze.lecturas_api",
         "I7": ("%d lluvias nulas; %d negativas y %d > 200 mm (máx. %g). Temperatura entre %g y %g °C. "
-               "%d lecturas con fecha futura (2027). Estación sin catálogo en F4: %s."
+               "%d lecturas con fecha futura (2027). Estación sin catálogo en F4: %s. Formato: %d lluvia_mm con "
+               "coma decimal (la columna llega como texto) y %d ts en dd/mm/aaaa h:mm (no ISO 8601)."
                % (f3["nulos_por_columna"]["lluvia_mm"], f3["lluvia_negativa"], f3["lluvia_>200"],
                   f3["lluvia_min_max"][1], f3["temp_min_max"][0], f3["temp_min_max"][1],
-                  f3["ts_futuras_vs_2026-12-16"], sin_cat)),
+                  f3["ts_futuras_vs_2026-12-16"], sin_cat, sum(f3["lluvia_coma_decimal"].values()),
+                  f3["ts_no_iso"])),
         # F4 Estaciones
         "B8": f4["filas"], "C8": "estacion_id", "D8": f4["max_%_nulos"], "E8": f4["duplicados_clave"],
         "F8": "EPSG:32617 · 0 inválidas",
