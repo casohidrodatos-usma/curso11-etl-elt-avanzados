@@ -410,6 +410,11 @@ def cargar_silver_lecturas(run_id):
             df = df[~fecha_invalida]
             n_antes = len(df)
             df = df.drop_duplicates(subset=["estacion_id", "ts"], keep="last")
+            if df.empty:   # todo el lote se descartó: no hay nada que cargar ni marca de agua que mover
+                registrar_auditoria(run_id, "cargar_silver_lecturas", inicio, "success", leidas=len(b),
+                                    rechazadas=int(fecha_invalida.sum()))
+                return {"leidas": len(b), "fecha_invalida": int(fecha_invalida.sum()), "insertadas": 0,
+                        "actualizadas": 0, "marca_de_agua": "sin cambios"}
             df["_id_ejecucion"] = run_id
             cx.execute(text("CREATE TEMP TABLE tmp_lecturas (LIKE silver.lecturas INCLUDING DEFAULTS) ON COMMIT DROP"))
             registros = (df.astype(object).where(df.notna(), None)

@@ -1,0 +1,58 @@
+{
+  "1": {
+    "Falla provocada": "La API (F3) responde con error 500",
+    "Cómo se provoca": "python api_lecturas_mock.py --modo error500",
+    "Comportamiento esperado": "Reintenta 3 veces con espera; si persiste, registra el error y continúa con F1, F2, F4 y F5",
+    "Comportamiento observado": "3 intentos con espera exponencial (5 s y 10 s); extraer_api queda 'failed' en la auditoría con 'RuntimeError: La API no respondió después de 3 intentos (HTTP 500)'. F1, F2, F4, F5 y Gold terminaron bien. Marca de agua de F3 sin cambios (2026-10-31 23:45:00 → 2026-10-31 23:45:00). Duración 23 s",
+    "Ajuste realizado": "Se mantuvo el reintento con espera exponencial del código base y se agregó la continuación controlada por fuente (ejecutar_pipeline) y el log en archivo",
+    "_auditoria": [
+      "extraer_ordenes: success",
+      "extraer_activos: success",
+      "extraer_api: failed (La API no respondió después de 3 intentos (HTTP 500))",
+      "extraer_geo: success",
+      "cargar_silver_geo: success",
+      "cargar_silver_activos: success",
+      "cargar_silver_ordenes: success",
+      "construir_gold: success"
+    ]
+  },
+  "2": {
+    "Falla provocada": "El archivo activos_catalogo.csv no existe",
+    "Cómo se provoca": "Renombrar temporalmente el archivo (se usa una carpeta de datos temporal sin él)",
+    "Comportamiento esperado": "Registra el error de F2, no borra el catálogo cargado antes y continúa con las demás fuentes",
+    "Comportamiento observado": "extraer_activos falla con FileNotFoundError y queda en la auditoría; bronze.activos_catalogo conserva 1560 filas y silver.activos 1500 → 1500 (sin pérdida). Las demás fuentes y Gold continúan",
+    "Ajuste realizado": "La lectura del CSV ocurre antes del DROP de Bronze (no se borra nada si falla) y cargar_silver_activos se omite si F2 no llegó en esta ejecución",
+    "_auditoria": [
+      "extraer_ordenes: success",
+      "extraer_activos: failed (FileNotFoundError: [Errno 2] No such file or directory: '~\\\\AppData\\\\Local\\)",
+      "extraer_api: success",
+      "extraer_geo: success",
+      "cargar_silver_geo: success",
+      "cargar_silver_activos: skipped (Sin datos nuevos de F2 en esta ejecución; se conserva silver.activos)",
+      "cargar_silver_ordenes: success",
+      "cargar_silver_lecturas: success",
+      "construir_gold: success"
+    ]
+  },
+  "3": {
+    "Falla provocada": "Un registro trae una fecha con formato inválido",
+    "Cómo se provoca": "Lecturas con ts dd/mm/aaaa (ya incluidas en F3) + un registro de prueba con ts '2026-10-32T25:61:00'",
+    "Comportamiento esperado": "No detiene el pipeline: si el formato es reconocible se convierte a ISO 8601; si no, el registro se descarta y se registra",
+    "Comportamiento observado": "40 lecturas dd/mm/aaaa convertidas a ISO 8601 (40 encontradas en Silver). El registro imposible se descarta (fecha_invalida=1), se anota en el log y la marca de agua no cambia (2026-10-31 23:45:00 → 2026-10-31 23:45:00)",
+    "Ajuste realizado": "_parse_ts() acepta ISO 8601 y dd/mm/aaaa; lo no interpretable se descarta con aviso (en el Lab. 2 irá a quarantine.lecturas_rechazadas)",
+    "_auditoria": [
+      "cargar_silver_lecturas: success"
+    ]
+  },
+  "4": {
+    "Falla provocada": "Se cae la conexión durante la carga a Silver",
+    "Cómo se provoca": "Detener PostgreSQL (pg_ctl stop -m fast) durante cargar_silver()",
+    "Comportamiento esperado": "La transacción se revierte, la marca de agua no avanza, el error se registra y la siguiente ejecución recupera sin duplicados",
+    "Comportamiento observado": "cargar_silver_lecturas falla (OperationalError: (psycopg2.OperationalError) server closed the connection unexp); la transacción se revierte y Gold se omite. La auditoría no se puede escribir en la base caída y queda en logs/pipeline.log. Marca de agua de F3 tras la caída: 1900-01-01 00:00:00 (no avanzó). Al reiniciar, la nueva ejecución carga Silver (53950 leídas) en 34 s; silver.lecturas = 53700 filas, duplicados = 0",
+    "Ajuste realizado": "Silver y la marca de agua se escriben en una sola transacción (todo o nada); la auditoría tiene respaldo en archivo si la base no responde",
+    "_errores_ejecucion_con_caida": {
+      "silver_lecturas": "OperationalError: (psycopg2.OperationalError) server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.\n\n[SQL: INSERT INTO tmp_lecturas (estacion_id, ts, lluvia_mm, nivel_m, temp_c, _id_ejecucion) VALUES (%(estacion_id)s, %(ts)s, %(lluvia_mm)s, %(nivel_m)s, %(temp_c)s, %(_id_ejecucion)s)]\n[parameters: [{'estacion_id': 'EST-008', 'ts': Timestamp('2026-10-18 00:00:00'), 'lluvia_mm': 0.0, 'nivel_m': 2.53, 'temp_c': 24.2, '_id_ejecucion': 'manual__20261216T201949__9c8a43'}, {'estacion_id': 'EST-014', 'ts': Timestamp('2026-10-18 00:00:00'), 'lluvia_mm': 0.0, 'nivel_m': 1.8, 'temp_c': 24.1, '_id_ejecucion': 'manual__20261216T201949__9c8a43'}, {'estacion_id': 'EST-030', 'ts': Timestamp('2026-10-18 00:00:00'), 'lluvia_mm': 0.0, 'nivel_m': 1.44, 'temp_c': 22.9, '_id_ejecucion': 'manual__20261216T201949__9c8a43'}, {'estacion_id': 'EST-019', 'ts': Timestamp('2026-10-18 00:00:00'), 'lluvia_mm': 0.0, 'nivel_m': 1.85, 'temp_c': 23.1, '_id_ejecucion': 'manual__20261216T201949__9c8a43'}, {'estacion_id': 'EST-028', 'ts': Timestamp('2026-10-18 00:00:00'), 'lluvia_mm': 0.0, 'nivel_m': 1.95, 'temp_c': 24.0, '_id_ejecucion': 'manual__20261216T201949__9c8a43'}, {'estacion_id': 'EST-013', 'ts': Timestamp('2026-10-18 00:00:00'), 'lluvia_mm': 0.0, 'nivel_m': 2.12, 'temp_c': 23.8, '_id_ejecucion': 'manual__20261216T201949__9c8a43'}, {'estacion_id': 'EST-015', 'ts': Timestamp('2026-10-18 00:00:00'), 'lluvia_mm': 0.0, 'nivel_m': 2.24, 'temp_c': 24.1, '_id_ejecucion': 'manual__20261216T201949__9c8a43'}, {'estacion_id': 'EST-040', 'ts': Timestamp('2026-10-18 00:00:00'), 'lluvia_mm': 0.0, 'nivel_m': 2.02, 'temp_c': 23.3, '_id_ejecucion': 'manual__20261216T201949__9c8a43'}  ... displaying 10 of 53700 total bound parameter sets ...  {'estacion_id': 'EST-003', 'ts': Timestamp('2026-10-29 06:45:00'), 'lluvia_mm': 0.0, 'nivel_m': 2.36, 'temp_c': 24.5, '_id_ejecucion': 'manual__20261216T201949__9c8a43'}, {'estacion_id': 'EST-002', 'ts': Timestamp('2026-10-29 06:45:00'), 'lluvia_mm': 0.0, 'nivel_m': 1.66, 'temp_c': 24.4, '_id_ejecucion': 'manual__20261216T201949__9c8a43'}]]\n(Background on this error at: https://sqlalche.me/e/21/e3q8)"
+    },
+    "_errores_recuperacion": {}
+  }
+}
