@@ -1,6 +1,6 @@
 {
   "ejecucion_1": {
-    "run_id": "manual__20261216T200917__119eeb",
+    "run_id": "manual__20261216T202540__45b8de",
     "extraer_ordenes": {
       "filas": 61918,
       "marca_de_agua_usada": "1900-01-01 00:00:00"
@@ -10,7 +10,7 @@
     },
     "extraer_api": {
       "filas": 53950,
-      "ventana": "(1900-01-01 00:00:00, 2026-12-16 20:09:25]"
+      "ventana": "(1900-01-01 00:00:00, 2026-12-16 20:25:48]"
     },
     "extraer_geo": {
       "estaciones": 40,
@@ -50,7 +50,7 @@
     "errores": {}
   },
   "ejecucion_2": {
-    "run_id": "manual__20261216T200953__93d51c",
+    "run_id": "manual__20261216T202618__d665c8",
     "extraer_ordenes": {
       "filas": 61918,
       "marca_de_agua_usada": "1900-01-01 00:00:00"
@@ -60,7 +60,7 @@
     },
     "extraer_api": {
       "filas": 53950,
-      "ventana": "(1900-01-01 00:00:00, 2026-12-16 20:09:59]"
+      "ventana": "(1900-01-01 00:00:00, 2026-12-16 20:26:27]"
     },
     "extraer_geo": {
       "estaciones": 40,
@@ -100,7 +100,7 @@
     "errores": {}
   },
   "ejecucion_2b_sin_cambios": {
-    "run_id": "manual__20261216T201039__59a4a8",
+    "run_id": "manual__20261216T202652__890df2",
     "extraer_ordenes": {
       "filas": 0,
       "marca_de_agua_usada": "2026-11-01 01:56:07"
@@ -110,7 +110,7 @@
     },
     "extraer_api": {
       "filas": 0,
-      "ventana": "(2026-10-31 23:45:00, 2026-12-16 20:10:39]"
+      "ventana": "(2026-10-31 23:45:00, 2026-12-16 20:26:53]"
     },
     "extraer_geo": {
       "estaciones": 40,
@@ -146,7 +146,7 @@
     "errores": {}
   },
   "ejecucion_3": {
-    "run_id": "manual__20261216T201043__3cc845",
+    "run_id": "manual__20261216T202656__fef200",
     "extraer_ordenes": {
       "filas": 35,
       "marca_de_agua_usada": "2026-11-01 01:56:07"
@@ -156,7 +156,7 @@
     },
     "extraer_api": {
       "filas": 0,
-      "ventana": "(2026-10-31 23:45:00, 2026-12-16 20:10:43]"
+      "ventana": "(2026-10-31 23:45:00, 2026-12-16 20:26:57]"
     },
     "extraer_geo": {
       "estaciones": 40,
@@ -179,7 +179,7 @@
       "leidas": 35,
       "insertadas": 10,
       "actualizadas": 25,
-      "marca_de_agua": "2026-12-16 20:10:43.294072"
+      "marca_de_agua": "2026-12-16 20:26:56.797766"
     },
     "silver_lecturas": {
       "leidas": 0,

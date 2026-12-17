@@ -1,4 +1,4 @@
 Ejecución,Registros leídos,Insertados,Actualizados,Total en silver.ordenes_trabajo,¿Duplicados?,Observación,_lecturas_silver,_gold_disponibilidad,_gold_lluvia,_marca_agua_ordenes,_errores
 1 · Carga inicial,61918,61918,0,61918,No,Marca de agua 1900-01-01 → 2026-11-01 01:56:07. Gold: 34179 + 168 filas,53700,34179,168,2026-11-01 01:56:07,{}
 2 · Repetida (misma marca de agua),61918,0,0,61918,No,Relee todo; el UPSERT no inserta ni modifica nada. Conteos de Silver y Gold idénticos a la ejecución 1,53700,34179,168,2026-11-01 01:56:07,{}
-3 · Con cambios simulados (35 filas),35,10,25,61928,No,Solo lee lo modificado después de la marca de agua; nueva marca de agua 2026-12-16 20:10:43,53700,34179,168,2026-12-16 20:10:43.294072,{}
+3 · Con cambios simulados (35 filas),35,10,25,61928,No,Solo lee lo modificado después de la marca de agua; nueva marca de agua 2026-12-16 20:26:56,53700,34179,168,2026-12-16 20:26:56.797766,{}
