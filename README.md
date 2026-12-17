@@ -84,6 +84,17 @@ Reglas:
 - No modifique `recursos/`: es el material original del curso. Trabaje en `actividades/`, `laboratorios/` o `proyecto_final/`.
 - Los resultados que se pueden regenerar (CSV grandes, logs) no se suben; deje el script que los produce.
 
+## Acceso
+
+El repositorio pertenece a la organización [casohidrodatos-usma](https://github.com/casohidrodatos-usma).
+Las invitaciones se envían al **correo universitario**; al aceptarla, cada persona entra con su cuenta de GitHub
+(o crea una con ese correo).
+
+| Equipo en GitHub | Quiénes | Permiso en el repositorio |
+|---|---|---|
+| `equipo-curso11` | Integrantes del equipo | Escritura: ramas, commits y pull requests |
+| `docentes` | Facilitador del curso | Revisión: ver, comentar y revisar pull requests, gestionar issues |
+
 ## Equipo
 
 | Integrante | Usuario GitHub | Rol en el equipo |
