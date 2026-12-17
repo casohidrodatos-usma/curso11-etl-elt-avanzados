@@ -32,6 +32,7 @@ laboratorios/
   lab1_pipeline/            Lab. 1 · Pipeline ETL/ELT multifuente (20 %)
   lab2_calidad/             Lab. 2 · Validación y calidad de datos (20 %)
   lab3_orquestacion/        Lab. 3 · Orquestación, trazabilidad y monitoreo (20 %)
+pipeline/                   Código de trabajo del equipo (copia del código base con los TODO resueltos)
 proyecto_final/             Flujo de integración del Proyecto Aplicado Integrador (30 %)
 entrega/                    Libro de plantillas del equipo (Equipo_X_Plantillas_HidroDatos.xlsx) y scripts que lo llenan
 ```
@@ -86,7 +87,7 @@ Los detalles (API simulada, modos de falla) están en [recursos/LEEME.md](recurs
 
 Reglas:
 - Nunca suba el archivo `.env` ni contraseñas. Use `.env.ejemplo` como referencia.
-- No modifique `recursos/`: es el material original del curso. Trabaje en `actividades/`, `laboratorios/` o `proyecto_final/`.
+- No modifique `recursos/`: es el material original del curso. Trabaje en `pipeline/`, `actividades/`, `laboratorios/` o `proyecto_final/`.
 - Los resultados que se pueden regenerar (CSV grandes, logs) no se suben; deje el script que los produce.
 
 ## Acceso
