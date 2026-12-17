@@ -4,6 +4,11 @@ Espacio colaborativo del equipo para las actividades prácticas, los laboratorio
 **Curso 11** (Módulo II: Arquitectura, Integración y Gobierno de Datos) del Diplomado Profesional en
 Ingeniería de Datos SIG.
 
+> **Lea primero la guía oficial del curso: [recursos/LEEME.md](recursos/LEEME.md).**
+> Las instrucciones del profesor, del cuaderno de trabajo y del LEEME tienen prioridad sobre todo lo demás.
+> Este README solo explica cómo trabajamos en equipo en GitHub (ramas, pull requests, permisos), que son
+> convenciones del equipo y no requisitos del curso.
+
 Todas las prácticas usan el caso integrador **HidroDatos**, una organización ficticia. Los datos son simulados
 y traen errores a propósito; descubrirlos es parte del trabajo.
 
