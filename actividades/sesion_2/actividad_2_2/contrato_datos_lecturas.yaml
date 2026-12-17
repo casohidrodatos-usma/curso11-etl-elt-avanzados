@@ -1,0 +1,77 @@
+# Contrato de datos · Actividad 2.2 · Caso HidroDatos
+# Versión del equipo de la plantilla recursos/03_plantillas/contrato_datos_lecturas.yaml (TODO completados).
+# Acompaña la hoja "2.2 Contrato" del libro del equipo y la pág. 13 del cuaderno.
+# HidroDatos es una organización ficticia: áreas y contactos son de práctica.
+# Umbrales verificados sobre el lote completo de F3 con verificar_contrato.py.
+
+dataset: lecturas_hidromet
+version: "1.0"
+descripcion: Lecturas hidrometeorológicas cada 15 minutos de las estaciones de la cuenca (fuente F3, API REST).
+
+productor:
+  sistema: API de telemetría hidrometeorológica
+  responsable: Unidad de Hidrometeorología de HidroDatos (operación de la red de 40 estaciones)
+  contacto: hidrometeorologia@hidrodatos.example · jefatura de la red de telemetría
+
+consumidores:
+  - gold.lluvia_subcuenca_diaria (tablero de operaciones)
+  - Centro de operaciones hídricas (monitoreo diario de lluvia y nivel por subcuenca)
+  - Equipo SIG (mapas de lluvia acumulada por subcuenca)
+  - Analítica e IA/ML (modelos de pronóstico de crecidas, cursos posteriores)
+
+entrega:
+  mecanismo: API REST · GET /lecturas?desde=&hasta=&pagina=&limite=
+  frecuencia: diaria, 05:00
+  carga: incremental por marca de agua (campo ts); se pide la ventana (marca de agua, hora de la ejecución]
+  frescura_sla: lecturas del día anterior (hasta las 23:45) disponibles en Silver y Gold antes de las 06:00; retraso máximo 2 h
+  volumen_esperado_por_lote: entre 3 500 y 4 200 lecturas por día (40 estaciones x 96 intervalos = 3 840)
+
+esquema:
+  - campo: estacion_id
+    tipo: string (7)
+    obligatorio: true
+    regla: "patrón ^EST-[0-9]{3}$ y existente en silver.estaciones"
+    severidad: critica
+  - campo: ts
+    tipo: timestamp (ISO 8601 AAAA-MM-DDTHH:MM:SS, hora local de Panamá)
+    obligatorio: true
+    regla: "no futura; múltiplo de 15 minutos; formato ISO 8601 (dd/mm/aaaa no es válido)"
+    severidad: critica
+  - campo: lluvia_mm
+    tipo: decimal(6,1)
+    obligatorio: true
+    regla: "0 <= lluvia_mm <= 200 mm por intervalo de 15 min; número con punto decimal (no '7,5')"
+    severidad: critica
+  - campo: nivel_m
+    tipo: decimal(5,2)
+    obligatorio: false
+    regla: "0 <= nivel_m <= 15 m"
+    severidad: advertencia
+  - campo: temp_c
+    tipo: decimal(4,1)
+    obligatorio: false
+    regla: "10 <= temp_c <= 45 °C"
+    severidad: advertencia
+
+clave_unica: [estacion_id, ts]    # un duplicado es crítico: se conserva un registro y el resto va a cuarentena
+
+calidad:
+  # Umbrales por dimensión (diapositiva 5 de la Sesión 2): verde si cumple; amarillo hasta 2 puntos por debajo; rojo en otro caso
+  umbrales:
+    completitud: ">= 98 %"
+    unicidad: "100 % (tras eliminar duplicados)"
+    validez_rangos: ">= 99 %"
+    validez_formato: ">= 99 %"
+    integridad_referencial: "100 % de los registros publicados"
+    oportunidad: "< 2 h"
+  criterio_aceptacion_lote: ">= 98 % de registros válidos y volumen entre 3 500 y 4 200 lecturas; ninguna dimensión en rojo"
+  accion_si_incumple: >-
+    Registros con regla crítica incumplida -> quarantine.lecturas_rechazadas (registro original, regla, motivo,
+    _id_ejecucion y fecha). Si el lote no cumple el criterio: se retiene (no se publica en Gold), se envía alerta por
+    correo/Teams al responsable del pipeline y al productor, y se reprocesa cuando el productor corrija los datos.
+    Reglas de advertencia: el registro pasa a Silver y queda registrado en el reporte de calidad.
+
+gestion_de_cambios:
+  aviso_previo: 10 días hábiles antes de cambiar el esquema, el formato o la frecuencia
+  canal: correo al responsable del pipeline y publicación en el canal de Teams del equipo de datos; cambio registrado en la bitácora técnica
+  compatibilidad: "agregar campos es compatible; renombrar o quitar campos requiere nueva versión"
