@@ -1,0 +1,136 @@
+{
+  "ejecucion": {
+    "run_id": "manual__20261216T205624__ddff39",
+    "extraer_ordenes": {
+      "filas": 61918,
+      "marca_de_agua_usada": "1900-01-01 00:00:00"
+    },
+    "extraer_activos": {
+      "filas": 1560
+    },
+    "extraer_api": {
+      "filas": 53950,
+      "ventana": "(1900-01-01 00:00:00, 2026-12-16 20:56:30]"
+    },
+    "extraer_geo": {
+      "estaciones": 40,
+      "subcuencas": 12,
+      "crs_f4": "EPSG:32617",
+      "crs_f5": "EPSG:4326"
+    },
+    "silver_geo": {
+      "estaciones": 40,
+      "subcuencas": 12,
+      "crs_origen": {
+        "F4": [
+          32617
+        ],
+        "F5": [
+          4326
+        ]
+      },
+      "crs_silver": 32617,
+      "f5_invalidas": [
+        "SC-07"
+      ],
+      "f5_aun_invalidas": 0,
+      "f4_sin_coordenadas": [
+        "EST-040"
+      ],
+      "f4_fuera_de_cuenca": [
+        "EST-038"
+      ],
+      "solapes_antes": [
+        [
+          "SC-07",
+          "SC-08",
+          3.63
+        ],
+        [
+          "SC-07",
+          "SC-11",
+          5.62
+        ]
+      ],
+      "solapes_despues": 0
+    },
+    "silver_activos": {
+      "leidas": 1560,
+      "escritas": 1500,
+      "duplicados_eliminados": 60
+    },
+    "silver_ordenes": {
+      "leidas": 61918,
+      "insertadas": 61918,
+      "actualizadas": 0,
+      "marca_de_agua": "2026-11-01 01:56:07"
+    },
+    "validar_calidad": {
+      "leidas": 53950,
+      "validos": 53202,
+      "rechazados": 748,
+      "advertencias": 10,
+      "fallas_por_regla": {
+        "R01": 162,
+        "R04": 96,
+        "R05": 250,
+        "R06": 200,
+        "R07": 40,
+        "R08": 40,
+        "R10": 10
+      }
+    },
+    "silver_lecturas": {
+      "leidas": 53950,
+      "origen": "validadas (Lab. 2)",
+      "cargadas_desde_validacion": 53202,
+      "fecha_invalida": 0,
+      "duplicados_eliminados": 0,
+      "insertadas": 53202,
+      "actualizadas": 0,
+      "marca_de_agua": "2026-10-31 23:45:00"
+    },
+    "reporte_calidad": {
+      "decision": "Publicar con advertencia",
+      "rojos": 0,
+      "amarillos": 3,
+      "pct_registros_validos": 98.61,
+      "volumen_promedio_diario": 3854,
+      "criterio_contrato": true,
+      "dimensiones": {
+        "Validez geoespacial": "98.08 (Amarillo)",
+        "Completitud": "99.63 (Verde)",
+        "Unicidad": "99.54 (Amarillo)",
+        "Validez de rangos": "99.68 (Verde)",
+        "Validez de formato": "99.93 (Verde)",
+        "Integridad referencial": "99.82 (Amarillo)",
+        "Oportunidad (frescura)": "0.01 (Verde)"
+      }
+    },
+    "gold": {
+      "disponibilidad_activos_diaria": 34179,
+      "lluvia_subcuenca_diaria": 168
+    },
+    "errores": {}
+  },
+  "advertencias": [
+    {
+      "regla": "R10",
+      "registros": 10
+    }
+  ],
+  "nota_geo": "Antes de corregir: 50/52 válidas (SC-07 inválida; EST-040 en (0,0)). Fuera de la cuenca (advertencia): EST-038",
+  "reproceso": {
+    "candidatos": 40,
+    "reprocesados": 40,
+    "siguen_en_cuarentena": 0,
+    "ya_estaban_en_silver": 0,
+    "run_id": "reproceso__20261216T205705",
+    "silver_lecturas_antes": 53202,
+    "silver_lecturas_despues": 53242,
+    "gold_reconstruido": {
+      "disponibilidad_activos_diaria": 34179,
+      "lluvia_subcuenca_diaria": 168
+    }
+  }
+}

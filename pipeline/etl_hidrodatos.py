@@ -258,21 +258,77 @@ def extraer_geo(**contexto):
 # ---------------------------------------------------------------------------
 # Calidad (Laboratorio No. 2)
 # ---------------------------------------------------------------------------
-def enviar_a_cuarentena(rechazados, regla, motivo, run_id):
+def asegurar_objetos_calidad():
+    """Crea (si no existen) las tablas de calidad del Lab. 2: pipeline/sql/lab2_calidad.sql."""
+    sql = (AQUI / "sql" / "lab2_calidad.sql").read_text(encoding="utf-8")
+    with engine.begin() as cx:
+        with cx.connection.cursor() as cur:     # cursor directo sin parámetros: el '%' del script no se interpreta
+            cur.execute(sql)
+
+
+def enviar_a_cuarentena(rechazados, regla, motivo, run_id, tabla="quarantine.lecturas_rechazadas"):
+    """Inserta el registro original (JSON), la regla incumplida, el motivo, _id_ejecucion y la fecha.
+    regla y motivo pueden ser un valor para todo el lote o el nombre de una columna de 'rechazados'."""
     if rechazados is None or rechazados.empty:
         return 0
-    filas = [{"reg": json.dumps(r, ensure_ascii=False, default=str), "regla": regla, "motivo": motivo, "run": run_id}
-             for r in rechazados.to_dict(orient="records")]
+    datos = rechazados.drop(columns=[c for c in rechazados.columns if c.startswith("_")], errors="ignore")
+    datos = datos.astype(object).where(datos.notna(), None)      # vacíos como null (NaN no es JSON válido)
+    filas = [{"reg": json.dumps(r, ensure_ascii=False, default=str),
+              "regla": rechazados[regla].iloc[i] if regla in rechazados.columns else regla,
+              "motivo": rechazados[motivo].iloc[i] if motivo in rechazados.columns else motivo, "run": run_id}
+             for i, r in enumerate(datos.to_dict(orient="records"))]
     with engine.begin() as cx:
-        cx.execute(text("INSERT INTO quarantine.lecturas_rechazadas (registro_original, regla, motivo, _id_ejecucion) "
+        cx.execute(text(f"INSERT INTO {tabla} (registro_original, regla, motivo, _id_ejecucion) "
                         "VALUES (CAST(:reg AS jsonb), :regla, :motivo, :run)"), filas)
     return len(filas)
 
 
+def _guardar_metricas(cx, run_id, metricas):
+    for dim, m in metricas.items():
+        cx.execute(text("""INSERT INTO etl_control.metricas_calidad (run_id, dimension, reglas, total, validos, nota)
+                           VALUES (:r, :d, :reglas, :t, :v, :n)
+                           ON CONFLICT (run_id, dimension) DO UPDATE
+                           SET reglas = EXCLUDED.reglas, total = EXCLUDED.total, validos = EXCLUDED.validos,
+                               nota = EXCLUDED.nota"""),
+                   {"r": run_id, "d": dim, "reglas": m.get("reglas"), "t": m["total"], "v": m["validos"],
+                    "n": m.get("nota")})
+
+
 def validar_calidad(**contexto):
-    """TODO (Lab. 2): aplicar el esquema de validaciones_calidad.py a las lecturas de Bronze,
-    enviar los rechazados a cuarentena y devolver los válidos para Silver."""
-    raise NotImplementedError("Complete validar_calidad() en el Laboratorio No. 2")
+    """Lab. 2 · Aplica las reglas de validaciones_calidad.py (Pandera, lazy) a las lecturas de Bronze de la ejecución.
+    Críticas -> quarantine.lecturas_rechazadas; advertencias -> quarantine.lecturas_advertencias (el registro sigue).
+    Los válidos quedan en silver.stg_lecturas_validas para cargar_silver_lecturas()."""
+    import validaciones_calidad as vc
+    run_id, inicio = nuevo_run_id(contexto), datetime.now()
+    try:
+        with engine.begin() as cx:
+            b = pd.read_sql(text("SELECT * FROM bronze.lecturas_api WHERE _id_ejecucion = :r"), cx, params={"r": run_id}) \
+                if _existe(cx, "bronze", "lecturas_api") else pd.DataFrame()
+            estaciones = set(cx.execute(text("SELECT estacion_id FROM silver.estaciones")).scalars())
+        if b.empty:
+            registrar_auditoria(run_id, "validar_calidad", inicio, "success")
+            return {"leidas": 0}
+        validos, rechazados, advertencias, conteo = vc.validar(b, estaciones)
+        n_rech = enviar_a_cuarentena(rechazados, "_regla", "_motivo", run_id)
+        n_adv = enviar_a_cuarentena(advertencias, "_regla", "_motivo", run_id, "quarantine.lecturas_advertencias")
+        metricas = vc.metricas_por_dimension(len(b), rechazados, advertencias)
+        with engine.begin() as cx:
+            cx.execute(text("DELETE FROM silver.stg_lecturas_validas WHERE _id_ejecucion = :r"), {"r": run_id})
+            registros = (validos.astype(object).where(validos.notna(), None)
+                         .assign(ts=lambda d: d["ts"].map(lambda t: t.to_pydatetime()), _id_ejecucion=run_id)
+                         .to_dict(orient="records"))
+            if registros:
+                cx.execute(text("INSERT INTO silver.stg_lecturas_validas (estacion_id, ts, lluvia_mm, nivel_m, temp_c, "
+                                "_id_ejecucion) VALUES (:estacion_id, :ts, :lluvia_mm, :nivel_m, :temp_c, :_id_ejecucion)"),
+                           registros)
+            _guardar_metricas(cx, run_id, metricas)
+        registrar_auditoria(run_id, "validar_calidad", inicio, "success", leidas=len(b), escritas=len(validos),
+                            rechazadas=n_rech)
+        return {"leidas": len(b), "validos": len(validos), "rechazados": n_rech, "advertencias": n_adv,
+                "fallas_por_regla": {r: n for r, n in conteo.items() if n}}
+    except Exception as e:
+        registrar_auditoria(run_id, "validar_calidad", inicio, "failed", error=f"{type(e).__name__}: {e}"[:500])
+        raise
 
 
 # ---------------------------------------------------------------------------
@@ -384,8 +440,10 @@ def cargar_silver_activos(run_id):
 
 
 def cargar_silver_lecturas(run_id):
-    """F3 a Silver: tipos (coma decimal, fechas en dos formatos), deduplicación por (estacion_id, ts) y UPSERT.
-    Las reglas de rango e integridad referencial se agregan en el Laboratorio No. 2 (validar_calidad)."""
+    """F3 a Silver con UPSERT por (estacion_id, ts).
+    Lab. 2: si la ejecución pasó por validar_calidad(), se cargan solo los registros válidos
+    (silver.stg_lecturas_validas); los rechazados ya están en cuarentena.
+    Sin validación (comportamiento del Lab. 1): se tipifica desde Bronze aceptando coma decimal y dd/mm/aaaa."""
     inicio = datetime.now()
     try:
         with engine.begin() as cx:
@@ -396,13 +454,24 @@ def cargar_silver_lecturas(run_id):
             if b.empty:
                 registrar_auditoria(run_id, "cargar_silver_lecturas", inicio, "success")
                 return {"leidas": 0, "escritas": 0}
-            df = pd.DataFrame({
-                "estacion_id": b["estacion_id"].str.strip().str.upper(),
-                "ts": _parse_ts(b["ts"]),
-                "lluvia_mm": _a_numero(b["lluvia_mm"]),
-                "nivel_m": _a_numero(b["nivel_m"]),
-                "temp_c": _a_numero(b["temp_c"]),
-            })
+            validado = _existe(cx, "etl_control", "metricas_calidad") and cx.execute(
+                text("SELECT COUNT(*) FROM etl_control.metricas_calidad WHERE run_id = :r"), {"r": run_id}).scalar() > 0
+            if validado:
+                df = pd.read_sql(text("SELECT estacion_id, ts, lluvia_mm::float, nivel_m::float, temp_c::float "
+                                      "FROM silver.stg_lecturas_validas WHERE _id_ejecucion = :r"), cx,
+                                 params={"r": run_id})
+                df["ts"] = pd.to_datetime(df["ts"])
+            else:
+                df = pd.DataFrame({
+                    "estacion_id": b["estacion_id"].str.strip().str.upper(),
+                    "ts": _parse_ts(b["ts"]),
+                    "lluvia_mm": _a_numero(b["lluvia_mm"]),
+                    "nivel_m": _a_numero(b["nivel_m"]),
+                    "temp_c": _a_numero(b["temp_c"]),
+                })
+            # La marca de agua avanza sobre todo lo recibido (también lo que fue a cuarentena), para no volver a pedirlo
+            ts_recibidos = _parse_ts(b["ts"])
+            wm_recibido = ts_recibidos[ts_recibidos <= pd.Timestamp.now()].max()
             fecha_invalida = df["ts"].isna()
             if fecha_invalida.any():
                 log.warning("%d lecturas con fecha no interpretable se descartan: %s", fecha_invalida.sum(),
@@ -410,11 +479,13 @@ def cargar_silver_lecturas(run_id):
             df = df[~fecha_invalida]
             n_antes = len(df)
             df = df.drop_duplicates(subset=["estacion_id", "ts"], keep="last")
-            if df.empty:   # todo el lote se descartó: no hay nada que cargar ni marca de agua que mover
+            if df.empty:   # todo el lote se descartó: no hay nada que cargar
+                if validado and pd.notna(wm_recibido):
+                    actualizar_watermark("lecturas_api", wm_recibido.to_pydatetime(), cx)
                 registrar_auditoria(run_id, "cargar_silver_lecturas", inicio, "success", leidas=len(b),
                                     rechazadas=int(fecha_invalida.sum()))
                 return {"leidas": len(b), "fecha_invalida": int(fecha_invalida.sum()), "insertadas": 0,
-                        "actualizadas": 0, "marca_de_agua": "sin cambios"}
+                        "actualizadas": 0, "marca_de_agua": str(wm_recibido) if validado else "sin cambios"}
             df["_id_ejecucion"] = run_id
             cx.execute(text("CREATE TEMP TABLE tmp_lecturas (LIKE silver.lecturas INCLUDING DEFAULTS) ON COMMIT DROP"))
             registros = (df.astype(object).where(df.notna(), None)
@@ -431,11 +502,13 @@ def cargar_silver_lecturas(run_id):
                    WHERE (s.lluvia_mm, s.nivel_m, s.temp_c) IS DISTINCT FROM
                          (EXCLUDED.lluvia_mm, EXCLUDED.nivel_m, EXCLUDED.temp_c)
                 RETURNING (xmax = 0) AS insertado""")).fetchall()
-            nuevo_wm = df["ts"].max()
+            nuevo_wm = wm_recibido if validado else df["ts"].max()
             if pd.notna(nuevo_wm):
                 actualizar_watermark("lecturas_api", nuevo_wm.to_pydatetime(), cx)
         ins = sum(1 for f in res if f.insertado)
-        resultado = {"leidas": len(b), "fecha_invalida": int(fecha_invalida.sum()),
+        resultado = {"leidas": len(b), "origen": "validadas (Lab. 2)" if validado else "Bronze (Lab. 1)",
+                     "cargadas_desde_validacion": len(df) if validado else None,
+                     "fecha_invalida": int(fecha_invalida.sum()),
                      "duplicados_eliminados": n_antes - len(df), "insertadas": ins, "actualizadas": len(res) - ins,
                      "marca_de_agua": str(nuevo_wm)}
         registrar_auditoria(run_id, "cargar_silver_lecturas", inicio, "success", leidas=len(b), escritas=len(res),
@@ -451,7 +524,9 @@ INSERT INTO silver.estaciones AS s (estacion_id, nombre, tipo, elevacion_m, acti
 SELECT UPPER(TRIM(estacion_id)), TRIM(nombre), TRIM(tipo), elevacion_m::numeric(7,1),
        CASE WHEN activa::text IN ('1', 't', 'true', 'True', 'S', 'Si', 'Sí') THEN TRUE
             WHEN activa::text IN ('0', 'f', 'false', 'False', 'N', 'No') THEN FALSE END,
-       ST_Transform(geometry, 32617)::geometry(Point, 32617)
+       CASE WHEN geometry IS NULL OR ST_IsEmpty(geometry) OR (ST_X(geometry) = 0 AND ST_Y(geometry) = 0)
+            THEN NULL                                              -- R11: coordenadas nulas o (0,0) -> sin geometría
+            ELSE ST_Transform(geometry, 32617)::geometry(Point, 32617) END
 FROM   bronze.estaciones
 ON CONFLICT (estacion_id) DO UPDATE
    SET nombre = EXCLUDED.nombre, tipo = EXCLUDED.tipo, elevacion_m = EXCLUDED.elevacion_m,
@@ -472,15 +547,95 @@ ON CONFLICT (id_subcuenca) DO UPDATE
 """
 
 
+SQL_SOLAPES = """
+SELECT a.id_subcuenca AS a, b.id_subcuenca AS b, ST_Area(ST_Intersection(a.geom, b.geom)) / 1e6 AS km2
+FROM   silver.subcuencas a JOIN silver.subcuencas b
+       ON a.id_subcuenca < b.id_subcuenca AND ST_Intersects(a.geom, b.geom)
+WHERE  ST_Area(ST_Intersection(a.geom, b.geom)) > 1          -- más de 1 m2 (tolerancia numérica)
+"""
+
+# Corrección de solapamientos: a la subcuenca reparada se le recorta lo que se superpone con sus vecinas
+SQL_RECORTAR_SOLAPES = """
+UPDATE silver.subcuencas s
+SET    geom = ST_Multi(ST_CollectionExtract(ST_Difference(s.geom, o.u), 3))::geometry(MultiPolygon, 32617),
+       area_km2 = ROUND((ST_Area(ST_Difference(s.geom, o.u)) / 1e6)::numeric, 2)
+FROM  (SELECT s2.id_subcuenca, ST_Union(v.geom) AS u
+       FROM   silver.subcuencas s2 JOIN silver.subcuencas v
+              ON v.id_subcuenca <> s2.id_subcuenca AND ST_Intersects(s2.geom, v.geom)
+       WHERE  s2.id_subcuenca = ANY(:ids)
+       GROUP  BY s2.id_subcuenca) o
+WHERE  s.id_subcuenca = o.id_subcuenca
+"""
+
+
 def cargar_silver_geo(run_id):
+    """F4 y F5 a Silver con validación geoespacial (Lab. 2, paso 5):
+       validez (ST_MakeValid), CRS esperado (EPSG:32617), coordenadas nulas o en (0,0), estaciones dentro de la
+       cuenca y solapamientos entre subcuencas. Lo detectado se registra en quarantine.geometrias_rechazadas."""
     inicio = datetime.now()
     try:
         with engine.begin() as cx:
+            calidad = _existe(cx, "quarantine", "geometrias_rechazadas")
+            # --- Diagnóstico sobre Bronze (antes de corregir)
+            f5_invalidas = cx.execute(text("SELECT id_subcuen, ST_IsValidReason(geometry) FROM bronze.subcuencas "
+                                           "WHERE NOT ST_IsValid(geometry)")).all()
+            srid_f4 = sorted(set(cx.execute(text("SELECT ST_SRID(geometry) FROM bronze.estaciones")).scalars()))
+            srid_f5 = sorted(set(cx.execute(text("SELECT ST_SRID(geometry) FROM bronze.subcuencas")).scalars()))
+            f4_cero = cx.execute(text("SELECT estacion_id FROM bronze.estaciones WHERE geometry IS NULL OR "
+                                      "ST_IsEmpty(geometry) OR (ST_X(geometry) = 0 AND ST_Y(geometry) = 0)")).scalars().all()
+            # --- Carga a Silver (reproyección + ST_MakeValid; (0,0) queda sin geometría)
             ne = cx.execute(text(SQL_SILVER_ESTACIONES)).rowcount
             ns = cx.execute(text(SQL_SILVER_SUBCUENCAS)).rowcount
-            invalidas = cx.execute(text("SELECT COUNT(*) FROM bronze.subcuencas WHERE NOT ST_IsValid(geometry)")).scalar()
-        registrar_auditoria(run_id, "cargar_silver_geo", inicio, "success", leidas=ne + ns, escritas=ne + ns)
-        return {"estaciones": ne, "subcuencas": ns, "subcuencas_reparadas": invalidas, "crs_silver": "EPSG:32617"}
+            # --- Solapamientos: diagnóstico, recorte de la(s) subcuenca(s) reparada(s) y verificación
+            solapes_antes = cx.execute(text(SQL_SOLAPES)).all()
+            reparadas = [r[0] for r in f5_invalidas]
+            if reparadas and solapes_antes:
+                cx.execute(text(SQL_RECORTAR_SOLAPES), {"ids": reparadas})
+            solapes_despues = cx.execute(text(SQL_SOLAPES)).all()
+            aun_invalidas = cx.execute(text("SELECT COUNT(*) FROM silver.subcuencas WHERE NOT ST_IsValid(geom)")).scalar()
+            fuera = cx.execute(text("""SELECT e.estacion_id FROM silver.estaciones e
+                                       WHERE e.geom IS NOT NULL AND NOT EXISTS
+                                             (SELECT 1 FROM silver.subcuencas s WHERE ST_Within(e.geom, s.geom))
+                                       ORDER BY 1""")).scalars().all()
+            if calidad:
+                filas = []
+                for sid, motivo in f5_invalidas:
+                    filas.append(("F5", sid, "R02", "Crítica", motivo,
+                                  "ST_MakeValid: corregida" + (" (sigue inválida: cuarentena)" if aun_invalidas else "")))
+                for a, b, km2 in solapes_antes:
+                    filas.append(("F5", a, "R02", "Crítica", f"Solapamiento de {km2:.2f} km² con {b}",
+                                  f"Se recorta la subcuenca reparada; solapamientos restantes: {len(solapes_despues)}"))
+                for est in f4_cero:
+                    filas.append(("F4", est, "R11", "Crítica", "Coordenadas nulas o en (0,0)",
+                                  "Sin geometría en Silver (no entra en la unión espacial); solicitar coordenadas al productor"))
+                for est in fuera:
+                    filas.append(("F4", est, "R12", "Advertencia", "La estación queda fuera de todas las subcuencas",
+                                  "Pasa a Silver y se registra; no aporta a ninguna subcuenca; verificar coordenadas"))
+                if any(s != 32617 for s in srid_f5 + srid_f4):
+                    filas.append(("F5", "todas", "R02", "Crítica", f"CRS de origen F4={srid_f4} F5={srid_f5}",
+                                  "Reproyectadas a EPSG:32617 con ST_Transform"))
+                for capa, obj, regla_, sev, motivo, accion in filas:
+                    tabla_b = "bronze.estaciones" if capa == "F4" else "bronze.subcuencas"
+                    col_id = "estacion_id" if capa == "F4" else "id_subcuen"
+                    cx.execute(text(f"""INSERT INTO quarantine.geometrias_rechazadas
+                                        (capa, id_objeto, regla, severidad, motivo, accion, geometria_original, _id_ejecucion)
+                                        VALUES (:c, :o, :r, :s, :m, :a,
+                                                (SELECT geometry FROM {tabla_b} WHERE {col_id} = :o LIMIT 1), :run)"""),
+                               {"c": capa, "o": obj, "r": regla_, "s": sev, "m": motivo, "a": accion, "run": run_id})
+                total = ne + ns
+                validos = total - len(f4_cero) - aun_invalidas - len(solapes_despues)
+                _guardar_metricas(cx, run_id, {"Validez geoespacial": {
+                    "total": total, "validos": validos, "reglas": "R02, R11, R12",
+                    "nota": (f"Antes de corregir: {total - len(f4_cero) - len(f5_invalidas)}/{total} válidas "
+                             f"({', '.join(reparadas) or 'ninguna'} inválida; {', '.join(f4_cero) or 'ninguna'} en (0,0)). "
+                             f"Fuera de la cuenca (advertencia): {', '.join(fuera) or 'ninguna'}")}})
+        res = {"estaciones": ne, "subcuencas": ns, "crs_origen": {"F4": srid_f4, "F5": srid_f5}, "crs_silver": 32617,
+               "f5_invalidas": [r[0] for r in f5_invalidas], "f5_aun_invalidas": aun_invalidas,
+               "f4_sin_coordenadas": f4_cero, "f4_fuera_de_cuenca": fuera,
+               "solapes_antes": [(a, b, round(k, 2)) for a, b, k in solapes_antes], "solapes_despues": len(solapes_despues)}
+        registrar_auditoria(run_id, "cargar_silver_geo", inicio, "success", leidas=ne + ns, escritas=ne + ns,
+                            rechazadas=len(f4_cero))
+        return res
     except Exception as e:
         registrar_auditoria(run_id, "cargar_silver_geo", inicio, "failed", error=f"{type(e).__name__}: {e}"[:500])
         raise
@@ -552,9 +707,132 @@ def construir_gold(desde="2026-10-01", hasta="2026-10-31", **contexto):
         raise
 
 
+def reprocesar_cuarentena(corregir, reglas=None, run_id=None):
+    """Reprocesa registros de quarantine.lecturas_rechazadas una vez corregidos (diapositiva 9: sin afectar los
+    registros válidos). corregir(df) recibe los registros originales y devuelve la versión corregida (p. ej., el
+    reenvío del productor). Los corregidos se vuelven a validar con las MISMAS reglas: los que pasan se cargan a
+    silver.lecturas con UPSERT y se marcan reprocesado = TRUE; los que no, siguen en cuarentena."""
+    import validaciones_calidad as vc
+    run_id, inicio = run_id or f"reproceso__{datetime.now():%Y%m%dT%H%M%S}", datetime.now()
+    try:
+        with engine.begin() as cx:
+            q = pd.read_sql(text("SELECT id, regla, registro_original FROM quarantine.lecturas_rechazadas "
+                                 "WHERE NOT reprocesado" + (" AND regla = ANY(:reglas)" if reglas else "")),
+                            cx, params={"reglas": list(reglas)} if reglas else {})
+            estaciones = set(cx.execute(text("SELECT estacion_id FROM silver.estaciones")).scalars())
+            existentes = pd.read_sql(text("SELECT estacion_id, ts FROM silver.lecturas"), cx)
+        if q.empty:
+            return {"candidatos": 0, "reprocesados": 0}
+        originales = pd.json_normalize(q["registro_original"]).astype("string")
+        corregidos = corregir(originales.copy())
+        validos, rechazados, _, _ = vc.validar(corregidos, estaciones)
+        # La regla de unicidad también se cumple frente a lo que ya está en Silver: no se pisa un registro válido
+        llave = validos["estacion_id"] + "|" + validos["ts"].astype(str)
+        ya_en_silver = llave.isin(existentes["estacion_id"] + "|" + pd.to_datetime(existentes["ts"]).astype(str))
+        validos = validos[~ya_en_silver]
+        ids_ok = q["id"].iloc[validos.index].tolist()
+        with engine.begin() as cx:
+            if len(validos):
+                registros = (validos.astype(object).where(validos.notna(), None)
+                             .assign(ts=lambda d: d["ts"].map(lambda t: t.to_pydatetime()), _id_ejecucion=run_id)
+                             .to_dict(orient="records"))
+                cx.execute(text("INSERT INTO silver.lecturas (estacion_id, ts, lluvia_mm, nivel_m, temp_c, _id_ejecucion) "
+                                "VALUES (:estacion_id, :ts, :lluvia_mm, :nivel_m, :temp_c, :_id_ejecucion) "
+                                "ON CONFLICT (estacion_id, ts) DO NOTHING"), registros)
+                cx.execute(text("UPDATE quarantine.lecturas_rechazadas SET reprocesado = TRUE WHERE id = ANY(:ids)"),
+                           {"ids": ids_ok})
+        res = {"candidatos": len(q), "reprocesados": len(ids_ok), "siguen_en_cuarentena": len(q) - len(ids_ok),
+               "ya_estaban_en_silver": int(ya_en_silver.sum()), "run_id": run_id}
+        registrar_auditoria(run_id, "reprocesar_cuarentena", inicio, "success", leidas=len(q), escritas=len(ids_ok),
+                            rechazadas=len(rechazados))
+        return res
+    except Exception as e:
+        registrar_auditoria(run_id, "reprocesar_cuarentena", inicio, "failed", error=f"{type(e).__name__}: {e}"[:500])
+        raise
+
+
+def corregir_formatos(df):
+    """Corrección de formato acordada con el productor: ts dd/mm/aaaa h:mm -> ISO 8601 y coma decimal -> punto."""
+    dmy = pd.to_datetime(df["ts"], format="%d/%m/%Y %H:%M", errors="coerce")
+    df["ts"] = dmy.dt.strftime("%Y-%m-%dT%H:%M:%S").where(dmy.notna(), df["ts"])
+    df["lluvia_mm"] = df["lluvia_mm"].str.replace(",", ".", regex=False)
+    return df
+
+
+# Umbrales del contrato de datos (Actividad 2.2) = diapositiva 5 de la Sesión 2
+UMBRALES = {"Completitud": 98, "Unicidad": 100, "Validez de rangos": 99, "Validez de formato": 99,
+            "Integridad referencial": 100, "Validez geoespacial": 100}
+UMBRAL_OPORTUNIDAD_H = 2
+VOLUMEN_DIARIO = (3500, 4200)
+CRITERIO_VALIDOS = 98
+
+
+def _semaforo(valor, umbral):
+    """Verde si cumple; Amarillo hasta 2 puntos por debajo; Rojo en otro caso (mismo cálculo que la plantilla)."""
+    return "Verde" if valor >= umbral else ("Amarillo" if valor >= umbral - 2 else "Rojo")
+
+
 def reporte_calidad(**contexto):
-    """TODO (Lab. 2): calcular los indicadores por dimensión y guardar el reporte (CSV o tabla)."""
-    raise NotImplementedError("Complete reporte_calidad() en el Laboratorio No. 2")
+    """Lab. 2 · Indicadores por dimensión vs. umbrales del contrato, semáforo y decisión sobre el lote.
+    Guarda el reporte en etl_control.reporte_calidad y en pipeline/salidas/reporte_calidad_<run_id>.csv."""
+    run_id, inicio = nuevo_run_id(contexto), datetime.now()
+    try:
+        with engine.begin() as cx:
+            m = pd.read_sql(text("SELECT * FROM etl_control.metricas_calidad WHERE run_id = :r"), cx, params={"r": run_id})
+            if m.empty:
+                registrar_auditoria(run_id, "reporte_calidad", inicio, "skipped", error="Sin métricas para la ejecución")
+                return {"decision": None}
+            ini = cx.execute(text("SELECT MIN(inicio) FROM etl_control.auditoria_ejecucion WHERE run_id = :r"),
+                             {"r": run_id}).scalar() or inicio
+            lote = cx.execute(text("""SELECT COUNT(*) AS n, COUNT(DISTINCT ts::date) AS dias, MAX(ts) AS ultimo
+                                      FROM silver.stg_lecturas_validas WHERE _id_ejecucion = :r"""), {"r": run_id}).one()
+            recibidas = cx.execute(text("SELECT COUNT(*) FROM bronze.lecturas_api WHERE _id_ejecucion = :r"),
+                                   {"r": run_id}).scalar()
+        filas = []
+        for _, r in m.iterrows():
+            pct = round(100 * r["validos"] / r["total"], 2) if r["total"] else 100.0
+            umbral = UMBRALES.get(r["dimension"], 100)
+            filas.append({"dimension": r["dimension"], "reglas": r["reglas"], "total": int(r["total"]),
+                          "validos": int(r["validos"]), "valor": pct, "umbral": f">= {umbral} %",
+                          "estado": _semaforo(pct, umbral), "nota": r["nota"]})
+        # Oportunidad: lote histórico reprocesado -> se mide el tiempo desde el inicio de la corrida hasta el reporte
+        horas = round((datetime.now() - ini).total_seconds() / 3600, 2)
+        filas.append({"dimension": "Oportunidad (frescura)", "reglas": "SLA del contrato", "total": None,
+                      "validos": None, "valor": horas, "umbral": f"< {UMBRAL_OPORTUNIDAD_H} h",
+                      "estado": "Verde" if horas < UMBRAL_OPORTUNIDAD_H else
+                                ("Amarillo" if horas < UMBRAL_OPORTUNIDAD_H + 1 else "Rojo"),
+                      "nota": (f"Horas desde el inicio de la corrida hasta el reporte. Lote histórico (último dato "
+                               f"{lote.ultimo}); en la corrida diaria de las 05:00 se publica antes de las 06:00")})
+        rep = pd.DataFrame(filas)
+        pct_validos = round(100 * lote.n / recibidas, 2) if recibidas else 0
+        vol_dia = round(recibidas / lote.dias) if lote.dias else 0
+        criterio_ok = pct_validos >= CRITERIO_VALIDOS and VOLUMEN_DIARIO[0] <= vol_dia <= VOLUMEN_DIARIO[1]
+        rojos, amarillos = (rep["estado"] == "Rojo").sum(), (rep["estado"] == "Amarillo").sum()
+        if rojos or not criterio_ok:
+            decision = "Retener el lote"
+        elif amarillos:
+            decision = "Publicar con advertencia"
+        else:
+            decision = "Publicar en Gold"
+        rep["decision"] = decision
+        with engine.begin() as cx:
+            cx.execute(text("DELETE FROM etl_control.reporte_calidad WHERE run_id = :r"), {"r": run_id})
+            for f in rep.drop(columns="nota").astype(object).where(rep.drop(columns="nota").notna(), None).to_dict(orient="records"):
+                cx.execute(text("""INSERT INTO etl_control.reporte_calidad
+                                   (run_id, dimension, reglas, total, validos, valor, umbral, estado, decision)
+                                   VALUES (:r, :dimension, :reglas, :total, :validos, :valor, :umbral, :estado, :decision)"""),
+                           dict(f, r=run_id))
+        (AQUI / "salidas").mkdir(exist_ok=True)
+        rep.assign(run_id=run_id).to_csv(AQUI / "salidas" / f"reporte_calidad_{run_id}.csv", index=False, encoding="utf-8")
+        resumen = {"decision": decision, "rojos": int(rojos), "amarillos": int(amarillos),
+                   "pct_registros_validos": pct_validos, "volumen_promedio_diario": vol_dia, "criterio_contrato": criterio_ok,
+                   "dimensiones": {f["dimension"]: f"{f['valor']} ({f['estado']})" for f in filas}}
+        registrar_auditoria(run_id, "reporte_calidad", inicio, "success", leidas=recibidas, escritas=len(rep))
+        log.info("Reporte de calidad %s: %s", run_id, decision)
+        return resumen
+    except Exception as e:
+        registrar_auditoria(run_id, "reporte_calidad", inicio, "failed", error=f"{type(e).__name__}: {e}"[:500])
+        raise
 
 
 def alerta_falla(contexto):
@@ -567,12 +845,20 @@ def alerta_falla(contexto):
 # ---------------------------------------------------------------------------
 # Orquestación manual (paso 7: try/except por fuente y continuación controlada)
 # ---------------------------------------------------------------------------
-def ejecutar_pipeline(run_id=None, desde="2026-10-01", hasta="2026-10-31"):
+def ejecutar_pipeline(run_id=None, desde="2026-10-01", hasta="2026-10-31", validar=True):
     """Ejecuta todo el flujo. Si una fuente falla, se registra el error y se continúa con las demás.
-    Silver de una fuente se carga solo si su extracción terminó bien en esta ejecución."""
+    Silver de una fuente se carga solo si su extracción terminó bien en esta ejecución.
+    Lab. 2 (validar=True): las lecturas se validan entre Bronze y Silver, se genera el reporte de calidad y
+    Gold solo se publica si la decisión no es 'Retener el lote'."""
     run_id = run_id or nuevo_run_id()
     log.info("=== Inicio de ejecución %s ===", run_id)
     resumen, errores = {"run_id": run_id}, {}
+    if validar:
+        try:
+            asegurar_objetos_calidad()
+        except Exception as e:
+            log.error("No se pudieron crear los objetos de calidad (%s); se ejecuta sin validación", e)
+            validar = False
 
     def paso(nombre, funcion, *args, **kwargs):
         try:
@@ -596,11 +882,20 @@ def ejecutar_pipeline(run_id=None, desde="2026-10-01", hasta="2026-10-31"):
     if ok["F1"]:
         paso("silver_ordenes", cargar_silver_ordenes, run_id)
     if ok["F3"]:
-        paso("silver_lecturas", cargar_silver_lecturas, run_id)
-    if not any(k.startswith("silver_") and resumen.get(k) == "FALLÓ" for k in resumen):
-        paso("gold", construir_gold, desde, hasta, run_id=run_id)
-    else:
+        if not validar or paso("validar_calidad", validar_calidad, run_id=run_id):
+            paso("silver_lecturas", cargar_silver_lecturas, run_id)
+    decision = None
+    if validar and (ok["F3"] or ok["F4F5"]):
+        paso("reporte_calidad", reporte_calidad, run_id=run_id)
+        decision = resumen["reporte_calidad"].get("decision") if isinstance(resumen.get("reporte_calidad"), dict) else None
+    if any(k.startswith(("silver_", "validar_")) and resumen.get(k) == "FALLÓ" for k in resumen):
         resumen["gold"] = "OMITIDO (falló una carga a Silver)"
+    elif decision == "Retener el lote":
+        resumen["gold"] = "OMITIDO (lote retenido por el reporte de calidad)"
+        log.warning("Gold no se publica: el reporte de calidad decidió retener el lote")
+    else:
+        paso("gold", construir_gold, desde, hasta, run_id=run_id)
+    if resumen.get("gold") == "OMITIDO (falló una carga a Silver)":
         log.warning("Gold no se reconstruye porque una carga a Silver falló")
     resumen["errores"] = errores
     log.info("=== Fin de ejecución %s · %d error(es) ===", run_id, len(errores))

@@ -1,0 +1,13 @@
+#,Campo,Tipo de validación,Criterio de aceptación,Severidad,Acción si falla,N.º fallas,Implementada en
+R01,lluvia_mm,Rango,0 <= lluvia_mm <= 200 mm por intervalo de 15 min,Crítica,Cuarentena,162,validaciones_calidad.py (Pandera)
+R02,geometry (F5),Geoespacial,Geometría válida y CRS = EPSG:32617,Crítica,"ST_MakeValid(); si falla, cuarentena; recorte de solapamientos",12,cargar_silver_geo() · ST_MakeValid
+R03,estacion_id,Formato,Patrón ^EST-\d{3}$,Crítica,Cuarentena,0,validaciones_calidad.py (Pandera)
+R04,estacion_id,Integridad referencial,Existe en silver.estaciones (F4),Crítica,Cuarentena,96,validaciones_calidad.py (Pandera)
+R05,estacion_id + ts,Unicidad,"Sin duplicados por (estacion_id, ts); se conserva el primero",Crítica,Cuarentena,250,validaciones_calidad.py (Pandera)
+R06,lluvia_mm,Completitud,lluvia_mm obligatoria (no nula),Crítica,Cuarentena,200,validaciones_calidad.py (Pandera)
+R07,ts,Formato,ISO 8601 AAAA-MM-DDTHH:MM:SS,Crítica,Cuarentena,40,validaciones_calidad.py (Pandera)
+R08,lluvia_mm,Formato,"Número con punto decimal (no '7,5')",Crítica,Cuarentena,40,validaciones_calidad.py (Pandera)
+R09,ts,Rango,No futura y múltiplo de 15 minutos,Crítica,Cuarentena,0,validaciones_calidad.py (Pandera)
+R10,"temp_c, nivel_m",Rango,10 <= temp_c <= 45 °C y 0 <= nivel_m <= 15 m,Advertencia,Pasa a Silver y se registra,10,validaciones_calidad.py (Pandera)
+R11,geometry (F4),Geoespacial,"Coordenadas no nulas y distintas de (0,0)",Crítica,Sin geometría en Silver + cuarentena geo,1,cargar_silver_geo()
+R12,geometry (F4),Geoespacial,Estación dentro del área de la cuenca (F5),Advertencia,Pasa a Silver y se registra,1,cargar_silver_geo() · ST_Within

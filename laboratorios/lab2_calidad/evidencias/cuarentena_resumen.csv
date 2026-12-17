@@ -1,0 +1,6 @@
+regla,registros,criterio
+R05,250,"Sin duplicados por (estacion_id, ts); se conserva el primero"
+R06,200,lluvia_mm obligatoria (no nula)
+R01,162,0 <= lluvia_mm <= 200 mm por intervalo de 15 min
+R04,96,Existe en silver.estaciones (F4)
+R07,40,ISO 8601 AAAA-MM-DDTHH:MM:SS

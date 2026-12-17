@@ -1,0 +1,13 @@
+{
+  "candidatos": 40,
+  "reprocesados": 40,
+  "siguen_en_cuarentena": 0,
+  "ya_estaban_en_silver": 0,
+  "run_id": "reproceso__20261216T205705",
+  "silver_lecturas_antes": 53202,
+  "silver_lecturas_despues": 53242,
+  "gold_reconstruido": {
+    "disponibilidad_activos_diaria": 34179,
+    "lluvia_subcuenca_diaria": 168
+  }
+}

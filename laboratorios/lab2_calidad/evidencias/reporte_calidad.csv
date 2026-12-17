@@ -1,0 +1,8 @@
+dimension,reglas,total,validos,valor,umbral,estado,decision
+Completitud,R06,53950.0,53750.0,99.63,>= 98 %,Verde,Publicar con advertencia
+Unicidad,R05,53950.0,53700.0,99.54,>= 100 %,Amarillo,Publicar con advertencia
+Validez de rangos,"R01, R09, R10",53950.0,53778.0,99.68,>= 99 %,Verde,Publicar con advertencia
+Validez de formato,"R03, R07, R08",53950.0,53910.0,99.93,>= 99 %,Verde,Publicar con advertencia
+Integridad referencial,R04,53950.0,53854.0,99.82,>= 100 %,Amarillo,Publicar con advertencia
+Validez geoespacial,"R02, R11, R12",52.0,51.0,98.08,>= 100 %,Amarillo,Publicar con advertencia
+Oportunidad (frescura),SLA del contrato,,,0.01,< 2 h,Verde,Publicar con advertencia

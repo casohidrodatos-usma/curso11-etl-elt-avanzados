@@ -1,0 +1,6 @@
+Validación,Cómo se verifica,Registros afectados,Acción tomada
+Validez de la geometría,ST_IsValid / ST_IsValidReason sobre Bronze (F4 y F5),1,SC-07 (autointersección) corregida con ST_MakeValid; inválidas después: 0
+CRS esperado (EPSG:32617),ST_SRID de cada capa en Bronze,12,F4 en [32617]; F5 en [4326] reproyectada con ST_Transform a 32617
+Dentro del área de la cuenca,"ST_Within(estación, subcuenca) en Silver",1,EST-038: advertencia (pasa y se registra; no aporta a ninguna subcuenca)
+Solapamientos entre subcuencas,ST_Intersection entre pares con área > 1 m²,2,SC-07–SC-08 3.63 km²; SC-07–SC-11 5.62 km²: se recorta la subcuenca reparada (ST_Difference); quedan 0
+"Coordenadas nulas o en (0,0)",geometría nula/vacía o ST_X = 0 y ST_Y = 0,1,EST-040: sin geometría en Silver + cuarentena geo
