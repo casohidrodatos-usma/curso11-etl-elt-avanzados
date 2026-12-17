@@ -1,0 +1,14 @@
+# Entorno del Curso 11 · caso HidroDatos (Python 3.10 o superior)
+pandas>=2.0
+geopandas>=1.0
+shapely>=2.0
+pyogrio>=0.7
+sqlalchemy>=2.0
+psycopg2-binary>=2.9
+geoalchemy2>=0.14
+requests>=2.31
+pandera>=0.20
+python-dotenv>=1.0
+jupyterlab>=4.0
+# Apache Airflow se instala aparte, siguiendo la guía oficial (o se usa Docker):
+# https://airflow.apache.org/docs/apache-airflow/stable/installation/

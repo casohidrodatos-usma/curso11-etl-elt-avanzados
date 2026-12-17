@@ -1,0 +1,194 @@
+{
+  "ejecucion_1": {
+    "run_id": "manual__20261216T200917__119eeb",
+    "extraer_ordenes": {
+      "filas": 61918,
+      "marca_de_agua_usada": "1900-01-01 00:00:00"
+    },
+    "extraer_activos": {
+      "filas": 1560
+    },
+    "extraer_api": {
+      "filas": 53950,
+      "ventana": "(1900-01-01 00:00:00, 2026-12-16 20:09:25]"
+    },
+    "extraer_geo": {
+      "estaciones": 40,
+      "subcuencas": 12,
+      "crs_f4": "EPSG:32617",
+      "crs_f5": "EPSG:4326"
+    },
+    "silver_geo": {
+      "estaciones": 40,
+      "subcuencas": 12,
+      "subcuencas_reparadas": 1,
+      "crs_silver": "EPSG:32617"
+    },
+    "silver_activos": {
+      "leidas": 1560,
+      "escritas": 1500,
+      "duplicados_eliminados": 60
+    },
+    "silver_ordenes": {
+      "leidas": 61918,
+      "insertadas": 61918,
+      "actualizadas": 0,
+      "marca_de_agua": "2026-11-01 01:56:07"
+    },
+    "silver_lecturas": {
+      "leidas": 53950,
+      "fecha_invalida": 0,
+      "duplicados_eliminados": 250,
+      "insertadas": 53700,
+      "actualizadas": 0,
+      "marca_de_agua": "2026-10-31 23:45:00"
+    },
+    "gold": {
+      "disponibilidad_activos_diaria": 34179,
+      "lluvia_subcuenca_diaria": 168
+    },
+    "errores": {}
+  },
+  "ejecucion_2": {
+    "run_id": "manual__20261216T200953__93d51c",
+    "extraer_ordenes": {
+      "filas": 61918,
+      "marca_de_agua_usada": "1900-01-01 00:00:00"
+    },
+    "extraer_activos": {
+      "filas": 1560
+    },
+    "extraer_api": {
+      "filas": 53950,
+      "ventana": "(1900-01-01 00:00:00, 2026-12-16 20:09:59]"
+    },
+    "extraer_geo": {
+      "estaciones": 40,
+      "subcuencas": 12,
+      "crs_f4": "EPSG:32617",
+      "crs_f5": "EPSG:4326"
+    },
+    "silver_geo": {
+      "estaciones": 40,
+      "subcuencas": 12,
+      "subcuencas_reparadas": 1,
+      "crs_silver": "EPSG:32617"
+    },
+    "silver_activos": {
+      "leidas": 1560,
+      "escritas": 1500,
+      "duplicados_eliminados": 60
+    },
+    "silver_ordenes": {
+      "leidas": 61918,
+      "insertadas": 0,
+      "actualizadas": 0,
+      "marca_de_agua": "2026-11-01 01:56:07"
+    },
+    "silver_lecturas": {
+      "leidas": 53950,
+      "fecha_invalida": 0,
+      "duplicados_eliminados": 250,
+      "insertadas": 0,
+      "actualizadas": 0,
+      "marca_de_agua": "2026-10-31 23:45:00"
+    },
+    "gold": {
+      "disponibilidad_activos_diaria": 34179,
+      "lluvia_subcuenca_diaria": 168
+    },
+    "errores": {}
+  },
+  "ejecucion_2b_sin_cambios": {
+    "run_id": "manual__20261216T201039__59a4a8",
+    "extraer_ordenes": {
+      "filas": 0,
+      "marca_de_agua_usada": "2026-11-01 01:56:07"
+    },
+    "extraer_activos": {
+      "filas": 1560
+    },
+    "extraer_api": {
+      "filas": 0,
+      "ventana": "(2026-10-31 23:45:00, 2026-12-16 20:10:39]"
+    },
+    "extraer_geo": {
+      "estaciones": 40,
+      "subcuencas": 12,
+      "crs_f4": "EPSG:32617",
+      "crs_f5": "EPSG:4326"
+    },
+    "silver_geo": {
+      "estaciones": 40,
+      "subcuencas": 12,
+      "subcuencas_reparadas": 1,
+      "crs_silver": "EPSG:32617"
+    },
+    "silver_activos": {
+      "leidas": 1560,
+      "escritas": 1500,
+      "duplicados_eliminados": 60
+    },
+    "silver_ordenes": {
+      "leidas": 0,
+      "insertadas": 0,
+      "actualizadas": 0,
+      "marca_de_agua": "sin cambios"
+    },
+    "silver_lecturas": {
+      "leidas": 0,
+      "escritas": 0
+    },
+    "gold": {
+      "disponibilidad_activos_diaria": 34179,
+      "lluvia_subcuenca_diaria": 168
+    },
+    "errores": {}
+  },
+  "ejecucion_3": {
+    "run_id": "manual__20261216T201043__3cc845",
+    "extraer_ordenes": {
+      "filas": 35,
+      "marca_de_agua_usada": "2026-11-01 01:56:07"
+    },
+    "extraer_activos": {
+      "filas": 1560
+    },
+    "extraer_api": {
+      "filas": 0,
+      "ventana": "(2026-10-31 23:45:00, 2026-12-16 20:10:43]"
+    },
+    "extraer_geo": {
+      "estaciones": 40,
+      "subcuencas": 12,
+      "crs_f4": "EPSG:32617",
+      "crs_f5": "EPSG:4326"
+    },
+    "silver_geo": {
+      "estaciones": 40,
+      "subcuencas": 12,
+      "subcuencas_reparadas": 1,
+      "crs_silver": "EPSG:32617"
+    },
+    "silver_activos": {
+      "leidas": 1560,
+      "escritas": 1500,
+      "duplicados_eliminados": 60
+    },
+    "silver_ordenes": {
+      "leidas": 35,
+      "insertadas": 10,
+      "actualizadas": 25,
+      "marca_de_agua": "2026-12-16 20:10:43.294072"
+    },
+    "silver_lecturas": {
+      "leidas": 0,
+      "escritas": 0
+    },
+    "gold": {
+      "disponibilidad_activos_diaria": 34179,
+      "lluvia_subcuenca_diaria": 168
+    },
+    "errores": {}
+  }
+}
