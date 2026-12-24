@@ -3,6 +3,8 @@
 Implementación funcional y documentada, con demostración y sustentación técnica (Sesión 3, 10 min por equipo) ·
 cuaderno págs. 23-24 · diapositivas 11-12 de la Sesión 3.
 
+> **Video de sustentación (8 min):** [Release "Video de sustentación · Proyecto Final"](https://github.com/casohidrodatos-usma/curso11-etl-elt-avanzados/releases/tag/sustentacion-proyecto-final)
+
 El equipo usa el caso integrador **HidroDatos**, con los datos de prueba del curso. El flujo es el que se construyó en los
 Laboratorios 1-3 ([pipeline/](../pipeline)) y es la base de los cursos de nube, IA y SIG.
 

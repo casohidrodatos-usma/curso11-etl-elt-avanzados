@@ -15,6 +15,19 @@ y traen errores a propósito; descubrirlos es parte del trabajo.
 > El **cuaderno de trabajo es individual**: cada integrante completa su propia versión fuera de este repositorio.
 > Aquí va solo el trabajo práctico que construimos juntos (código, SQL, notebooks, resultados y documentación).
 
+## Guía para la revisión
+
+| Entregable | Dónde está |
+|---|---|
+| **Video de sustentación del Proyecto Final** (8 min) | [Release "Video de sustentación"](https://github.com/casohidrodatos-usma/curso11-etl-elt-avanzados/releases/tag/sustentacion-proyecto-final) |
+| **Proyecto Final**: ficha, diagrama, lista de entregables y guía de sustentación | [proyecto_final/README.md](proyecto_final/README.md) |
+| Actividades 1.3, 2.1, 2.2 y 3.1 | [actividades/](actividades) (una carpeta por sesión) |
+| Laboratorio No. 1 · Pipeline multifuente Bronze → Silver → Gold | [laboratorios/lab1_pipeline/](laboratorios/lab1_pipeline) |
+| Laboratorio No. 2 · Calidad, cuarentena y validación geoespacial | [laboratorios/lab2_calidad/](laboratorios/lab2_calidad) |
+| Laboratorio No. 3 · Orquestación con Airflow, auditoría, linaje y runbook | [laboratorios/lab3_orquestacion/](laboratorios/lab3_orquestacion) |
+| Código del pipeline, DAG y SQL | [pipeline/](pipeline) |
+| Libro de plantillas del equipo (incluye la bitácora técnica) | [entrega/Equipo_X_Plantillas_HidroDatos.xlsx](entrega/Equipo_X_Plantillas_HidroDatos.xlsx) |
+
 ## Estructura
 
 ```
