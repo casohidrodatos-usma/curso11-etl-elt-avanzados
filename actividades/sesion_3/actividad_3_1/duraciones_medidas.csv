@@ -1,0 +1,13 @@
+task_id,ejecuciones,duracion_max_s,filas_leidas_max
+cargar_silver_activos,1,0.2,1560
+cargar_silver_geo,1,0.1,52
+cargar_silver_lecturas,1,7.4,53950
+cargar_silver_ordenes,1,1.0,61918
+construir_gold,2,1.5,0
+extraer_activos,1,0.1,1560
+extraer_api,1,16.7,53950
+extraer_geo,1,0.4,52
+extraer_ordenes,1,5.9,61918
+reporte_calidad,1,0.0,53950
+reprocesar_cuarentena,1,0.4,40
+validar_calidad,1,7.8,53950

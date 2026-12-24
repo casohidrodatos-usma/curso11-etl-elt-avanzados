@@ -1,0 +1,19 @@
+# Actividad 3.1 · Diseño del DAG en papel (cuaderno, pág. 17) · diseño del equipo
+# Base: DAG de referencia del curso (recursos/04_codigo_base/dags/hidrodatos_diario.py, diapositivas 5-6 de la Sesión 3).
+# Tiempo máximo: propuesta del equipo (execution_timeout por tarea), holgado respecto de la duración medida
+# en etl_control.auditoria_ejecucion (ver duraciones_medidas.csv) y dentro del SLA de frescura (datos antes de las 06:00).
+dag_id: hidrodatos_diario
+schedule: "0 5 * * *"        # diario a las 05:00
+catchup: false
+propietario: equipo_datos
+reintentos_por_defecto: {retries: 3, retry_delay_min: 5, retry_exponential_backoff: true}
+alerta: on_failure_callback = alerta_falla (notifica al responsable; las tareas siguientes quedan upstream_failed)
+tareas:
+  - {n: 1, task_id: extraer_ordenes, depende_de: [],                         operador: PythonOperator, reintentos: "3 / 5 min", tiempo_max_min: 10}
+  - {n: 2, task_id: extraer_activos, depende_de: [],                         operador: PythonOperator, reintentos: "3 / 5 min (exponencial)", tiempo_max_min: 5}
+  - {n: 3, task_id: extraer_api,     depende_de: [],                         operador: PythonOperator, reintentos: "3 / 5 min (exponencial)", tiempo_max_min: 15}
+  - {n: 4, task_id: extraer_geo,     depende_de: [],                         operador: PythonOperator, reintentos: "3 / 5 min (exponencial)", tiempo_max_min: 5}
+  - {n: 5, task_id: validar_calidad, depende_de: [extraer_ordenes, extraer_activos, extraer_api, extraer_geo], operador: PythonOperator, reintentos: "3 / 5 min (exponencial)", tiempo_max_min: 10}
+  - {n: 6, task_id: cargar_silver,   depende_de: [validar_calidad],          operador: PythonOperator, reintentos: "3 / 5 min (exponencial)", tiempo_max_min: 10}
+  - {n: 7, task_id: construir_gold,  depende_de: [cargar_silver],            operador: PythonOperator, reintentos: "3 / 5 min (exponencial)", tiempo_max_min: 10}
+  - {n: 8, task_id: reporte_calidad, depende_de: [construir_gold],           operador: PythonOperator, reintentos: "3 / 5 min (exponencial)", tiempo_max_min: 5}
