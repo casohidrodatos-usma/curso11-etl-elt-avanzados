@@ -1,7 +1,8 @@
 """
-Llena las hojas "L3 Ejecuciones", "L3 Métricas", "L3 Fallas", "L3 Runbook" y "Bitácora" del libro del equipo con las
+Llena las hojas "L3 Ejecuciones", "L3 Métricas", "L3 Fallas" y "L3 Runbook" del libro del equipo con las
 evidencias del Laboratorio No. 3 (laboratorios/lab3_orquestacion/evidencias/). En "L3 Ejecuciones" solo se escriben
 inicio, fin, filas y estado: la duración y el % de rechazo los calculan las fórmulas de la plantilla.
+La hoja "Bitácora" la llena llenar_bitacora.py.
 
 Uso:  python entrega/llenar_lab3.py      (después de laboratorios/lab3_orquestacion/evidencias_lab3.py)
 """
@@ -96,34 +97,6 @@ def main():
         "B10": "Nivel 1: responsable de turno del pipeline (falla de tarea) · Nivel 2: líder técnico (Gold no "
                "publicado antes de las 06:00) · Productores F2 / F3 (esquema o datos anómalos)",
     }))
-
-    bitacora = [
-        ("24/12/2026", 3, "Decisión", "Orquestador: Apache Airflow 2.11 real en WSL2 (Ubuntu 24.04), LocalExecutor, "
-         "metadatos en PostgreSQL (airflow_meta)", "Scripts de instalación y arranque en laboratorios/lab3_orquestacion/airflow"),
-        ("24/12/2026", 3, "Cambio", "DAG del equipo: 4 extracciones en paralelo, Datasets (linaje), parámetros fecha y "
-         "archivo_activos, monitorear_ejecucion, errores no recuperables", "pipeline/dags/hidrodatos_diario.py"),
-        ("24/12/2026", 3, "Hallazgo", "Un reintento de Airflow duplicaba filas en Bronze y la marca de agua podía "
-         "retroceder en un reproceso", "Bronze borra el mismo _id_ejecucion antes de insertar; watermark con GREATEST"),
-        ("24/12/2026", 3, "Ejecución", "Corrida programada de 05:00 ejecutada a las 08:46 (Airflow apagado): "
-         "éxito, 53 950 lecturas, 1,39 % a cuarentena, Gold 34 347 filas; Frescura 227 min Rojo", "Se simula como falla 4 (SLA)"),
-        ("24/12/2026", 3, "Incidente", "Falla 1: API en error500; extraer_api reintentada por Airflow",
-         "Recuperación automática en ≈ 9,6 min; texto del aviso de reintento corregido (espera real ≈ 9,6 min)"),
-        ("24/12/2026", 3, "Incidente", "Falla 2: CSV de activos con esquema cambiado (codigo_activo, tipo_activo)",
-         "Falla sin reintentos con mensaje claro; re-ejecución con el archivo correcto"),
-        ("24/12/2026", 3, "Incidente", "Falla 3: lote con lecturas negativas (69,91 % válidos)",
-         "Lote retenido, Gold no publicado; backfill de 2026-10-20 tras normalizar la API"),
-        ("24/12/2026", 3, "Hallazgo", "El comando de backfill de la plantilla (-s 2026-11-20) no encuentra la corrida "
-         "de las 05:00", "Runbook: usar -s/-e AAAA-MM-DDT05:00:00 o Trigger con {\"fecha\": ...}"),
-        ("24/12/2026", 3, "Decisión", "Alertas a tabla y log siempre; Teams/correo opcionales por variables de entorno",
-         "Sin secretos en el repositorio (.env.ejemplo documenta las variables)"),
-    ]
-    valores = {}
-    for i, fila_b in enumerate(bitacora):
-        fila = 6 + i
-        for col, v in zip("ABCDE", fila_b):
-            valores[f"{col}{fila}"] = v
-        valores[f"F{fila}"] = "Equipo"
-    print("Bitácora:", escribir("Bitácora", valores))
 
 
 if __name__ == "__main__":
