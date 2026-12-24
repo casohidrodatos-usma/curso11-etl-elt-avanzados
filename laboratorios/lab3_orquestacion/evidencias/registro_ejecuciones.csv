@@ -1,0 +1,9 @@
+ejecucion,run_id,inicio,fin,duracion_min,leidas,escritas_silver,rechazadas,intentos_fallidos,tareas_con_falla,run_type,estado_airflow,fecha_logica
+1,scheduled__2026-12-23T10:00:00+00:00,2026-12-24 08:46:18.908146,2026-12-24 08:48:50.187863,2.52,117480,116672.0,748.0,0,,scheduled,success,2026-12-23 05:00:00
+2,manual__2026-12-24_corrida2_reejecucion,2026-12-24 08:49:16.742353,2026-12-24 08:50:00.609013,0.73,1612,1552.0,0.0,0,,manual,success,2026-12-24 08:49:14
+3,manual__2026-12-24_corrida3_incremental_f1,2026-12-24 08:50:23.318592,2026-12-24 08:50:36.033367,0.21,1647,1587.0,0.0,0,,manual,success,2026-12-24 08:50:20
+4,manual__2026-12-24_corrida4_falla1_api,2026-12-24 08:51:02.554184,2026-12-24 09:01:03.550319,10.02,1612,1552.0,0.0,1,extraer_api,manual,success,2026-12-24 08:51:00
+5,manual__2026-12-24_corrida5_falla2_esquema_csv,2026-12-24 09:01:34.240588,2026-12-24 09:01:40.614485,0.11,52,,,1,extraer_activos,manual,failed,2026-12-24 09:01:31
+6,manual__2026-12-24_corrida6_recuperacion_esquema,2026-12-24 09:02:01.315123,2026-12-24 09:02:13.050912,0.2,1612,1552.0,0.0,0,,manual,success,2026-12-24 09:01:58
+7,manual__2026-12-24_corrida7_falla3_negativos,2026-12-24 09:02:36.407421,2026-12-24 09:02:46.476627,0.17,5474,,1162.0,1,validar_calidad,manual,failed,2026-12-24 09:02:34
+8,backfill__2026-10-20T05:00:00-05:00,2026-12-24 09:03:35.228868,2026-12-24 09:03:47.996645,0.21,5474,1552.0,49.0,0,,backfill,success,2026-10-20 05:00:00

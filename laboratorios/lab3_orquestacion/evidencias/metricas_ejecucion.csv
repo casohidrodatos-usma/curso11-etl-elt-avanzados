@@ -1,0 +1,41 @@
+run_id,metrica,valor,unidad,umbral,estado,detalle,fecha
+scheduled__2026-12-23T10:00:00+00:00,Duración,0.9,min,<= 50 min (ruta crítica Act. 3.1),Verde,Desde el inicio de la ejecución (08:46:18) hasta el fin de la última tarea (08:47:10),2026-12-24 08:48:50.173624
+scheduled__2026-12-23T10:00:00+00:00,Errores de tarea,0.0,tareas fallidas,0 fallas definitivas,Verde,Fallidas: -; no ejecutadas (upstream_failed): -; reintentos: 0,2026-12-24 08:48:50.173624
+scheduled__2026-12-23T10:00:00+00:00,Frescura,227.1,min desde la hora programada,<= 60 min (05:00 -> 06:00),Rojo,Gold publicado a las 08:47 (programada 2026-12-24 05:00); último día en gold.lluvia_subcuenca_diaria: 2026-10-31,2026-12-24 08:48:50.173624
+scheduled__2026-12-23T10:00:00+00:00,Tasa de rechazo,1.39,%,<= 2 %,Verde,748 de 53950 lecturas a cuarentena,2026-12-24 08:48:50.173624
+scheduled__2026-12-23T10:00:00+00:00,Volumen,3854.0,lecturas/día,3500-4200 lecturas/día,Verde,53950 lecturas en 14 día(s),2026-12-24 08:48:50.173624
+manual__2026-12-24_corrida2_reejecucion,Duración,0.7,min,<= 50 min (ruta crítica Act. 3.1),Verde,Desde el inicio de la ejecución (08:49:16) hasta el fin de la última tarea (08:49:58),2026-12-24 08:50:00.591098
+manual__2026-12-24_corrida2_reejecucion,Errores de tarea,0.0,tareas fallidas,0 fallas definitivas,Amarillo,Fallidas: -; no ejecutadas (upstream_failed): -; reintentos: 1,2026-12-24 08:50:00.591098
+manual__2026-12-24_corrida2_reejecucion,Frescura,0.2,min desde la hora programada,<= 60 min (05:00 -> 06:00),Verde,Gold publicado a las 08:49 (programada 2026-12-24 08:49); último día en gold.lluvia_subcuenca_diaria: 2026-10-31,2026-12-24 08:50:00.591098
+manual__2026-12-24_corrida2_reejecucion,Tasa de rechazo,,%,<= 2 %,Verde,Sin lote validado en esta ejecución,2026-12-24 08:50:00.591098
+manual__2026-12-24_corrida2_reejecucion,Volumen,0.0,lecturas/día,3500-4200 lecturas/día,Amarillo,La API no entregó lecturas nuevas (normal solo si es una re-ejecución del mismo día),2026-12-24 08:50:00.591098
+manual__2026-12-24_corrida3_incremental_f1,Duración,0.2,min,<= 50 min (ruta crítica Act. 3.1),Verde,Desde el inicio de la ejecución (08:50:23) hasta el fin de la última tarea (08:50:33),2026-12-24 08:50:36.020019
+manual__2026-12-24_corrida3_incremental_f1,Errores de tarea,0.0,tareas fallidas,0 fallas definitivas,Verde,Fallidas: -; no ejecutadas (upstream_failed): -; reintentos: 0,2026-12-24 08:50:36.020019
+manual__2026-12-24_corrida3_incremental_f1,Frescura,0.2,min desde la hora programada,<= 60 min (05:00 -> 06:00),Verde,Gold publicado a las 08:50 (programada 2026-12-24 08:50); último día en gold.lluvia_subcuenca_diaria: 2026-10-31,2026-12-24 08:50:36.020019
+manual__2026-12-24_corrida3_incremental_f1,Tasa de rechazo,,%,<= 2 %,Verde,Sin lote validado en esta ejecución,2026-12-24 08:50:36.020019
+manual__2026-12-24_corrida3_incremental_f1,Volumen,0.0,lecturas/día,3500-4200 lecturas/día,Amarillo,La API no entregó lecturas nuevas (normal solo si es una re-ejecución del mismo día),2026-12-24 08:50:36.020019
+manual__2026-12-24_corrida4_falla1_api,Duración,10.0,min,<= 50 min (ruta crítica Act. 3.1),Verde,Desde el inicio de la ejecución (08:51:02) hasta el fin de la última tarea (09:01:01),2026-12-24 09:01:03.527817
+manual__2026-12-24_corrida4_falla1_api,Errores de tarea,0.0,tareas fallidas,0 fallas definitivas,Amarillo,Fallidas: -; no ejecutadas (upstream_failed): -; reintentos: 1,2026-12-24 09:01:03.527817
+manual__2026-12-24_corrida4_falla1_api,Frescura,10.0,min desde la hora programada,<= 60 min (05:00 -> 06:00),Verde,Gold publicado a las 09:00 (programada 2026-12-24 08:51); último día en gold.lluvia_subcuenca_diaria: 2026-10-31,2026-12-24 09:01:03.527817
+manual__2026-12-24_corrida4_falla1_api,Tasa de rechazo,,%,<= 2 %,Verde,Sin lote validado en esta ejecución,2026-12-24 09:01:03.527817
+manual__2026-12-24_corrida4_falla1_api,Volumen,0.0,lecturas/día,3500-4200 lecturas/día,Amarillo,La API no entregó lecturas nuevas (normal solo si es una re-ejecución del mismo día),2026-12-24 09:01:03.527817
+manual__2026-12-24_corrida5_falla2_esquema_csv,Duración,0.1,min,<= 50 min (ruta crítica Act. 3.1),Verde,Desde el inicio de la ejecución (09:01:34) hasta el fin de la última tarea (09:01:37),2026-12-24 09:01:40.588304
+manual__2026-12-24_corrida5_falla2_esquema_csv,Errores de tarea,1.0,tareas fallidas,0 fallas definitivas,Rojo,"Fallidas: ['extraer_activos']; no ejecutadas (upstream_failed): ['cargar_silver', 'construir_gold', 'validar_calidad']; reintentos: 0",2026-12-24 09:01:40.588304
+manual__2026-12-24_corrida5_falla2_esquema_csv,Frescura,0.2,min desde la hora programada,<= 60 min (05:00 -> 06:00),Rojo,Gold NO se publicó en esta ejecución; último día en gold.lluvia_subcuenca_diaria: 2026-10-31,2026-12-24 09:01:40.588304
+manual__2026-12-24_corrida5_falla2_esquema_csv,Tasa de rechazo,,%,<= 2 %,Verde,Sin lote validado en esta ejecución,2026-12-24 09:01:40.588304
+manual__2026-12-24_corrida5_falla2_esquema_csv,Volumen,0.0,lecturas/día,3500-4200 lecturas/día,Amarillo,La API no entregó lecturas nuevas (normal solo si es una re-ejecución del mismo día),2026-12-24 09:01:40.588304
+manual__2026-12-24_corrida6_recuperacion_esquema,Duración,0.2,min,<= 50 min (ruta crítica Act. 3.1),Verde,Desde el inicio de la ejecución (09:02:01) hasta el fin de la última tarea (09:02:10),2026-12-24 09:02:13.029876
+manual__2026-12-24_corrida6_recuperacion_esquema,Errores de tarea,0.0,tareas fallidas,0 fallas definitivas,Verde,Fallidas: -; no ejecutadas (upstream_failed): -; reintentos: 0,2026-12-24 09:02:13.029876
+manual__2026-12-24_corrida6_recuperacion_esquema,Frescura,0.2,min desde la hora programada,<= 60 min (05:00 -> 06:00),Verde,Gold publicado a las 09:02 (programada 2026-12-24 09:01); último día en gold.lluvia_subcuenca_diaria: 2026-10-31,2026-12-24 09:02:13.029876
+manual__2026-12-24_corrida6_recuperacion_esquema,Tasa de rechazo,,%,<= 2 %,Verde,Sin lote validado en esta ejecución,2026-12-24 09:02:13.029876
+manual__2026-12-24_corrida6_recuperacion_esquema,Volumen,0.0,lecturas/día,3500-4200 lecturas/día,Amarillo,La API no entregó lecturas nuevas (normal solo si es una re-ejecución del mismo día),2026-12-24 09:02:13.029876
+manual__2026-12-24_corrida7_falla3_negativos,Duración,0.1,min,<= 50 min (ruta crítica Act. 3.1),Verde,Desde el inicio de la ejecución (09:02:36) hasta el fin de la última tarea (09:02:44),2026-12-24 09:02:46.450659
+manual__2026-12-24_corrida7_falla3_negativos,Errores de tarea,1.0,tareas fallidas,0 fallas definitivas,Rojo,"Fallidas: ['validar_calidad']; no ejecutadas (upstream_failed): ['cargar_silver', 'construir_gold']; reintentos: 0",2026-12-24 09:02:46.450659
+manual__2026-12-24_corrida7_falla3_negativos,Frescura,0.2,min desde la hora programada,<= 60 min (05:00 -> 06:00),Rojo,Gold NO se publicó en esta ejecución; último día en gold.lluvia_subcuenca_diaria: 2026-10-31,2026-12-24 09:02:46.450659
+manual__2026-12-24_corrida7_falla3_negativos,Tasa de rechazo,30.09,%,<= 2 %,Rojo,1162 de 3862 lecturas a cuarentena,2026-12-24 09:02:46.450659
+manual__2026-12-24_corrida7_falla3_negativos,Volumen,3862.0,lecturas/día,3500-4200 lecturas/día,Verde,3862 lecturas en 1 día(s),2026-12-24 09:02:46.450659
+backfill__2026-10-20T05:00:00-05:00,Duración,0.2,min,<= 50 min (ruta crítica Act. 3.1),Verde,Desde el inicio de la ejecución (09:03:35) hasta el fin de la última tarea (09:03:45),2026-12-24 09:03:47.987071
+backfill__2026-10-20T05:00:00-05:00,Errores de tarea,0.0,tareas fallidas,0 fallas definitivas,Verde,Fallidas: -; no ejecutadas (upstream_failed): -; reintentos: 0,2026-12-24 09:03:47.987071
+backfill__2026-10-20T05:00:00-05:00,Frescura,0.1,min desde la hora programada,<= 60 min (05:00 -> 06:00),Verde,Gold publicado a las 09:03 (programada 2026-12-24 09:03); último día en gold.lluvia_subcuenca_diaria: 2026-10-31,2026-12-24 09:03:47.987071
+backfill__2026-10-20T05:00:00-05:00,Tasa de rechazo,1.27,%,<= 2 %,Verde,49 de 3862 lecturas a cuarentena,2026-12-24 09:03:47.987071
+backfill__2026-10-20T05:00:00-05:00,Volumen,3862.0,lecturas/día,3500-4200 lecturas/día,Verde,3862 lecturas en 1 día(s),2026-12-24 09:03:47.987071

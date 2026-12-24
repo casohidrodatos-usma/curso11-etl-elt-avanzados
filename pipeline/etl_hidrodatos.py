@@ -14,7 +14,13 @@ Laboratorio No. 1 (cuaderno, págs. 9-11):
     7. Maneje errores            -> try/except por fuente, reintento con espera para la API, registro y continuación
     8. Marca de agua             -> se actualiza solo cuando la carga a Silver de esa fuente terminó con éxito
 
-Los bloques de los Laboratorios No. 2 (validar_calidad, reporte_calidad) y No. 3 (alertas, DAG) se completan después.
+Laboratorio No. 2 (págs. 14-16): validar_calidad() con Pandera + cuarentena y reporte_calidad() con la decisión del lote.
+Laboratorio No. 3 (págs. 18-21), para correr como tareas del DAG dags/hidrodatos_diario.py:
+    - parámetros por ejecución (conf: fecha de reproceso, archivo de activos) y reproceso por backfill
+    - errores no recuperables (cambio de esquema, lote retenido) que fallan sin reintentar
+    - reintentos idempotentes (Bronze borra el mismo _id_ejecucion antes de insertar; watermark monotónico)
+    - emitir_alerta(), alerta_falla(), aviso_reintento() y monitorear_ejecucion() -> etl_control.alertas y
+      etl_control.metricas_ejecucion (sql/lab3_observabilidad.sql)
 
 Uso (desde la carpeta pipeline/, con el .env configurado):
     python etl_hidrodatos.py                  # ejecuta el pipeline completo
@@ -71,6 +77,39 @@ def nuevo_run_id(contexto=None):
     return f"manual__{datetime.now():%Y%m%dT%H%M%S}__{uuid.uuid4().hex[:6]}"
 
 
+# Lab. 3 · Errores que no se arreglan reintentando (en Airflow: la tarea falla sin gastar los 3 reintentos)
+try:
+    from airflow.exceptions import AirflowFailException as _BaseNoRecuperable
+except ImportError:      # fuera de Airflow (ejecución manual en Windows)
+    _BaseNoRecuperable = Exception
+
+
+class ErrorNoRecuperable(_BaseNoRecuperable):
+    """Cambio de esquema u otro error de datos: requiere intervención, no un reintento."""
+
+
+class LoteRetenido(ErrorNoRecuperable):
+    """El lote no cumple el criterio de aceptación del contrato: no pasa a Silver ni a Gold."""
+
+
+def parametros(contexto):
+    """Parámetros de la ejecución en Airflow (params del DAG, que incluyen el conf del trigger)."""
+    return dict(contexto.get("params") or {}) if contexto else {}
+
+
+def fecha_reproceso(contexto):
+    """Fecha que se reprocesa: params['fecha'] (trigger con conf) o, en un backfill, la fecha lógica.
+    None = ejecución normal (incremental por marca de agua)."""
+    if not contexto:
+        return None
+    f = parametros(contexto).get("fecha")
+    if f:
+        return pd.Timestamp(f).date()
+    if str(contexto.get("run_id", "")).startswith("backfill__") and contexto.get("logical_date"):
+        return pd.Timestamp(contexto["logical_date"]).tz_convert("America/Panama").date()
+    return None
+
+
 def leer_watermark(fuente):
     with engine.begin() as cx:
         return cx.execute(text("SELECT ultimo_valor FROM etl_control.watermark WHERE fuente = :f"),
@@ -78,8 +117,10 @@ def leer_watermark(fuente):
 
 
 def actualizar_watermark(fuente, valor, cx=None):
-    """Llamar SOLO cuando la carga terminó con éxito. Si se pasa cx, se hace en la misma transacción."""
-    sql = text("UPDATE etl_control.watermark SET ultimo_valor = :v, actualizado_en = now() WHERE fuente = :f")
+    """Llamar SOLO cuando la carga terminó con éxito. Si se pasa cx, se hace en la misma transacción.
+    Lab. 3: la marca de agua solo avanza (GREATEST). Reprocesar una fecha antigua no la hace retroceder."""
+    sql = text("UPDATE etl_control.watermark SET ultimo_valor = GREATEST(ultimo_valor, :v), actualizado_en = now() "
+               "WHERE fuente = :f")
     if cx is not None:
         cx.execute(sql, {"v": valor, "f": fuente})
     else:
@@ -123,8 +164,14 @@ def agregar_columnas_tecnicas(df, fuente, run_id):
     return df
 
 
-def cargar_bronze(df, tabla):
-    """Bronze conserva el dato crudo: se agrega (append), nunca se transforma."""
+def cargar_bronze(df, tabla, run_id=None):
+    """Bronze conserva el dato crudo: se agrega (append), nunca se transforma.
+    Lab. 3: si se da run_id, primero borra lo que esa misma ejecución haya cargado antes, para que un reintento
+    de Airflow (misma ejecución) no duplique el lote."""
+    if run_id:
+        with engine.begin() as cx:
+            if _existe(cx, "bronze", tabla):
+                cx.execute(text(f"DELETE FROM bronze.{tabla} WHERE _id_ejecucion = :r"), {"r": run_id})
     df.to_sql(tabla, engine, schema="bronze", if_exists="append", index=False)
     return len(df)
 
@@ -153,7 +200,7 @@ def extraer_ordenes(**contexto):
     try:
         wm = leer_watermark("ordenes_trabajo")
         df = pd.read_sql(text("SELECT * FROM mant.ordenes_trabajo WHERE updated_at > :wm"), engine, params={"wm": wm})
-        n = cargar_bronze(agregar_columnas_tecnicas(df, "F1", run_id), "ordenes_trabajo") if len(df) else 0
+        n = cargar_bronze(agregar_columnas_tecnicas(df, "F1", run_id), "ordenes_trabajo", run_id) if len(df) else 0
         # La marca de agua se actualiza en cargar_silver_ordenes(), cuando todo terminó bien.
         registrar_auditoria(run_id, "extraer_ordenes", inicio, "success", leidas=len(df), escritas=n)
         return {"filas": n, "marca_de_agua_usada": str(wm)}
@@ -166,14 +213,17 @@ COLUMNAS_F2 = ["id_activo", "nombre", "tipo", "ubicacion_id", "fecha_instalacion
 
 
 def extraer_activos(**contexto):
-    """F2 · carga completa del catálogo (archivo CSV semanal, sin campo de control)."""
+    """F2 · carga completa del catálogo (archivo CSV semanal, sin campo de control).
+    Lab. 3: el archivo se puede cambiar con el parámetro 'archivo_activos' del DAG (simulación de la falla 2 con
+    activos_catalogo_v2_esquema_cambiado.csv, sin tocar el material del curso)."""
     run_id, inicio = nuevo_run_id(contexto), datetime.now()
-    archivo = DATOS_DIR / "F2_activos" / "activos_catalogo.csv"
+    archivo = DATOS_DIR / "F2_activos" / (parametros(contexto).get("archivo_activos") or "activos_catalogo.csv")
     try:
         df = pd.read_csv(archivo, dtype=str, keep_default_na=False)   # el crudo se guarda tal cual, como texto
         faltan = set(COLUMNAS_F2) - set(df.columns)
         if faltan:   # el Lab. 3 simula este cambio de esquema; aquí se detiene antes de borrar Bronze
-            raise ValueError(f"Cambio de esquema en {archivo.name}: faltan columnas {sorted(faltan)}")
+            raise ErrorNoRecuperable(f"Cambio de esquema en {archivo.name}: faltan columnas {sorted(faltan)}; "
+                                     f"columnas recibidas {list(df.columns)}")
         with engine.begin() as cx:
             cx.execute(text("DROP TABLE IF EXISTS bronze.activos_catalogo"))   # carga completa: reemplazo total
         n = cargar_bronze(agregar_columnas_tecnicas(df, "F2", run_id), "activos_catalogo")
@@ -213,8 +263,13 @@ def extraer_api(hasta=None, **contexto):
     cargar_silver_lecturas() solo si la carga a Silver termina bien."""
     run_id, inicio = nuevo_run_id(contexto), datetime.now()
     hasta = hasta or datetime.now()
+    fecha = fecha_reproceso(contexto)
     try:
-        wm = leer_watermark("lecturas_api")
+        if fecha:   # Lab. 3 · reproceso de una fecha: ventana [fecha 00:00, fecha + 1 día), sin usar la marca de agua
+            wm = datetime.combine(fecha, datetime.min.time()) - pd.Timedelta(seconds=1)
+            hasta = datetime.combine(fecha, datetime.min.time()) + pd.Timedelta(days=1) - pd.Timedelta(seconds=1)
+        else:
+            wm = leer_watermark("lecturas_api")
         registros, pagina = [], 1
         while True:
             resp = _get_con_reintentos(f"{API_URL}/lecturas",
@@ -225,11 +280,15 @@ def extraer_api(hasta=None, **contexto):
             if pagina >= resp["total_paginas"]:
                 break
             pagina += 1
-        df = pd.DataFrame(registros, columns=["estacion_id", "ts", "lluvia_mm", "nivel_m", "temp_c"])
+        esperadas = ["estacion_id", "ts", "lluvia_mm", "nivel_m", "temp_c"]
+        if registros and set(esperadas) - set(registros[0]):   # Lab. 3 · cambio de esquema en la API
+            raise ErrorNoRecuperable(f"Cambio de esquema en la API: faltan {sorted(set(esperadas) - set(registros[0]))};"
+                                     f" campos recibidos {sorted(registros[0])}")
+        df = pd.DataFrame(registros, columns=esperadas)
         df = df.astype(object).where(df.notna(), None).astype(str)    # Bronze guarda el dato tal como llegó
-        n = cargar_bronze(agregar_columnas_tecnicas(df, "F3", run_id), "lecturas_api") if len(df) else 0
+        n = cargar_bronze(agregar_columnas_tecnicas(df, "F3", run_id), "lecturas_api", run_id) if len(df) else 0
         registrar_auditoria(run_id, "extraer_api", inicio, "success", leidas=len(df), escritas=n)
-        return {"filas": n, "ventana": f"({wm}, {hasta:%Y-%m-%d %H:%M:%S}]"}
+        return {"filas": n, "ventana": f"({wm}, {hasta:%Y-%m-%d %H:%M:%S}]", "reproceso": str(fecha) if fecha else None}
     except Exception as e:
         registrar_auditoria(run_id, "extraer_api", inicio, "failed", error=str(e)[:500])
         raise
@@ -259,11 +318,13 @@ def extraer_geo(**contexto):
 # Calidad (Laboratorio No. 2)
 # ---------------------------------------------------------------------------
 def asegurar_objetos_calidad():
-    """Crea (si no existen) las tablas de calidad del Lab. 2: pipeline/sql/lab2_calidad.sql."""
-    sql = (AQUI / "sql" / "lab2_calidad.sql").read_text(encoding="utf-8")
-    with engine.begin() as cx:
-        with cx.connection.cursor() as cur:     # cursor directo sin parámetros: el '%' del script no se interpreta
-            cur.execute(sql)
+    """Crea (si no existen) las tablas de calidad del Lab. 2 (sql/lab2_calidad.sql) y las de observabilidad
+    del Lab. 3 (sql/lab3_observabilidad.sql)."""
+    for script in ("lab2_calidad.sql", "lab3_observabilidad.sql"):
+        sql = (AQUI / "sql" / script).read_text(encoding="utf-8")
+        with engine.begin() as cx:
+            with cx.connection.cursor() as cur:     # cursor directo sin parámetros: el '%' del script no se interpreta
+                cur.execute(sql)
 
 
 def enviar_a_cuarentena(rechazados, regla, motivo, run_id, tabla="quarantine.lecturas_rechazadas"):
@@ -297,18 +358,30 @@ def _guardar_metricas(cx, run_id, metricas):
 def validar_calidad(**contexto):
     """Lab. 2 · Aplica las reglas de validaciones_calidad.py (Pandera, lazy) a las lecturas de Bronze de la ejecución.
     Críticas -> quarantine.lecturas_rechazadas; advertencias -> quarantine.lecturas_advertencias (el registro sigue).
-    Los válidos quedan en silver.stg_lecturas_validas para cargar_silver_lecturas()."""
+    Los válidos quedan en silver.stg_lecturas_validas para cargar_silver_lecturas().
+    Lab. 3 (en el DAG corre antes de cargar_silver):
+      * el catálogo de estaciones es silver.estaciones más bronze.estaciones de esta ejecución (extraer_geo ya
+        terminó), para que tras un reinicio del entorno las lecturas no se rechacen por integridad referencial;
+      * criterio de aceptación del contrato (Act. 2.2): si menos del 98 % del lote es válido, el lote se retiene
+        (LoteRetenido): cuarentena y métricas quedan registradas, pero no pasa a Silver ni a Gold."""
     import validaciones_calidad as vc
     run_id, inicio = nuevo_run_id(contexto), datetime.now()
     try:
+        asegurar_objetos_calidad()
         with engine.begin() as cx:
             b = pd.read_sql(text("SELECT * FROM bronze.lecturas_api WHERE _id_ejecucion = :r"), cx, params={"r": run_id}) \
                 if _existe(cx, "bronze", "lecturas_api") else pd.DataFrame()
             estaciones = set(cx.execute(text("SELECT estacion_id FROM silver.estaciones")).scalars())
+            if _existe(cx, "bronze", "estaciones"):
+                estaciones |= {str(e).strip().upper() for e in cx.execute(text(
+                    "SELECT estacion_id FROM bronze.estaciones WHERE _id_ejecucion = :r"), {"r": run_id}).scalars()}
         if b.empty:
             registrar_auditoria(run_id, "validar_calidad", inicio, "success")
             return {"leidas": 0}
         validos, rechazados, advertencias, conteo = vc.validar(b, estaciones)
+        with engine.begin() as cx:   # reintento de la misma ejecución: no duplicar la cuarentena
+            for t in ("quarantine.lecturas_rechazadas", "quarantine.lecturas_advertencias"):
+                cx.execute(text(f"DELETE FROM {t} WHERE _id_ejecucion = :r"), {"r": run_id})
         n_rech = enviar_a_cuarentena(rechazados, "_regla", "_motivo", run_id)
         n_adv = enviar_a_cuarentena(advertencias, "_regla", "_motivo", run_id, "quarantine.lecturas_advertencias")
         metricas = vc.metricas_por_dimension(len(b), rechazados, advertencias)
@@ -322,10 +395,21 @@ def validar_calidad(**contexto):
                                 "_id_ejecucion) VALUES (:estacion_id, :ts, :lluvia_mm, :nivel_m, :temp_c, :_id_ejecucion)"),
                            registros)
             _guardar_metricas(cx, run_id, metricas)
+        pct_validos = round(100 * len(validos) / len(b), 2)
+        if pct_validos < CRITERIO_VALIDOS:
+            with engine.begin() as cx:   # el lote retenido no queda disponible para Silver
+                cx.execute(text("DELETE FROM silver.stg_lecturas_validas WHERE _id_ejecucion = :r"), {"r": run_id})
+            motivo = (f"Lote retenido: {pct_validos} % de registros válidos (< {CRITERIO_VALIDOS} % del contrato); "
+                      f"{n_rech} en cuarentena; fallas por regla: {({r: n for r, n in conteo.items() if n})}")
+            registrar_auditoria(run_id, "validar_calidad", inicio, "failed", leidas=len(b), escritas=0,
+                                rechazadas=n_rech, error=motivo[:500])
+            raise LoteRetenido(motivo)
         registrar_auditoria(run_id, "validar_calidad", inicio, "success", leidas=len(b), escritas=len(validos),
                             rechazadas=n_rech)
         return {"leidas": len(b), "validos": len(validos), "rechazados": n_rech, "advertencias": n_adv,
-                "fallas_por_regla": {r: n for r, n in conteo.items() if n}}
+                "pct_validos": pct_validos, "fallas_por_regla": {r: n for r, n in conteo.items() if n}}
+    except LoteRetenido:
+        raise
     except Exception as e:
         registrar_auditoria(run_id, "validar_calidad", inicio, "failed", error=f"{type(e).__name__}: {e}"[:500])
         raise
@@ -690,17 +774,38 @@ GROUP  BY l.ts::date, s.id_subcuenca, s.nombre, s.geom;
 
 
 def construir_gold(desde="2026-10-01", hasta="2026-10-31", **contexto):
-    """Reemplazo por rango de fechas (DELETE + INSERT en una transacción): idempotente."""
+    """Reemplazo por rango de fechas (DELETE + INSERT en una transacción): idempotente.
+    Lab. 3 · en el DAG se llama con desde=None: el rango sale de la ejecución:
+      * reproceso (params 'fecha' o backfill): solo esa fecha;
+      * ejecución normal: de la primera a la última fecha que esta ejecución escribió en Silver (lecturas y órdenes);
+        si no escribió nada (re-ejecución sin datos nuevos), Gold no se toca."""
     run_id, inicio = nuevo_run_id(contexto), datetime.now()
     try:
-        conteos = {}
+        if desde is None:
+            fecha = fecha_reproceso(contexto)
+            if fecha:
+                desde = hasta = str(fecha)
+            else:
+                with engine.begin() as cx:
+                    desde, hasta = cx.execute(text("""
+                        SELECT MIN(f), MAX(f) FROM (
+                            SELECT ts::date AS f FROM silver.lecturas WHERE _id_ejecucion = :r
+                            UNION ALL
+                            SELECT fecha_apertura::date FROM silver.ordenes_trabajo WHERE _id_ejecucion = :r) t"""),
+                        {"r": run_id}).one()
+                if desde is None:
+                    registrar_auditoria(run_id, "construir_gold", inicio, "success")
+                    return {"rango": None, "motivo": "La ejecución no escribió datos nuevos en Silver"}
+                desde, hasta = str(desde), str(hasta)
+        conteos = {"rango": f"{desde} a {hasta}"}
         with engine.begin() as cx:
             for nombre, sql in (("disponibilidad_activos_diaria", SQL_GOLD_DISPONIBILIDAD),
                                 ("lluvia_subcuenca_diaria", SQL_GOLD_LLUVIA)):
                 for sentencia in [s for s in sql.split(";") if s.strip()]:
                     r = cx.execute(text(sentencia), {"desde": desde, "hasta": hasta, "run_id": run_id})
                 conteos[nombre] = r.rowcount
-        registrar_auditoria(run_id, "construir_gold", inicio, "success", escritas=sum(conteos.values()))
+        registrar_auditoria(run_id, "construir_gold", inicio, "success",
+                            escritas=sum(v for v in conteos.values() if isinstance(v, int)))
         return conteos
     except Exception as e:
         registrar_auditoria(run_id, "construir_gold", inicio, "failed", error=f"{type(e).__name__}: {e}"[:500])
@@ -808,7 +913,9 @@ def reporte_calidad(**contexto):
         vol_dia = round(recibidas / lote.dias) if lote.dias else 0
         criterio_ok = pct_validos >= CRITERIO_VALIDOS and VOLUMEN_DIARIO[0] <= vol_dia <= VOLUMEN_DIARIO[1]
         rojos, amarillos = (rep["estado"] == "Rojo").sum(), (rep["estado"] == "Amarillo").sum()
-        if rojos or not criterio_ok:
+        if not recibidas:   # Lab. 3 · re-ejecución sin lecturas nuevas: no hay lote que publicar ni retener
+            decision = "Sin lecturas nuevas (nada que publicar)"
+        elif rojos or not criterio_ok:
             decision = "Retener el lote"
         elif amarillos:
             decision = "Publicar con advertencia"
@@ -835,11 +942,189 @@ def reporte_calidad(**contexto):
         raise
 
 
+# ---------------------------------------------------------------------------
+# Laboratorio No. 3 · alertas y monitoreo
+# ---------------------------------------------------------------------------
+def emitir_alerta(run_id, task_id, tipo, severidad, mensaje, dag_id="hidrodatos_diario"):
+    """Envía una alerta al responsable por todos los canales disponibles y la deja registrada.
+    Siempre: etl_control.alertas y pipeline/logs/alertas.log. Opcionales (variables en pipeline/.env):
+      TEAMS_WEBHOOK_URL                 -> mensaje al canal de Teams del equipo (Incoming Webhook / Workflows)
+      SMTP_HOST, SMTP_PUERTO, SMTP_USUARIO, SMTP_CLAVE, ALERTA_CORREO -> correo al responsable
+    El destinatario se toma de ALERTA_DESTINATARIO (por defecto, el responsable del pipeline)."""
+    destinatario = os.environ.get("ALERTA_DESTINATARIO", "Responsable del pipeline (owner: equipo_datos)")
+    texto = f"[{severidad.upper()}] {dag_id} · {task_id or '-'} · {run_id}: {mensaje}"
+    canales = ["tabla", "log"]
+    with open(AQUI / "logs" / "alertas.log", "a", encoding="utf-8") as f:
+        f.write(f"{datetime.now():%Y-%m-%d %H:%M:%S} · para: {destinatario} · {texto}\n")
+    log.warning("ALERTA %s", texto)
+    if os.environ.get("TEAMS_WEBHOOK_URL"):
+        try:
+            requests.post(os.environ["TEAMS_WEBHOOK_URL"], json={"text": texto}, timeout=10).raise_for_status()
+            canales.append("teams")
+        except Exception as e:
+            log.error("No se pudo enviar la alerta a Teams (%s)", type(e).__name__)
+    if os.environ.get("SMTP_HOST") and os.environ.get("ALERTA_CORREO"):
+        try:
+            import smtplib
+            from email.message import EmailMessage
+            m = EmailMessage()
+            m["Subject"], m["From"], m["To"] = f"Alerta {dag_id}: {task_id}", os.environ.get(
+                "SMTP_USUARIO", "airflow@localhost"), os.environ["ALERTA_CORREO"]
+            m.set_content(texto)
+            with smtplib.SMTP(os.environ["SMTP_HOST"], int(os.environ.get("SMTP_PUERTO", 587)), timeout=15) as smtp:
+                smtp.starttls()
+                if os.environ.get("SMTP_USUARIO"):
+                    smtp.login(os.environ["SMTP_USUARIO"], os.environ.get("SMTP_CLAVE", ""))
+                smtp.send_message(m)
+            canales.append("correo")
+        except Exception as e:
+            log.error("No se pudo enviar la alerta por correo (%s)", type(e).__name__)
+    try:
+        with engine.begin() as cx:
+            cx.execute(text("""INSERT INTO etl_control.alertas
+                               (run_id, dag_id, task_id, tipo, severidad, mensaje, destinatario, canales)
+                               VALUES (:r, :d, :t, :tipo, :s, :m, :dest, :c)"""),
+                       {"r": run_id, "d": dag_id, "t": task_id, "tipo": tipo, "s": severidad, "m": mensaje[:2000],
+                        "dest": destinatario, "c": ", ".join(canales)})
+    except Exception as e:
+        log.error("No se pudo registrar la alerta en la base (%s); queda en logs/alertas.log", type(e).__name__)
+    return canales
+
+
 def alerta_falla(contexto):
-    """Callback de Airflow ante una falla definitiva. TODO (Lab. 3): enviar correo o mensaje de Teams."""
+    """Callback de Airflow (on_failure_callback): falla definitiva de una tarea, después de agotar los reintentos
+    o por un error no recuperable. Avisa al responsable con la tarea, el intento, el error y el enlace al log."""
     ti = contexto.get("task_instance")
-    print(f"ALERTA · DAG {contexto.get('dag').dag_id if contexto.get('dag') else ''} · "
-          f"tarea {ti.task_id if ti else ''} falló · {contexto.get('exception')}")
+    dag = contexto.get("dag")
+    exc = contexto.get("exception")
+    intentos = getattr(ti, "try_number", None)
+    mensaje = (f"Falla definitiva tras {intentos} intento(s): {type(exc).__name__ if exc else ''}: {exc}. "
+               f"Las tareas posteriores no se ejecutan. Log: {getattr(ti, 'log_url', '')}")
+    emitir_alerta(contexto.get("run_id"), getattr(ti, "task_id", None), "falla_tarea", "critica", mensaje,
+                  dag.dag_id if dag else "hidrodatos_diario")
+
+
+def aviso_reintento(contexto):
+    """Callback de Airflow (on_retry_callback): la tarea falló y se reintentará; aviso temprano al responsable."""
+    ti = contexto.get("task_instance")
+    exc = contexto.get("exception")
+    emitir_alerta(contexto.get("run_id"), getattr(ti, "task_id", None), "reintento", "advertencia",
+                  f"Intento {getattr(ti, 'try_number', '?')} fallido ({type(exc).__name__ if exc else ''}: {exc}); "
+                  f"Airflow reintentará con espera exponencial (base 5 min, tope 20 min; máx. 3 reintentos).")
+
+
+# Umbrales de observabilidad (cuaderno pág. 20, hoja "L3 Métricas")
+UMBRAL_DURACION_MIN = 50       # ruta crítica de los tiempos máximos de la Actividad 3.1
+SLA_FRESCURA_MIN = 60          # corrida de las 05:00 -> datos del día antes de las 06:00
+UMBRAL_RECHAZO_PCT = 100 - CRITERIO_VALIDOS   # 2 %: criterio de aceptación del contrato (Act. 2.2)
+
+
+def _ultimo(aud, task_id, columna):
+    filas = aud[aud["task_id"] == task_id].sort_values("id")
+    return filas.iloc[-1][columna] if len(filas) else None
+
+
+def monitorear_ejecucion(**contexto):
+    """Lab. 3 · Última tarea del DAG (trigger_rule all_done): calcula las métricas de observabilidad de la
+    ejecución, las guarda en etl_control.metricas_ejecucion y alerta las que están fuera de umbral.
+    Si alguna tarea falló, termina en falla para que la ejecución del DAG quede marcada como fallida."""
+    run_id, inicio = nuevo_run_id(contexto), datetime.now()
+    asegurar_objetos_calidad()
+    dr = contexto.get("dag_run")
+    with engine.begin() as cx:
+        aud = pd.read_sql(text("SELECT * FROM etl_control.auditoria_ejecucion WHERE run_id = :r"), cx,
+                          params={"r": run_id})
+        # días del lote: solo fechas ISO (las de formato dd/mm/aaaa son errores de formato del mismo día)
+        dias = cx.execute(text("SELECT COUNT(DISTINCT LEFT(ts, 10)) FROM bronze.lecturas_api "
+                               "WHERE _id_ejecucion = :r AND ts ~ '^\\d{4}-\\d{2}-\\d{2}'"),
+                          {"r": run_id}).scalar() if _existe(cx, "bronze", "lecturas_api") else 0
+        gold_max = cx.execute(text("SELECT MAX(fecha) FROM gold.lluvia_subcuenca_diaria")).scalar()
+    # Estados de las tareas según Airflow (fallas definitivas y reintentos)
+    tis = [ti for ti in (dr.get_task_instances() if dr else []) if ti.task_id != "monitorear_ejecucion"]
+    fallidas = sorted(ti.task_id for ti in tis if ti.state == "failed")
+    omitidas = sorted(ti.task_id for ti in tis if ti.state == "upstream_failed")
+    reintentos = sum(max((ti.try_number or 1) - 1, 0) for ti in tis)
+
+    ahora = pd.Timestamp.now(tz="America/Panama")
+    # Inicio real: la primera tarea registrada en la auditoría (un 'tasks clear' reinicia el start_date del DAG run)
+    if len(aud):
+        arranque = pd.Timestamp(aud["inicio"].min()).tz_localize("America/Panama")
+    else:
+        arranque = pd.Timestamp(dr.start_date).tz_convert("America/Panama") if dr and dr.start_date else ahora
+    # Hora en que la ejecución debía correr: programada -> fin del intervalo (05:00 del día); manual -> su fecha
+    # lógica (con -e se puede fijar una hora pasada: falla 4); reproceso de una fecha -> no aplica (a demanda)
+    tipo = getattr(getattr(dr, "run_type", None), "value", getattr(dr, "run_type", "")) or ""
+    if fecha_reproceso(contexto):
+        programada = arranque
+    elif tipo == "scheduled" and contexto.get("data_interval_end"):
+        programada = pd.Timestamp(contexto["data_interval_end"]).tz_convert("America/Panama")
+    elif contexto.get("logical_date"):
+        programada = pd.Timestamp(contexto["logical_date"]).tz_convert("America/Panama")
+    else:
+        programada = arranque
+    m = []
+
+    leidas = _ultimo(aud, "extraer_api", "filas_leidas") if "extraer_api" not in fallidas else None
+    if leidas is None:
+        m.append(("Volumen", None, "lecturas/día", f"{VOLUMEN_DIARIO[0]}-{VOLUMEN_DIARIO[1]} lecturas/día", "Rojo",
+                  "extraer_api no terminó: no hay lote de lecturas"))
+    elif leidas == 0:
+        m.append(("Volumen", 0, "lecturas/día", f"{VOLUMEN_DIARIO[0]}-{VOLUMEN_DIARIO[1]} lecturas/día", "Amarillo",
+                  "La API no entregó lecturas nuevas (normal solo si es una re-ejecución del mismo día)"))
+    else:
+        por_dia = round(leidas / max(dias, 1))
+        m.append(("Volumen", por_dia, "lecturas/día", f"{VOLUMEN_DIARIO[0]}-{VOLUMEN_DIARIO[1]} lecturas/día",
+                  "Verde" if VOLUMEN_DIARIO[0] <= por_dia <= VOLUMEN_DIARIO[1] else "Rojo",
+                  f"{leidas} lecturas en {dias} día(s)"))
+
+    # Horas reales según la auditoría (no la hora del monitoreo, que puede volver a ejecutarse más tarde)
+    def _hora(serie):
+        return pd.Timestamp(serie.max()).tz_localize("America/Panama") if len(serie.dropna()) else ahora
+    fin_gold = _hora(aud.loc[(aud["task_id"] == "construir_gold") & (aud["estado"] == "success"), "fin"])
+    fin_tareas = _hora(aud.loc[aud["task_id"] != "monitorear_ejecucion", "fin"])
+    publicado = "construir_gold" not in fallidas + omitidas
+    retraso = round(((fin_gold if publicado else ahora) - programada).total_seconds() / 60, 1)
+    m.append(("Frescura", retraso, "min desde la hora programada", f"<= {SLA_FRESCURA_MIN} min (05:00 -> 06:00)",
+              "Verde" if publicado and retraso <= SLA_FRESCURA_MIN else "Rojo",
+              (f"Gold publicado a las {fin_gold:%H:%M} (programada {programada:%Y-%m-%d %H:%M}); " if publicado else
+               "Gold NO se publicó en esta ejecución; ") + f"último día en gold.lluvia_subcuenca_diaria: {gold_max}"))
+
+    duracion = round((fin_tareas - arranque).total_seconds() / 60, 1)
+    m.append(("Duración", duracion, "min", f"<= {UMBRAL_DURACION_MIN} min (ruta crítica Act. 3.1)",
+              "Verde" if duracion <= UMBRAL_DURACION_MIN else ("Amarillo" if duracion <= SLA_FRESCURA_MIN else "Rojo"),
+              f"Desde el inicio de la ejecución ({arranque:%H:%M:%S}) hasta el fin de la última tarea ({fin_tareas:%H:%M:%S})"))
+
+    l_val, r_val = _ultimo(aud, "validar_calidad", "filas_leidas"), _ultimo(aud, "validar_calidad", "filas_rechazadas")
+    if l_val:
+        tasa = round(100 * r_val / l_val, 2)
+        m.append(("Tasa de rechazo", tasa, "%", f"<= {UMBRAL_RECHAZO_PCT} %", "Verde" if tasa <= UMBRAL_RECHAZO_PCT else "Rojo",
+                  f"{r_val} de {l_val} lecturas a cuarentena"))
+    else:
+        m.append(("Tasa de rechazo", None, "%", f"<= {UMBRAL_RECHAZO_PCT} %", "Verde" if leidas == 0 else "Rojo",
+                  "Sin lote validado en esta ejecución"))
+
+    m.append(("Errores de tarea", len(fallidas), "tareas fallidas", "0 fallas definitivas",
+              "Rojo" if fallidas else ("Amarillo" if reintentos else "Verde"),
+              f"Fallidas: {fallidas or '-'}; no ejecutadas (upstream_failed): {omitidas or '-'}; reintentos: {reintentos}"))
+
+    with engine.begin() as cx:   # idempotente: si el monitoreo se repite, reemplaza sus alertas de métricas
+        cx.execute(text("DELETE FROM etl_control.alertas WHERE run_id = :r AND tipo = 'metrica'"), {"r": run_id})
+        for metrica, valor, unidad, umbral, estado, detalle in m:
+            cx.execute(text("""INSERT INTO etl_control.metricas_ejecucion (run_id, metrica, valor, unidad, umbral, estado, detalle)
+                               VALUES (:r, :m, :v, :u, :um, :e, :d)
+                               ON CONFLICT (run_id, metrica) DO UPDATE SET valor = EXCLUDED.valor, unidad = EXCLUDED.unidad,
+                                      umbral = EXCLUDED.umbral, estado = EXCLUDED.estado, detalle = EXCLUDED.detalle,
+                                      fecha = now()"""),
+                       {"r": run_id, "m": metrica, "v": valor, "u": unidad, "um": umbral, "e": estado, "d": detalle})
+    for metrica, valor, unidad, umbral, estado, detalle in m:
+        if estado != "Verde":
+            emitir_alerta(run_id, "monitorear_ejecucion", "metrica", "critica" if estado == "Rojo" else "advertencia",
+                          f"{metrica} = {valor} {unidad} (umbral {umbral}). {detalle}")
+    resumen = {metrica: f"{valor} {unidad} ({estado})" for metrica, valor, unidad, _, estado, _ in m}
+    registrar_auditoria(run_id, "monitorear_ejecucion", inicio, "success", escritas=len(m))
+    if fallidas:
+        raise ErrorNoRecuperable(f"La ejecución tuvo tareas fallidas {fallidas}; métricas: {resumen}")
+    return resumen
 
 
 # ---------------------------------------------------------------------------

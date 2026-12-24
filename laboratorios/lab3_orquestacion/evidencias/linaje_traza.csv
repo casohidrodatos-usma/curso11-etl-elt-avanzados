@@ -1,0 +1,11 @@
+capa,objeto,detalle,filas,_id_ejecucion,tarea
+GOLD,gold.lluvia_subcuenca_diaria,"2026-10-20 · SC-03 Río Chico: 70.3 mm (promedio de 4 estaciones), nivel máx. 4.21 m",1,backfill__2026-10-20T05:00:00-05:00,construir_gold
+SILVER,silver.estaciones + silver.subcuencas (EPSG:32617),"Unión espacial ST_Within: estaciones de la subcuenca = EST-003, EST-015, EST-027, EST-039",4,-,cargar_silver
+SILVER,"silver.lecturas (UPSERT por estacion_id, ts)",Lecturas válidas del 2026-10-20 de esas estaciones · suma 281.2 mm,384,scheduled__2026-12-23T10:00:00+00:00,validar_calidad -> cargar_silver
+CUARENTENA,quarantine.lecturas_rechazadas,Regla R01 (no llegan a Silver),119,manual__2026-12-24_corrida7_falla3_negativos,validar_calidad
+BRONZE,bronze.lecturas_api (dato crudo + _hash_registro),Lecturas crudas del 2026-10-20 de esas estaciones (_fuente F3),384,backfill__2026-10-20T05:00:00-05:00,extraer_api
+BRONZE,bronze.lecturas_api (dato crudo + _hash_registro),Lecturas crudas del 2026-10-20 de esas estaciones (_fuente F3),384,manual__2026-12-24_corrida7_falla3_negativos,extraer_api
+BRONZE,bronze.lecturas_api (dato crudo + _hash_registro),Lecturas crudas del 2026-10-20 de esas estaciones (_fuente F3),384,scheduled__2026-12-23T10:00:00+00:00,extraer_api
+BRONZE,bronze.estaciones / bronze.subcuencas,Capas F4 (EPSG:32617) y F5 (EPSG:4326) tal como llegan,-,backfill__2026-10-20T05:00:00-05:00,extraer_geo
+FUENTE,F3 · API GET /lecturas?desde=&hasta=,"API de telemetría (api_lecturas_mock.py), paginada",-,-,extraer_api
+FUENTE,F4 estaciones.gpkg · F5 subcuencas.shp,Archivos geoespaciales (GeoPandas),-,-,extraer_geo
